@@ -1,10 +1,10 @@
 %%
-%% This is file `sn-jnl.cls',
+%% This is file `jnl.cls',
 %% generated with the docstrip utility.
 %%
 %% The original source files were:
 %%
-%% classes.dtx  (with options: `sn-jnl')
+%% classes.dtx  (with options: `jnl')
 %%
 %% This is a generated file.
 %%
@@ -52,7 +52,7 @@
 %%   Grave accent  \`     Left brace    \{     Vertical bar  \|
 %%   Right brace   \}     Tilde         \~}
 \NeedsTeXFormat{LaTeX2e}[1995/12/01]
-\ProvidesClass{sn-jnl}
+\ProvidesClass{jnl}
               [2019/11/18 v0.1: An authoring template for Springer Journal articles]
 
 \newif\if@restonecol
@@ -67,13 +67,13 @@
 \newif\if@pdflatex\global\@pdflatexfalse%
 \newif\if@remarkboxon\global\@remarkboxonfalse%
 
-\newif\if@Spr@basic@refstyle\global\@Spr@basic@refstylefalse% 1.Basic Springer Nature Reference Style/Chemistry Reference Style -> sn-basic.bst
-\newif\if@Mathphys@refstyle\global\@Mathphys@refstylefalse% 2.Math and Physical Sciences Reference Style -> sn-mathphys.bst
-\newif\if@APS@refstyle\global\@APS@refstylefalse% 3.American Physical Society (APS) Reference Style -> sn-APS.bst
-\newif\if@Vancouver@refstyle\global\@Vancouver@refstylefalse% 4.Vancouver Reference Style -> sn-vancouver.bst
-\newif\if@APA@refstyle\global\@APA@refstylefalse% 5.APA-based Social Sciences/Psychology Reference Style -> sn-apacite.bst
-\newif\if@Chicago@refstyle\global\@Chicago@refstylefalse% 6.Chicago-based Humanities Reference Style -> sn-chicago.bst
-\newif\if@Standard@Nature@refstyle\global\@Standard@Nature@refstylefalse% 7.Standard Nature Research Style -> sn-nature.bst
+\newif\if@Spr@basic@refstyle\global\@Spr@basic@refstylefalse% 1.Basic Springer Nature Reference Style/Chemistry Reference Style -> basic.bst
+\newif\if@Mathphys@refstyle\global\@Mathphys@refstylefalse% 2.Math and Physical Sciences Reference Style -> mathphys.bst
+\newif\if@APS@refstyle\global\@APS@refstylefalse% 3.American Physical Society (APS) Reference Style -> APS.bst
+\newif\if@Vancouver@refstyle\global\@Vancouver@refstylefalse% 4.Vancouver Reference Style -> vancouver.bst
+\newif\if@APA@refstyle\global\@APA@refstylefalse% 5.APA-based Social Sciences/Psychology Reference Style -> apacite.bst
+\newif\if@Chicago@refstyle\global\@Chicago@refstylefalse% 6.Chicago-based Humanities Reference Style -> chicago.bst
+\newif\if@Standard@Nature@refstyle\global\@Standard@Nature@refstylefalse% 7.Standard Nature Research Style -> nature.bst
 \newif\if@Default@refstyle\global\@Default@refstylefalse% 8. default reference style - no bib/bst required
 
 %% Template Options
@@ -102,13 +102,13 @@
 \DeclareOption{pdflatex}{\global\@pdflatextrue}%
 \DeclareOption{remarkboxoff}{\global\@remarkboxonfalse}%
 
-\DeclareOption{sn-basic}{\global\@Spr@basic@refstyletrue}%
-\DeclareOption{sn-mathphys}{\global\@Mathphys@refstyletrue}%
-\DeclareOption{sn-aps}{\global\@APS@refstyletrue}%
-\DeclareOption{sn-vancouver}{\global\@Vancouver@refstyletrue}%
-\DeclareOption{sn-apa}{\global\@APA@refstyletrue}%
-\DeclareOption{sn-chicago}{\global\@Chicago@refstyletrue}%
-\DeclareOption{sn-standardnature}{\global\@Standard@Nature@refstyletrue}%
+\DeclareOption{basic}{\global\@Spr@basic@refstyletrue}%
+\DeclareOption{mathphys}{\global\@Mathphys@refstyletrue}%
+\DeclareOption{aps}{\global\@APS@refstyletrue}%
+\DeclareOption{vancouver}{\global\@Vancouver@refstyletrue}%
+\DeclareOption{apa}{\global\@APA@refstyletrue}%
+\DeclareOption{chicago}{\global\@Chicago@refstyletrue}%
+\DeclareOption{standardnature}{\global\@Standard@Nature@refstyletrue}%
 \DeclareOption{default}{\global\@Default@refstyletrue}%
 
 %%\ExecuteOptions{twosidecrop,crop,centre,info,croppage}
@@ -217,7 +217,7 @@
 %
 \if@iicol%
 %
-%% for double column used sn-medium design trim and page size %%
+%% for double column used medium design trim and page size %%
 %
 \setlength\paperwidth{193mm}%
 \setlength\paperheight{260mm}%
@@ -1657,35 +1657,35 @@
 \if@Spr@basic@refstyle%
   \usepackage[authoryear]{natbib}%
   \gdef\NumBib{NO}%
-  \bibliographystyle{sn-basic}%
+  \bibliographystyle{basic}%
   \setlength{\bibsep}{1em}%
   \def\bibfont{\reset@font\fontfamily{\rmdefault}\normalsize\selectfont}%
 \fi%
 \if@Mathphys@refstyle%
   \usepackage[numbers,sort&compress]{natbib}%
   \gdef\NumBib{YES}%
-  \bibliographystyle{sn-mathphys}%
+  \bibliographystyle{mathphys}%
   \setlength{\bibsep}{1em}%
   \def\bibfont{\reset@font\fontfamily{\rmdefault}\normalsize\selectfont}%
 \fi%
 \if@APS@refstyle%
   \usepackage[numbers,sort&compress]{natbib}%
   \gdef\NumBib{YES}%
-  \bibliographystyle{sn-APS}%
+  \bibliographystyle{APS}%
   \setlength{\bibsep}{1em}%
   \def\bibfont{\reset@font\fontfamily{\rmdefault}\normalsize\selectfont}%
 \fi%
 \if@Vancouver@refstyle%
   \usepackage[numbers,sort&compress]{natbib}%
   \gdef\NumBib{YES}%
-  \bibliographystyle{sn-vancouver}%
+  \bibliographystyle{vancouver}%
   \setlength{\bibsep}{1em}%
   \def\bibfont{\reset@font\fontfamily{\rmdefault}\normalsize\selectfont}%
 \fi%
 \if@APA@refstyle%
   \usepackage[natbibapa]{apacite}%
   \gdef\NumBib{NO}%
-  \bibliographystyle{sn-apacite}%
+  \bibliographystyle{apacite}%
   \def\refdoi#1{\urlstyle{rm}\url{#1}}%
   \renewcommand{\doiprefix}{}%
   \AtBeginDocument{%
@@ -1697,7 +1697,7 @@
 \if@Chicago@refstyle%
   \usepackage[authoryear]{natbib}%
   \gdef\NumBib{NO}%
-  \bibliographystyle{sn-chicago}%
+  \bibliographystyle{chicago}%
   \hypersetup{urlcolor=black,colorlinks=false,pdfborder={0 0 0}}\urlstyle{same}%
   \setlength{\bibsep}{1em}%
   \def\bibfont{\reset@font\fontfamily{\rmdefault}\normalsize\selectfont}%
@@ -1705,7 +1705,7 @@
 \if@Standard@Nature@refstyle%
   \usepackage[numbers,sort&compress]{natbib}%
   \gdef\NumBib{YES}%
-  \bibliographystyle{sn-standardNature}%
+  \bibliographystyle{standardNature}%
   \setlength{\bibsep}{1em}%
   \def\bibfont{\reset@font\fontfamily{\rmdefault}\normalsize\selectfont}%
 \fi%
