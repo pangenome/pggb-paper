@@ -106,23 +106,15 @@
 %%==================================%%
 
 \abstract{
-    Advances in genome assembly have greatly reduced the cost of obtaining Telomere-to-Telomere (T2T) genome assemblies, but their unbiased analysis remains challenging.
-    Pangenome graphs provides an efficient model to represent and analyze multiple genomes.
-    In response to the future abundance of high-quality T2T assemblies, we propose the PanGenome Graph Builder (PGGB), a reference-free pangenome graph construction pipeline.
-    We apply our method to several species of the tree of life and show that we can analyse hundreds of whole genomes in an unbiased manner.
+  Advances in genome assembly have greatly reduced the cost of obtaining Telomere-to-Telomere (T2T) genome assemblies, but unbiased, many-way comparison remains challenging.
+  Pangenome graphs provide an efficient model to represent and analyze multiple genomes.
+  Surprisingly, existing approaches to build pangenome graphs are reference-guided, which leads to bias that can affect downstream applications.
+  In response, we propose the PanGenome Graph Builder (PGGB), a symmetric, reference-free pangenome graph construction pipeline.
+  PGGB first computes all-to-all genome-wide alignments for each genome pair in the dataset.
+  It convertes these to a variation graph, which is refined through iterative graph embedding, partitioning, and local reconstruction.
+  The constructed graph can then be used to identify variation, measure conservation, detect recombination events, and infer phylogenetic relationships.
+  We apply PGGB to diverse species from across the tree of life, and show that it provides unbiased, accurate interpretations of sequence evolution both within and between species.
 }
-
-%%================================%%
-%% Sample for structured abstract %%
-%%================================%%
-
-% \abstract{\textbf{Purpose:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
-% 
-% \textbf{Methods:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
-% 
-% \textbf{Results:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
-% 
-% \textbf{Conclusion:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.}
 
 \keywords{pangenome graphs, pangenome building, pangenomics, comparative genomics}
 %%\pacs[JEL Classification]{D8, H51}
