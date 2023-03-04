@@ -105,15 +105,38 @@
 %% sample for unstructured abstract %%
 %%==================================%%
 
+%\abstract{
+%The PanGenome Graph Builder (PGGB) is a reference-free pangenome graph construction pipeline to better represent and analyze multiple genomes.
+%Unlike existing approaches that are reference-guided, PGGB computes all-to-all genome-wide alignments to build a variation graph.
+%Through iterative graph embedding, partitioning, and local reconstruction, PGGB builds a pangenome graph that can be used to detect variation, measure conservation, detect recombination events, and infer phylogenetic relationships.
+%}
+
+%\abstract{
+%  The PanGenome Graph Builder (PGGB) is a reference-free method to represent and analyze multiple genomes. It computes genome-wide alignments for each genome pair and builds an unbiased, accurate pangenome graph that can detect variation, measure conservation, detect recombination events, and infer phylogenetic relationships. PGGB is applied to diverse species, providing an efficient and reliable tool for sequence evolution and variation analysis.
+%  }
+
 \abstract{
-  Pangenome graphs provide an efficient model to represent and analyze multiple genomes.
-  Existing approaches to build them are reference-guided, which leads to bias that can affect downstream applications.
-  In response, we propose the PanGenome Graph Builder (PGGB), a symmetric, reference-free pangenome graph construction pipeline.
-  PGGB first computes all-to-all genome-wide alignments for each genome pair in the dataset.
-  It converts these to a variation graph, which is refined through iterative graph embedding, partitioning, and local reconstruction.
-  The built pangenome graph may then be used to identify variation, measure conservation, detect recombination events, and infer phylogenetic relationships.
-  We apply PGGB to diverse species from across the tree of life, and show that it provides unbiased, accurate interpretations of sequence evolution and variation.
+  Pangenome graphs can represent all variation between multiple genomes, but existing methods for constructing them are biased due to reference-guided approaches.
+  In response, we propose PGGB, a reference-free pipeline for constructing unbiased pangenome graphs.
+  PGGB uses all-to-all whole-genome alignments and learned graph embeddings to build and iteratively refine a model in which we can identify variation, measure conservation, detect recombination events, and infer phylogenetic relationships.
+  %, providing an efficient and unbiased tool for studying sequence evolution and variation in diverse species.
 }
+
+%\abstract{
+%  The PanGenome Graph Builder (PGGB) is a reference-free pangenome graph construction pipeline that proposes a symmetric approach to represent and analyze multiple genomes.
+%  Unlike existing approaches that are reference-guided, PGGB computes all-to-all genome-wide alignments for each genome pair in the dataset to build a variation graph.
+%  Through iterative graph embedding, partitioning, and local reconstruction, PGGB builds an unbiased and accurate pangenome graph that can be used to detect variation, measure conservation, detect recombination events, and infer phylogenetic relationships in diverse species from across the tree of life.
+%  }
+
+%\abstract{
+%  Pangenome graphs provide an efficient model to represent and analyze multiple genomes.
+%  Existing approaches to build them are reference-guided, which leads to bias that can affect downstream applications.
+%  In response, we propose the PanGenome Graph Builder (PGGB), a symmetric, reference-free pangenome graph construction pipeline.
+%  PGGB first computes all-to-all genome-wide alignments for each genome pair in the dataset.
+%  It converts these to a variation graph, which is refined through iterative graph embedding, partitioning, and local reconstruction.
+%  The built pangenome graph may then be used to identify variation, measure conservation, detect recombination events, and infer phylogenetic relationships.
+%  We apply PGGB to diverse species from across the tree of life, and show that it provides unbiased, accurate interpretations of sequence evolution and variation.
+%}
 
 \keywords{pangenomes, genome alignment, variant detection, comparative genomics, phylogenetics, population genetics}
 %%\pacs[JEL Classification]{D8, H51}
