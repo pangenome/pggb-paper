@@ -108,11 +108,11 @@
 \abstract{
   Advances in genome assembly have greatly reduced the cost of obtaining Telomere-to-Telomere (T2T) genome assemblies, but unbiased, many-way comparison between genomes remains challenging.
   Pangenome graphs provide an efficient model to represent and analyze multiple genomes.
-  Surprisingly, existing approaches to build pangenome graphs are reference-guided, which leads to bias that can affect downstream applications.
+  Existing approaches to build pangenome graphs are reference-guided, which leads to bias that can affect downstream applications.
   In response, we propose the PanGenome Graph Builder (PGGB), a symmetric, reference-free pangenome graph construction pipeline.
   PGGB first computes all-to-all genome-wide alignments for each genome pair in the dataset.
   It convertes these to a variation graph, which is refined through iterative graph embedding, partitioning, and local reconstruction.
-  The constructed graph can then be used to identify variation, measure conservation, detect recombination events, and infer phylogenetic relationships.
+  The built pangenome graph may then be used to identify variation, measure conservation, detect recombination events, and infer phylogenetic relationships.
   We apply PGGB to diverse species from across the tree of life, and show that it provides unbiased, accurate interpretations of sequence evolution both within and between species.
 }
 
