@@ -106,17 +106,18 @@
 %%==================================%%
 
 \abstract{
-  Advances in genome assembly have greatly reduced the cost of obtaining Telomere-to-Telomere (T2T) genome assemblies, but unbiased, many-way comparison between genomes remains challenging.
+%  Advances in genome assembly have greatly reduced the cost of obtaining Telomere-to-Telomere (T2T) genome assemblies, but unbiased, many-way comparison between genomes remains challenging.
   Pangenome graphs provide an efficient model to represent and analyze multiple genomes.
-  Existing approaches to build pangenome graphs are reference-guided, which leads to bias that can affect downstream applications.
+  Existing approaches to build them are reference-guided, which leads to bias that can affect downstream applications.
   In response, we propose the PanGenome Graph Builder (PGGB), a symmetric, reference-free pangenome graph construction pipeline.
   PGGB first computes all-to-all genome-wide alignments for each genome pair in the dataset.
-  It convertes these to a variation graph, which is refined through iterative graph embedding, partitioning, and local reconstruction.
+  It converts these to a variation graph, which is refined through iterative graph embedding, partitioning, and local reconstruction.
   The built pangenome graph may then be used to identify variation, measure conservation, detect recombination events, and infer phylogenetic relationships.
-  We apply PGGB to diverse species from across the tree of life, and show that it provides unbiased, accurate interpretations of sequence evolution both within and between species.
+%  We show that these and other methods may be achieved directly in the vector space of the graph in an manner that allows for seamless 
+  We apply PGGB to diverse species from across the tree of life, and show that it provides unbiased, accurate interpretations of sequence evolution and variation.
 }
 
-\keywords{pangenome graphs, pangenome building, pangenomics, comparative genomics}
+\keywords{pangenomes, genome alignment, variant detection, comparative genomics, phylogenetics, population genetics}
 %%\pacs[JEL Classification]{D8, H51}
 
 %%\pacs[MSC Classification]{35A01, 65L10, 65L12, 65L20, 65L70}
