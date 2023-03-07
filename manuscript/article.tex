@@ -300,7 +300,7 @@ The smoothable blocks are discovered by iterating over all nodes following the p
 \end{inparaenum}
 Blocks are broken at likely Variable Number of Tandem Repeat (VNTR) boundaries and to ensure that the path ranges within each block do not exceed the maximum sequence input size for the POA step described in the next section. If the sequences in a block are of a lower WFA-based clustering identity or of a lower mash-based clustering estimated identity than user defined, then the block is split to preserve such identity levels.
 \subsubsection{Smooth each block}
-For each block, padding extends each block to the left an right. This improves the local alignment at the boundaries of each block. Using a k-mer plus min-hash approach, it is also ensured that only unique sequences land in the POA step which can boost run time significantly. POA is applied to each block. Optionally, this step generates a multiple sequence alignment in MAF format for each block. %TODO Trimming
+For each block, padding extends each block to the left and right. This improves the local alignment at the boundaries of each block. Using a k-mer plus min-hash approach, it is also ensured that only unique sequences land in the POA step which can boost runtime significantly. POA is applied to each block. Optionally, this step generates a multiple sequence alignment in MAF format for each block. %TODO Trimming
 \subsubsection{Lace blocks into smoothed graph}
 The smoothed blocks are laced together to the final pangenome graph following their initial input order. As a final step, the graph is unchopped, preserving the maximum possible node lengths in the graph.
 \input{fig_smoothxg.tex}
