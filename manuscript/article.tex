@@ -154,7 +154,7 @@ Meanwhile, while approaches for unbiased pangenome graph construction have been 
 Bias results from attempts to tackle the inevitable computational complexity that arises when building pangenome graphs---which imply all-to-all comparisons that scale quadratically with the number of included genomes \cite{Li2020,Armstrong2020}---or from a goal to force the resulting graphs to match models that are easier to align short reads to \cite{Hickey_2022}.
 
 
-To overcome these limitations, we propose the PanGenome Graph Builder (PGGB) pipeline, a reference-free approach to constructing unbiased pangenome graphs.
+To overcome these limitations, we propose the PanGenome Graph Builder (PGGB), a reference and guide-tree-free pipeline to constructing unbiased pangenome graphs.
 PGGB uses all-to-all whole-genome alignments and learned graph embeddings to build and iteratively refine a model that can fully represent all variation between multiple genomes in a population.
 The pipeline consists of three main steps: sequence alignment, graph construction, and graph normalization.
 PGGB's modular and flexible design allows any step to be modified or replaced by other tools with the same input and output formats, providing researchers with a customizable and efficient tool for studying genome variability and evolution. %, and establishing a standard pattern for pangenome graph creation.
