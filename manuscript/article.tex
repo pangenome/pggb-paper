@@ -148,20 +148,20 @@
 %\section*{Main}\label{sec:main}
 
 Pangenome graphs are powerful models that can represent all genetic variation between multiple genomes in a population \cite{Garrison_2018,Paten_2017,Garrison_2019,Eizenga2020}.
-They allow us to identify variation, measure conservation, detect recombination events, and infer phylogenetic relationships, making them valuable tools for studying sequence evolution and variation in diverse species \cite{Armstrong2020,Guarracino2022}.
+They allow us to identify variation, measure conservation, detect recombination events, and infer phylogenetic relationships, making them valuable tools for studying sequence evolution and variation in diverse species \cite{Armstrong2020,Guarracino_odgi_2022}.
 However, existing methods for constructing pangenome graphs \cite{Li2020,Hickey_2022} are biased due to their reference and tree-guided approaches \cite{Armstrong2020,Noll_2022}, which can lead to incomplete and unstable representations of genetic variation \cite{Garrison_2022}.
 Meanwhile, while approaches for unbiased pangenome graph construction have been proposed \cite{Minkin_2016,Garrison_2022}, these have been limited to the graph induction step, while experience shows that specialized techniques for pangenome alignment and refinement are required to obtain high-quality pangenome builds \cite{Liao_2022}.
-Bias results from attempts to tackle the inevitable computational complexity that arises when building pangenome graphs---which imply all-to-all comparisons that scale quadratically with the number of included genomes \cite{Li2020,Armstrong2020}---or from a goal to force the resulting graphs to match models that are easier to align short reads to \cite{Hickey_2022}.
+Bias results from attempts to tackle the inevitable computational complexity that arises when building pangenome graphs---which imply all-to-all comparisons that scale quadratically with the number of included genomes \cite{Li2020,Armstrong2020}---or from a goal to structure the resulting graphs so that they are easier to use during read alignment \cite{Hickey_2022}.
 
 To overcome these limitations, we propose the PanGenome Graph Builder (PGGB), a reference-free pipeline to constructing unbiased pangenome graphs.
 PGGB is the first whole genome alignment or pangenome construction method to achieve diverse simultaneous goals.
 Its output presents a base-level representation of the pangenome, including variants of all scales from single nucleotide polymorphisms (SNPs) to structural variants (SVs).
 The graph is unbiased---all genomes are treated equivalently, without input order or phylogenetic dependencies, and any genome may be used as a frame of reference in downstream analysis.
 PGGB makes no assumptions about phylogenetic relationships, orthology groups, or evolutionary histories, allowing data to speak for itself without risk of implicit bias that may affect inference made on the graph.
-PGGB is implemented as a modular shell script, loosely integrating independent components via standard text-based file formats.
+PGGB is implemented as a modular shell script, integrating independent components via standard text-based file formats, and in this provides a template for future pangenome construction methods.
 The method is practical, scalable to hundreds of genomes, and has been proven accurate through years of development in the Human Pangenome Reference Consortium (HPRC) \cite{Liao_2022} and in the broader bioinformatics community \cite{crysnanto2022comparison,zhang2022fast,Leonard_2022}.
 Here, we describe the specific innovations in the three main phases of the algorithm---alignment, graph creation, and graph normalization---which unlock this result.
-We then use cross-validation with MUMMER4 \cite{Marcais_2018} to demonstrate the accuracy of our approach across a wide range of species.
+We then use cross-validation with MUMMER4 \cite{Marcais_2018} to demonstrate the accuracy of our approach across a wide range of species and problem sizes.
 %It combines the fastest-known homology mapping algorithm and new low-memory sequence alignment to obtain all-to-all whole-genome alignments for up to hundreds of genomes.
 
 
@@ -169,15 +169,52 @@ We then use cross-validation with MUMMER4 \cite{Marcais_2018} to demonstrate the
 %The pipeline consists of three main steps: sequence alignment, graph construction, and graph normalization.
 %PGGB's modular and flexible design allows any step to be modified or replaced by other tools with the same input and output formats, providing researchers with a customizable and efficient tool for studying genome variability and evolution. %, and establishing a standard pattern for pangenome graph creation.
 
-%PGGB presents an integration of existing graph construction methods \cite{Garrison_2022}, extending providing a standard alignment 
+%PGGB presents an integration of existing graph construction methods \cite{Garrison_2022}, extending providing a standard alignment
 
 The first step in the PGGB pipeline is sequence alignment.
-To avoid reference and order bias, PGGB uses the all-to-all alignment of the input sequences.
+To avoid reference and order bias, PGGB uses an all-to-all alignment of the input sequences.
 This approach aligns sequences directly to each other, enabling each sequence in the pangenome to serve as a potential reference for understanding all related variation.
 To obtain alignments, PGGB applies WFMASH \cite{Guarracino_wfmash_2021}, which applies a generalization of the Wavefront Algorithm (WFA) \cite{Marco_Sola_2020,Marco_Sola_2023} to generate base-level alignments for homology mappings obtained with an extension of MASHMAP \cite{Jain_2018}.
 %algorithm that supports rapid and accurate pairwise alignment of T2T assemblies.
-MASHMAP allows for highly efficient, accurate detection of homologies between genomes \cite{Jain_2018} and even across whole pangenomes \cite{Guarracino_2022}.
-This step removes the reference bias from pangenome analysis, leading to an unbiased representation of genetic variation.
+MASHMAP provides highly efficient, accurate detection of homologies between genomes \cite{Jain_2018} and even across whole pangenomes \cite{Guarracino_2022}.
+However, use of this approach is not required, and PGGB supports the use of any user-defined input alignment set.
+
+Pangenome graph induction takes a collection of genomes and alignments between them, and converts them into an equivalent variation graph.
+We achieve this with SEQWISH \cite{Garrison_2022}, an approach that scales graph induction to terabase-pair scales via a series of disk-backed processing steps.
+As with variation graphs in general, the nodes of the resulting graph can be interpreted as alleles.
+%The conversion is lossless:
+Input genomes may be completely reconstructed by tracing labeled paths through the nodes of the graph.
+It also recovers transitive homology relationships that may not be present in the initial alignment set.
+This property allows us to apply random sparsification to reduce the computational complexity of very large alignment problems.
+For large inputs, PGGB can use a heuristic based on the Erdős–Rényi model of random graphs to set a sparsification threshold for initial mappings.
+When sparsifying, we set the probability of a mapping between homologous sequences significantly above the critical edge probability $p=1/(n-1)$ at which a giant component is expected to arise \cite{bollobas2001evolution}, but far below the $p=1$ at which we suffer quadratic computational costs in $N$ sequences.
+%If a giant component is present for each segment region of the pangenome, we 
+%We remove mappings based on a hash of their serialized form, leading to an unbiased sparsification.
+This allows us to dramatically reduce the runtime of alignment and graph induction with neglibible effect on accuracy (TODO: table 1).
+
+\begin{figure}{}
+    \centering
+	% include fourth image
+	\includegraphics[width=\linewidth]{fig/pggb-flow-diagram_tools.pdf}
+	\caption{Overview of the pipeline steps of PGGB.}
+	\label{fig:pggb}
+\end{figure}
+
+We finish our graph building with SMOOTHXG, an iterative post-processing step that locally compresses and simplifies the pangenome graph.
+Although the SEQWISH graph presents a complete, lossless model of the input genomes and their homologies, in our experience it often presents spurious local complexity that can cause problems for diverse types of downstream analysis.
+A key issue is that pairwise alignments derived across our input are not mutually normalized, leading to differing representation of small variants like indels in low-complexity sequence, which in turn generate complex looping motifs that are difficult to process.
+We partly mitigate this issue by removing short matches from SEQWISH's input alignments.
+This reduces complexity, but also creates a graph which can be locally ``under-aligned'' and does not represent all local pairwise relationships.
+To resolve this, we apply a local realignment kernel---partial order alignment (POA) \cite{Lee2002}---across all parts of the graph.
+We do so at a scale of around 1 kbp, which is smaller than the size of most nonlinear patterns of structural variation found in genomes \cite{Liao_2022,Vollger_2022}.
+This allows the PGGB graph to represent complex structurally-variable loci as simple loops through an ancestral copy of duplicated sequences \cite{Liao_2022}.
+The kernel is applied to regions that are extracted from an ordering of the graph obtained by a graph embedding algorithm that can be seen as a form of graph sorting or layout \cite{Guarracino_odgi_2022}.
+This embedding orders nodes in the graph so that their distance in the order best-approximates their distance in the genomic paths of the graph.
+SMOOTHXG first learns this embedding, then obtains partially overlapping segments of the graph (blocks) to which it then applies POA.
+The realigned blocks are ``laced'' back into a complete variation graph and output.
+In practice, we iterate the entire SMOOTHXG step multiple times (3 by default) to limit edge effects that can occur near block boundaries, and progressively refine the learned graph embedding.
+
+%This step removes the reference bias from pangenome analysis, leading to an unbiased representation of genetic variation.
 
 
 %New assembly approaches based on high-accuracy long sequence reads enabled the assembly of regions of the genomes that were previously inaccessible~\cite{Nurk2021, Logsdon2021, Ebert2021}.
@@ -214,13 +251,6 @@ This step removes the reference bias from pangenome analysis, leading to an unbi
 %This means that any step can be modified, or replaced by other tools, without affecting the others.
 
 %\input{fig_pggb.tex}
-\begin{figure}{}
-    \centering
-	% include fourth image
-	\includegraphics[width=\linewidth]{fig/pggb-flow-diagram_tools.pdf}
-	\caption{Overview of the pipeline steps of PGGB.}
-	\label{fig:pggb}
-\end{figure}
 
 %The equal treatment of all genomes is critical to build a pangenome which provides an equitable foundation for studies of genome variation and evolution.
 %To avoid reference and order bias, the first step in PGGB is the all-to-all alignment of the input sequences.
