@@ -213,6 +213,14 @@ This embedding orders nodes in the graph so that their distance in the order bes
 SMOOTHXG first learns this embedding, then obtains partially overlapping segments of the graph (blocks) to which it then applies POA.
 The realigned blocks are ``laced'' back into a complete variation graph and output.
 In practice, we iterate the entire SMOOTHXG step multiple times (3 by default) to limit edge effects that can occur near block boundaries, and progressively refine the learned graph embedding.
+As a final normalization step, we apply GFAFFIX to remove redundant sequences at graph furcations (todo: cite!), and sort the resulting graph using ODGI.
+
+Downstream applications of pangenome graphs are diverse.
+PGGB integrates common steps that help to provide immediate feedback on graph build quality.
+It produces basic graph statistics, such as size, node count, and base content.
+ODGI allows for the creation of 1D and 2D visualizations that provide intuition about the structure of the entire built graph, with the 1D view showing the relative alignment of paths into the graph structure, and the 2D view showing high-level features of the graph topology.
+Both can be applied at the scale of multi-gigabasepair graphs.
+We also provide an option to extract a variant report from the graph in the variant call format (VCF), which allows PGGB to be used in a wide variety of applications based on small variants.
 
 %This step removes the reference bias from pangenome analysis, leading to an unbiased representation of genetic variation.
 
