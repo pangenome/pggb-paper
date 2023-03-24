@@ -148,7 +148,7 @@
 Pangenome graphs are powerful models that can represent all genetic variation between multiple genomes in a population \cite{Garrison_2018,Paten_2017,Garrison_2019,Eizenga2020}.
 They allow us to identify variation, measure conservation, detect recombination events, and infer phylogenetic relationships, making them valuable tools for studying sequence evolution and variation in diverse species \cite{Armstrong2020,Guarracino_odgi_2022}.
 However, existing methods for constructing pangenome graphs \cite{Li2020,Hickey_2022} are biased due to their reference and tree-guided approaches \cite{Armstrong2020,Noll_2022}, which can lead to incomplete and unstable representations of genetic variation \cite{Garrison_2022}.
-Meanwhile, while approaches for unbiased pangenome graph construction have been proposed \cite{Minkin_2016,Garrison_2022}, these have been limited to the graph induction step, while experience shows that specialized techniques for pangenome alignment and refinement are required to obtain high-quality pangenome builds \cite{Liao_2022}.
+Meanwhile, although approaches for unbiased pangenome graph construction have been proposed \cite{Minkin_2016,Garrison_2022}, these have been limited to the graph induction step, while experience shows that specialized techniques for pangenome alignment and refinement are required to obtain high-quality pangenome builds \cite{Liao_2022}.
 Bias results from attempts to tackle the inevitable computational complexity that arises when building pangenome graphs---which imply all-to-all comparisons that scale quadratically with the number of included genomes \cite{Li2020,Armstrong2020}---or from a goal to structure the resulting graphs so that they are easier to use during read alignment \cite{Hickey_2022}.
 
 To overcome these limitations, we propose the PanGenome Graph Builder (PGGB), a reference-free pipeline to constructing unbiased pangenome graphs.
@@ -204,7 +204,7 @@ Downstream applications of pangenome graphs are diverse.
 PGGB integrates common steps that help to provide immediate feedback on graph build quality.
 Using ODGI \cite{Guarracino_odgi_2022}, it produces basic graph statistics, such as size, node count, and base content.
 ODGI creates 1D and 2D visualizations that provide intuition about the structure of the entire built graph, with the 1D view showing the relative alignment of paths into the graph structure, and the 2D view showing high-level features of the graph topology.
-Both can be applied at the scale of multi-gigabasepair graphs.
+Both can be applied at the scale of multi-gigabasepair graphs. Optionally, the graph statistics and diagnostic plots are summarized in a MultiQC\cite{Ewels2016} report.
 We also provide an option to extract a variant report from the graph in the variant call format (VCF), which allows PGGB to be used in a wide variety of applications based on small variants.
 Practically, this leads to compatibility with virtually all downstream biological applications, and PGGB can be understood as a multi-sample variant caller for whole genome assemblies.
 
@@ -213,7 +213,7 @@ Here, we present results from its application to a variety of diverse pangenome 
 We provide information on runtime and resource requirements, showing that even for hundreds of (small) eukaryotic whole genomes, PGGB can provide a variation graph within hours.
 Due to lack of ground truth, quality evaluation on real data can be difficult.
 Here, we compare PGGB's output with SNPs detected by MUMMER4 \cite{Marcais_2018}.
-These show cross validation F-scores >90\% across all tested contexts, indicating that the method performs equivalently to existing standards.
+These show cross validation F-scores $>$90\% across all tested contexts, indicating that the method performs equivalently to existing standards.
 However, while MUMMER4 provides only pairwise comparisons with a target reference, PGGB yields a full all-to-all comparison between genomes that leads to completely new bioinformatic analysis modalities.
 
 As a demonstration of the transformative utility of our approach, we note that many downstream applications that are typically based on polarization of variants (e.g. SNPs) relative to a single reference genome may be directly implemented in the space of variation graphs built with PGGB and related methods.
