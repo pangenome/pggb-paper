@@ -453,8 +453,8 @@
 \def\Artcatfont{\reset@font\fontsize{8bp}{10bp}\selectfont}%
 \def\Titlefont{\reset@font\fontsize{17bp}{22.5bp}\selectfont\titraggedcenter}%
 \def\SubTitlefont{\reset@font\fontsize{14bp}{16.5bp}\selectfont\titraggedcenter}%
-\def\Authorfont{\reset@font\fontsize{12bp}{14.5bp}\selectfont\boldmath\titraggedcenter}%
-\def\addressfont{\reset@font\fontsize{11bp}{13.5bp}\selectfont\titraggedcenter}%
+\def\Authorfont{\reset@font\fontsize{10bp}{11bp}\selectfont\boldmath\titraggedcenter}%
+\def\addressfont{\reset@font\fontsize{7bp}{8bp}\selectfont\titraggedcenter}%
 \def\abstractheadfont{\reset@font\fontsize{9bp}{11bp}\bfseries\selectfont\titraggedcenter}%
 \def\abstractsubheadfont{\reset@font\fontsize{9bp}{11bp}\bfseries\selectfont}%
 \def\abstractfont{\reset@font\fontsize{9bp}{11bp}\selectfont\leftskip=24pt\rightskip=24pt}%
