@@ -454,7 +454,8 @@
 \def\Titlefont{\reset@font\fontsize{17bp}{22.5bp}\selectfont\titraggedcenter}%
 \def\SubTitlefont{\reset@font\fontsize{14bp}{16.5bp}\selectfont\titraggedcenter}%
 \def\Authorfont{\reset@font\fontsize{10bp}{11bp}\selectfont\boldmath\titraggedcenter}%
-\def\addressfont{\reset@font\fontsize{7bp}{8bp}\selectfont\titraggedcenter}%
+\def\addressfont{\reset@font\fontsize{6bp}{7bp}\selectfont\titraggedcenter}%
+\def\emailfont{\reset@font\fontsize{8bp}{9bp}\selectfont\titraggedcenter}%
 \def\abstractheadfont{\reset@font\fontsize{9bp}{11bp}\bfseries\selectfont\titraggedcenter}%
 \def\abstractsubheadfont{\reset@font\fontsize{9bp}{11bp}\bfseries\selectfont}%
 \def\abstractfont{\reset@font\fontsize{9bp}{11bp}\selectfont\leftskip=24pt\rightskip=24pt}%
@@ -556,7 +557,7 @@
 \def\email#1{\global\advance\emailcnt by 1\relax%
 \if@corauemail%
    \g@addto@macro\corrauthemail{%
-   \setcounter{footnote}{0}%
+     \setcounter{footnote}{0}%
    \textcolor{blue}{#1};\ %
    }%
 \else%
@@ -613,7 +614,7 @@
      \stepcounter{affn}%
      \xdef\@currentlabel{\theaffn}%
      \jmkLabel{\theaffn}%
-     {\textsuperscript{#1}#2.\par} }%\theaffn
+     {\textsuperscript{#1}#2.} }%\theaffn
 }
 
 %% Address tagging 
@@ -766,9 +767,10 @@
         \vskip20pt%
         \artauthors\par%%     authors and emails
         {\vskip7pt\addressfont\auaddress\par%%      corresponding adress
-	 \removelastskip\vskip24pt%
+	 \removelastskip\vskip14pt%
 	\ifnum\emailcnt>0\relax%
-           \ifx\corrauthemail\@empty\else{\ifnum\aucount>1*\fi}%
+    \ifx\corrauthemail\@empty\else{\ifnum\aucount>1*\fi}%
+         \emailfont%
 	   Corresponding author(s). E-mail(s): \corrauthemail\par\fi%
 	   \ifx\authemail\@empty\else Contributing authors:\ \authemail\fi%
         \fi%
