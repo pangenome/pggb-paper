@@ -213,9 +213,10 @@ This allows us to dramatically reduce the runtime of alignment and graph inducti
 \end{figure}
 
 \begin{table}[]
-\label{tab:table1}
+  \label{tab:table1}
 \centering
-    \caption{AMD EPYC 7402P 24-Core, 378 Gb of RAM, 1 Tb of SSD. All PGGB runs were execute with by specifying 48 threads. *sparsified}
+\caption{AMD EPYC 7402P 24-Core, 378 Gb of RAM, 1 Tb of SSD. All PGGB runs were execute with by specifying 48 threads. *sparsified}
+{\tiny
 \begin{tabular}{llS[table-number-alignment = center]
 S[table-number-alignment = center]
 S[table-number-alignment = center]ll}
@@ -233,6 +234,7 @@ scerevisiae142 & 1702093905 & 55.2 & 1021.81 & 112.979 & 62444 & xxx \\
 scerevisiae142* & 1702093905 & 41.4 & 562.891 & 75.9058 & 62150 & xxx \\
 
 \end{tabular}
+}
 \end{table}
 
 We finish our graph building with SMOOTHXG, an iterative post-processing step that locally compresses and simplifies the pangenome graph, a new tool specifically designed for PGGB.
