@@ -176,7 +176,7 @@ However, existing methods for constructing pangenome graphs \cite{Li2020,Hickey_
 Meanwhile, although approaches for unbiased pangenome graph construction have been proposed \cite{Minkin_2016,Garrison_seqwish_2022}, these have been limited to the graph induction step, while experience shows that specialized techniques for pangenome alignment and refinement are required to obtain high-quality pangenome builds \cite{Liao_2022}.
 Bias results from attempts to tackle the inevitable computational complexity that arises when building pangenome graphs---which imply all-to-all comparisons that scale quadratically with the number of included genomes \cite{Li2020,Armstrong2020}---or from a goal to structure the resulting graphs so that they are easier to use during read alignment \cite{Hickey_2022}.
 
-To overcome these limitations, we propose the PanGenome Graph Builder (PGGB), a reference-free pipeline to constructing unbiased pangenome graphs.
+To overcome these limitations, we propose the PanGenome Graph Builder (PGGB), a reference-free pipeline to construct unbiased pangenome graphs.
 %PGGB is the first whole genome alignment or pangenome construction method to achieve diverse goals.
 Its output presents a base-level representation of the pangenome, including variants of all scales from single nucleotide polymorphisms (SNPs) to structural variants (SVs).
 The graph is unbiased---all genomes are treated equivalently, without input order or phylogenetic dependencies, and any genome may be used as a frame of reference in downstream analysis.
@@ -191,11 +191,11 @@ To avoid reference and order bias, PGGB uses an all-to-all alignment of the inpu
 This approach aligns sequences directly to each other, enabling each sequence in the pangenome to serve as a potential reference for understanding all related variation.
 To obtain alignments, PGGB applies WFMASH \cite{Guarracino_wfmash_2021}, which applies a generalization of the bidirectional Wavefront Algorithm (BiWFA) \cite{Marco_Sola_2020,Marco_Sola_2023} to generate base-level alignments for homology mappings obtained with an extension of MASHMAP \cite{Jain_2018}.
 MASHMAP provides highly efficient, accurate detection of homologies between genomes \cite{Jain_2018} and even across whole pangenomes \cite{Guarracino_2022}.
-However, use WFMASH is not required, and PGGB supports the use of any user-defined input alignment set.
+However, the use WFMASH is not required, and PGGB supports the use of any user-defined input alignment set in PAF format.
 
 Pangenome graph induction takes a collection of genomes and alignments between them, and converts them into an equivalent variation graph.
 We achieve this with SEQWISH \cite{Garrison_seqwish_2022}, an approach that scales graph induction to terabase-pair scales via a series of disk-backed processing steps.
-As with variation graphs in general, the nodes of the resulting graph can be interpreted as alleles.
+
 Input genomes may be completely reconstructed by tracing labeled paths through the nodes of the graph.
 It also recovers transitive homology relationships that may not be present in the initial alignment set.
 This property allows us to apply random sparsification to reduce the computational complexity of very large alignment problems.
@@ -215,10 +215,19 @@ This allows us to dramatically reduce the runtime of alignment and graph inducti
 \centering
     \caption{xxxx}
 \begin{tabular}{lllllll}
-Pangenome & Avg. SNVs & Avg. F1-score & Total Runtime & Max. memory usage \\
-          &                     &                   &                &                  &               &                      \\
-          &                     &                   &                &                  &               &                      \\
-          &                     &                   &                &                  &               &                     
+Pangenome & Input size (bp) & Compression & Runtime & Max. memory & SNVs & F1-score \\
+primate4.chr6 & 678663491 & 3.4 & xxx & xxx & xxx \\
+primate4.chr7 & 620998032 & 3.3 & xxx & xxx & xxx \\
+athaliana7.chr1 & 210174177 & 5.1 & xxx & xxx & xxx \\
+scerevisiae8 & 96255507 & 6.4 & xxx & xxx & xxx \\
+mouse17.chr19 & 994731502 & 11.5 & xxx & xxx & xxx \\
+tomato23.chr2 & 1280460312 & 20.6 & xxx & xxx & xxx \\
+soy37.chr18 & 2240871558 & 20.5 & xxx & xxx & xxx \\
+ecoli50 & 249520474 & 12.5 & xxx & xxx & xxx \\
+hsapiens90.chr6 & 15508376475 & 81.1 & xxx & xxx & xxx \\
+scerevisiae142 & 1702093905 & 55.2 & xxx & xxx & xxx \\
+scerevisiae142* & 1702093905 & 41.4 & xxx & xxx & xxx \\
+
 \end{tabular}
 \end{table}
 
