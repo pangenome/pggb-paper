@@ -201,7 +201,7 @@ It also recovers transitive homology relationships that may not be present in th
 This property allows us to apply random sparsification to reduce the computational complexity of very large alignment problems.
 For large inputs, PGGB can use a heuristic based on the Erdős–Rényi model of random graphs to set a sparsification threshold for initial mappings.
 When sparsifying, we set the probability of a mapping between homologous sequences significantly above the critical edge probability $p=1/(n-1)$ at which a giant component is expected to arise \cite{bollobas2001evolution}, but far below the $p=1$ at which we suffer quadratic computational costs in $N$ sequences.
-This allows us to dramatically reduce the runtime of alignment and graph induction with neglibible effect on accuracy (TODO: table 1).
+This allows us to dramatically reduce the runtime of alignment and graph induction with neglibible effect on accuracy (\ref{tab:table1}).
 
 \begin{figure}{}
     \centering
@@ -209,6 +209,18 @@ This allows us to dramatically reduce the runtime of alignment and graph inducti
 	\caption{Overview of the pipeline steps of PGGB.}
 	\label{fig:pggb}
 \end{figure}
+
+\begin{table}[]
+\label{tab:table1}
+\centering
+    \caption{xxxx}
+\begin{tabular}{lllllll}
+Pangenome & Avg. SNVs & Avg. F1-score & Total Runtime & Max. memory usage \\
+          &                     &                   &                &                  &               &                      \\
+          &                     &                   &                &                  &               &                      \\
+          &                     &                   &                &                  &               &                     
+\end{tabular}
+\end{table}
 
 We finish our graph building with SMOOTHXG, an iterative post-processing step that locally compresses and simplifies the pangenome graph.
 Although the SEQWISH graph presents a complete, lossless model of the input genomes and their homologies, in our experience it often presents spurious local complexity that can cause problems for diverse types of downstream analysis.
