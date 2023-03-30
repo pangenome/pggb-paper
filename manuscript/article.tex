@@ -172,29 +172,29 @@
 
 Pangenome graphs are powerful models that can represent all genetic variation between multiple genomes in a population \cite{Garrison_2018,Paten_2017,Garrison_2019,Eizenga2020}.
 They allow us to identify variation, measure conservation, detect recombination events, and infer phylogenetic relationships, making them valuable tools for studying sequence evolution and variation in diverse species \cite{Armstrong2020,Guarracino_odgi_2022}.
-However, existing methods for constructing pangenome graphs \cite{Li2020,Hickey_2022} are biased due to their reference and tree-guided approaches \cite{Armstrong2020,Noll_2022}, which can lead to incomplete and unstable representations of genetic variation \cite{Garrison_2022}.
-Meanwhile, although approaches for unbiased pangenome graph construction have been proposed \cite{Minkin_2016,Garrison_2022}, these have been limited to the graph induction step, while experience shows that specialized techniques for pangenome alignment and refinement are required to obtain high-quality pangenome builds \cite{Liao_2022}.
+However, existing methods for constructing pangenome graphs \cite{Li2020,Hickey_2022} are biased due to their reference and tree-guided approaches \cite{Armstrong2020,Noll_2022}, which can lead to incomplete and unstable representations of genetic variation \cite{Garrison_seqwish_2022}.
+Meanwhile, although approaches for unbiased pangenome graph construction have been proposed \cite{Minkin_2016,Garrison_seqwish_2022}, these have been limited to the graph induction step, while experience shows that specialized techniques for pangenome alignment and refinement are required to obtain high-quality pangenome builds \cite{Liao_2022}.
 Bias results from attempts to tackle the inevitable computational complexity that arises when building pangenome graphs---which imply all-to-all comparisons that scale quadratically with the number of included genomes \cite{Li2020,Armstrong2020}---or from a goal to structure the resulting graphs so that they are easier to use during read alignment \cite{Hickey_2022}.
 
 To overcome these limitations, we propose the PanGenome Graph Builder (PGGB), a reference-free pipeline to constructing unbiased pangenome graphs.
-PGGB is the first whole genome alignment or pangenome construction method to achieve diverse simultaneous goals.
+%PGGB is the first whole genome alignment or pangenome construction method to achieve diverse goals.
 Its output presents a base-level representation of the pangenome, including variants of all scales from single nucleotide polymorphisms (SNPs) to structural variants (SVs).
 The graph is unbiased---all genomes are treated equivalently, without input order or phylogenetic dependencies, and any genome may be used as a frame of reference in downstream analysis.
 PGGB makes no assumptions about phylogenetic relationships, orthology groups, or evolutionary histories, allowing data to speak for itself without risk of implicit bias that may affect inference made on the graph.
 PGGB is implemented as a modular shell script, integrating independent components via standard text-based file formats, and in this provides a template for future pangenome construction methods.
-The method is practical, scalable to hundreds of genomes, and has been proven accurate through years of development in the Human Pangenome Reference Consortium (HPRC) \cite{Liao_2022} and in the broader bioinformatics community \cite{crysnanto2022comparison,zhang2022fast,Leonard_2022}.
+The method is practical, scalable to hundreds of genomes, and has been proven accurate through years of development in the Human Pangenome Reference Consortium (HPRC) \cite{Liao_2022,Guarracino_2022} and in the broader bioinformatics community \cite{crysnanto2022comparison,zhang2022fast,Leonard_2022}.
 Here, we describe the specific innovations in the three main phases of the algorithm---alignment, graph creation, and graph normalization---which unlock this result.
 We then use cross-validation with MUMMER4 \cite{Marcais_2018} to demonstrate the accuracy of our approach across a wide range of species and problem sizes.
 
 The first step in the PGGB pipeline is sequence alignment.
 To avoid reference and order bias, PGGB uses an all-to-all alignment of the input sequences.
 This approach aligns sequences directly to each other, enabling each sequence in the pangenome to serve as a potential reference for understanding all related variation.
-To obtain alignments, PGGB applies WFMASH \cite{Guarracino_wfmash_2021}, which applies a generalization of the Wavefront Algorithm (WFA) \cite{Marco_Sola_2020,Marco_Sola_2023} to generate base-level alignments for homology mappings obtained with an extension of MASHMAP \cite{Jain_2018}.
+To obtain alignments, PGGB applies WFMASH \cite{Guarracino_wfmash_2021}, which applies a generalization of the bidirectional Wavefront Algorithm (BiWFA) \cite{Marco_Sola_2020,Marco_Sola_2023} to generate base-level alignments for homology mappings obtained with an extension of MASHMAP \cite{Jain_2018}.
 MASHMAP provides highly efficient, accurate detection of homologies between genomes \cite{Jain_2018} and even across whole pangenomes \cite{Guarracino_2022}.
-However, use of this approach is not required, and PGGB supports the use of any user-defined input alignment set.
+However, use WFMASH is not required, and PGGB supports the use of any user-defined input alignment set.
 
 Pangenome graph induction takes a collection of genomes and alignments between them, and converts them into an equivalent variation graph.
-We achieve this with SEQWISH \cite{Garrison_2022}, an approach that scales graph induction to terabase-pair scales via a series of disk-backed processing steps.
+We achieve this with SEQWISH \cite{Garrison_seqwish_2022}, an approach that scales graph induction to terabase-pair scales via a series of disk-backed processing steps.
 As with variation graphs in general, the nodes of the resulting graph can be interpreted as alleles.
 Input genomes may be completely reconstructed by tracing labeled paths through the nodes of the graph.
 It also recovers transitive homology relationships that may not be present in the initial alignment set.
@@ -227,23 +227,24 @@ Although the SEQWISH graph presents a complete, lossless model of the input geno
 A key issue is that pairwise alignments derived across our input are not mutually normalized, leading to differing representation of small variants like indels in low-complexity sequence, which in turn generate complex looping motifs that are difficult to process.
 We partly mitigate this issue by removing short matches from SEQWISH's input alignments.
 This reduces complexity, but also creates a graph which can be locally ``under-aligned'' and does not represent all local pairwise relationships.
-To resolve this, we apply a local realignment kernel---partial order alignment (POA) \cite{Lee2002}---across all parts of the graph.
+To resolve this, we apply a local realignment kernel, partial order alignment (POA) \cite{Lee2002}, across all parts of the graph.
 We do so at a scale of around 1 kbp, which is smaller than the size of most nonlinear patterns of structural variation found in genomes \cite{Liao_2022,Vollger_2022}.
-This allows the PGGB graph to represent complex structurally-variable loci as simple loops through an ancestral copy of duplicated sequences \cite{Liao_2022}.
-The kernel is applied to regions that are extracted from an ordering of the graph obtained by a graph embedding algorithm that can be seen as a form of graph sorting or layout \cite{Guarracino_odgi_2022}.
+This allows the PGGB graph to represent complex structurally-variable loci as simple loops through a single copy of duplicated sequences \cite{Liao_2022}.
+The kernel is applied to regions that are extracted from a 1-dimensional graph embedding \cite{Guarracino_odgi_2022}.
 This embedding orders nodes in the graph so that their distance in the order best-approximates their distance in the genomic paths of the graph.
 SMOOTHXG first learns this embedding, then obtains partially overlapping segments of the graph (blocks) to which it then applies POA.
-The realigned blocks are ``laced'' back into a complete variation graph and output.
-In practice, we iterate the entire SMOOTHXG step multiple times (3 by default) to limit edge effects that can occur near block boundaries, and progressively refine the learned graph embedding.
+The realigned blocks are ``laced'' back into a complete variation graph.
+We iterate the entire SMOOTHXG step multiple times (3 by default) to limit edge effects that can occur near block boundaries, progressively refining the learned graph embedding.
 As a final normalization step, we apply GFAFFIX to remove redundant sequences at graph furcations (todo: cite!), and sort the resulting graph using ODGI.
 
 Downstream applications of pangenome graphs are diverse.
 PGGB integrates common steps that help to provide immediate feedback on graph build quality.
 Using ODGI \cite{Guarracino_odgi_2022}, it produces basic graph statistics, such as size, node count, and base content.
 ODGI creates 1D and 2D visualizations that provide intuition about the structure of the entire built graph, with the 1D view showing the relative alignment of paths into the graph structure, and the 2D view showing high-level features of the graph topology.
-Both can be applied at the scale of multi-gigabasepair graphs. Optionally, the graph statistics and diagnostic plots are summarized in a MultiQC\cite{Ewels2016} report.
-We also provide an option to extract a variant report from the graph in the variant call format (VCF), which allows PGGB to be used in a wide variety of applications based on small variants.
-Practically, this leads to compatibility with virtually all downstream biological applications, and PGGB can be understood as a multi-sample variant caller for whole genome assemblies.
+Both can be applied at the scale of multi-gigabasepair graphs. Optionally, the graph statistics and diagnostic plots are summarized in a MultiQC \cite{Ewels2016} report.
+We also provide an option to call variants from the graph in the variant call format (VCF), and downstream normalization can be applied to decompose complex nested variation into a minimal reference-relative representation using BiWFA \cite{Garrison_vcflib_2022}.
+This allows PGGB to provide input to analyses based on small variants, leading to compatibility with virtually all downstream biological applications.
+PGGB is thus a multi-sample variant caller for whole genome assemblies.
 
 PGGB has been applied and validated at large scale in projects in the HPRC \cite{Liao_2022}, where it additionally has provided the first sequence-based evidence for systematic recombination between heterologous acrocentric human chromosomes \cite{Guarracino_2022}.
 Here, we present results from its application to a variety of diverse pangenome and comparative genomic contexts (todo: Table 1).
