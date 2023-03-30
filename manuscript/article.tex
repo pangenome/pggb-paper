@@ -71,6 +71,8 @@
 \usepackage{paralist} %https://tex.stackexchange.com/questions/146306/how-to-make-horizontal-lists
 %%\unnumbered% uncomment this for unnumbered level heads
 
+\usepackage{siunitx} %https://tex.stackexchange.com/questions/2746/aligning-numbers-by-decimal-points-in-table-columns
+
 \begin{document}
 
 \title[Building pangenome graphs]{Building pangenome graphs}
@@ -213,25 +215,27 @@ This allows us to dramatically reduce the runtime of alignment and graph inducti
 \begin{table}[]
 \label{tab:table1}
 \centering
-    \caption{xxxx}
-\begin{tabular}{lllllll}
-Pangenome & Input size (bp) & Compression & Runtime & Max. memory & SNVs & F1-score \\
-primate4.chr6 & 678663491 & 3.4 & xxx & xxx & xxx \\
-primate4.chr7 & 620998032 & 3.3 & xxx & xxx & xxx \\
-athaliana7.chr1 & 210174177 & 5.1 & xxx & xxx & xxx \\
-scerevisiae8 & 96255507 & 6.4 & xxx & xxx & xxx \\
-mouse17.chr19 & 994731502 & 11.5 & xxx & xxx & xxx \\
-tomato23.chr2 & 1280460312 & 20.6 & xxx & xxx & xxx \\
-soy37.chr18 & 2240871558 & 20.5 & xxx & xxx & xxx \\
-ecoli50 & 249520474 & 12.5 & xxx & xxx & xxx \\
-hsapiens90.chr6 & 15508376475 & 81.1 & xxx & xxx & xxx \\
-scerevisiae142 & 1702093905 & 55.2 & xxx & xxx & xxx \\
-scerevisiae142* & 1702093905 & 41.4 & xxx & xxx & xxx \\
+    \caption{AMD EPYC 7402P 24-Core, 378 Gb of RAM, 1 Tb of SSD. All PGGB runs were execute with by specifying 48 threads. *sparsified}
+\begin{tabular}{llS[table-number-alignment = center]
+S[table-number-alignment = center]
+S[table-number-alignment = center]ll}
+\multicolumn{1}{c}{\textbf{Pangenome}} & \textbf{Size (bp)} & \textbf{C.} & \textbf{Time (m)} & \textbf{Mem. (Gb)} & \textbf{SNVs} & \textbf{F1-score} \\
+primate4.chr6 & 678663491 & 3.4 & 203.175 & 13.6331 & 1843790 & xxx \\
+primate4.chr7 & 620998032 & 3.3 & 108.19 & 12.6439 & 1634080 & xxx \\
+athaliana7.chr1 & 210174177 & 5.1 & 28.5067 & 9.71046 & 125370 & xxx \\
+scerevisiae8 & 96255507 & 6.4 & 8.78117 & 3.52608 & 55081 & xxx \\
+mouse17.chr19 & 994731502 & 11.5 & 203.804 & 29.4808 & 221030 & xxx \\
+tomato23.chr2 & 1280460312 & 20.6 & 78.53 & 43.842 & 38825 & xxx \\
+soy37.chr18 & 2240871558 & 20.5 & 599.657 & 29.1729 & 101316 & xxx \\
+ecoli50 & 249520474 & 12.5 & 89.346 & 12.9723 & 56759 & xxx \\
+hsapiens90.chr6 & 15508376475 & 81.1 & 1183.33 & 135.525 & 142571 & xxx \\
+scerevisiae142 & 1702093905 & 55.2 & 1021.81 & 112.979 & 62444 & xxx \\
+scerevisiae142* & 1702093905 & 41.4 & 562.891 & 75.9058 & 62150 & xxx \\
 
 \end{tabular}
 \end{table}
 
-We finish our graph building with SMOOTHXG, an iterative post-processing step that locally compresses and simplifies the pangenome graph.
+We finish our graph building with SMOOTHXG, an iterative post-processing step that locally compresses and simplifies the pangenome graph, a new tool specifically designed for PGGB.
 Although the SEQWISH graph presents a complete, lossless model of the input genomes and their homologies, in our experience it often presents spurious local complexity that can cause problems for diverse types of downstream analysis.
 A key issue is that pairwise alignments derived across our input are not mutually normalized, leading to differing representation of small variants like indels in low-complexity sequence, which in turn generate complex looping motifs that are difficult to process.
 We partly mitigate this issue by removing short matches from SEQWISH's input alignments.
@@ -351,6 +355,14 @@ Any methods, additional references, Nature Research reporting summaries, source 
 author contributions and competing interests; and statements of
 data and code availability are available at https://doi.org/10.1038/
 s41587-022-01261-x.
+
+\section*{Acknowledgements}
+
+The authors thank members of the HPRC Pangenome Working Group for their insightful discussion and feedback, and members of the HPRC production teams for their development of resources used in our exposition.
+
+\subsection*{Funding}
+
+The authors gratefully acknowledge support from National Institutes of Health/NIDA U01DA047638 (E.G.), National Institutes of Health/NIGMS R01GM123489 (E.G. and P.P.) and NSF PPoSS Award \#2118709 (E.G. and P.P.). S.H. acknowledges funding from the Central Innovation Programme (ZIM) for SMEs of the Federal Ministry for Economic Affairs and Energy of Germany. This work was supported by the BMBF-funded de.NBI Cloud within the German Network for Bioinformatics Infrastructure (de.NBI) (031A532B, 031A533A, 031A533B, 031A534A, 031A535A, 031A537A, 031A537B, 031A537C, 031A537D, 031A538A).
 
 %\bmhead{Supplementary information}
 %
