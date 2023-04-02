@@ -182,7 +182,7 @@ To overcome these limitations, we propose the PanGenome Graph Builder (PGGB), a 
 %PGGB is the first whole genome alignment or pangenome construction method to achieve diverse goals.
 Its output presents a base-level representation of the pangenome, including variants of all scales from single nucleotide polymorphisms (SNPs) to structural variants (SVs).
 The graph is unbiased---all genomes are treated equivalently, without input order or phylogenetic dependencies, and any genome may be used as a frame of reference in downstream analysis.
-PGGB makes no assumptions about phylogenetic relationships, orthology groups, or evolutionary histories, allowing data to speak for itself without risk of implicit bias that may affect inference made on the graph.
+PGGB makes no assumptions about phylogenetic relationships, orthology groups, or evolutionary histories, allowing data to speak for itself without the risk of implicit bias that may affect inference made on the graph.
 PGGB is implemented as a modular shell script, integrating independent components via standard text-based file formats, and in this provides a template for future pangenome construction methods.
 The method is practical, scalable to hundreds of genomes, and has been proven accurate through years of development in the Human Pangenome Reference Consortium (HPRC) \cite{Liao_2022,Guarracino_2022} and in the broader bioinformatics community \cite{crysnanto2022comparison,zhang2022fast,Leonard_2022}.
 Here, we describe the specific innovations in the three main phases of the algorithm---alignment, graph creation, and graph normalization---which unlock this result.
@@ -190,12 +190,12 @@ We then use cross-validation with MUMMER4 \cite{Marcais_2018} to demonstrate the
 
 The first step in the PGGB pipeline is sequence alignment.
 To avoid reference and order bias, PGGB uses an all-to-all alignment of the input sequences.
-This approach aligns sequences directly to each other, enabling each sequence in the pangenome to serve as a potential reference for understanding all related variation.
+This approach aligns sequences directly to each other, enabling each sequence in the pangenome to serve as a potential reference for understanding all related variations.
 To obtain alignments, PGGB applies WFMASH \cite{Guarracino_wfmash_2021}, which applies a generalization of the bidirectional Wavefront Algorithm (BiWFA) \cite{Marco_Sola_2020,Marco_Sola_2023} to generate base-level alignments for homology mappings obtained with an extension of MASHMAP \cite{Jain_2018}.
 MASHMAP provides highly efficient, accurate detection of homologies between genomes \cite{Jain_2018} and even across whole pangenomes \cite{Guarracino_2022}.
-However, the use WFMASH is not required, and PGGB supports the use of any user-defined input alignment set in PAF format.
+However, the use of WFMASH is not required, and PGGB supports the use of any user-defined input alignment set in PAF format.
 
-Pangenome graph induction takes a collection of genomes and alignments between them, and converts them into an equivalent variation graph.
+Pangenome graph induction takes a collection of genomes and alignments between them and converts them into an equivalent variation graph.
 We achieve this with SEQWISH \cite{Garrison_seqwish_2022}, an approach that scales graph induction to terabase-pair scales via a series of disk-backed processing steps.
 
 Input genomes may be completely reconstructed by tracing labeled paths through the nodes of the graph.
@@ -203,7 +203,7 @@ It also recovers transitive homology relationships that may not be present in th
 This property allows us to apply random sparsification to reduce the computational complexity of very large alignment problems.
 For large inputs, PGGB can use a heuristic based on the Erdős–Rényi model of random graphs to set a sparsification threshold for initial mappings.
 When sparsifying, we set the probability of a mapping between homologous sequences significantly above the critical edge probability $p=1/(n-1)$ at which a giant component is expected to arise \cite{bollobas2001evolution}, but far below the $p=1$ at which we suffer quadratic computational costs in $N$ sequences.
-This allows us to dramatically reduce the runtime of alignment and graph induction with neglibible effect on accuracy (\ref{tab:table1}).
+This allows us to dramatically reduce the runtime of alignment and graph induction with negligible effect on accuracy (Table 1).
 
 \begin{figure}{}
     \centering
@@ -215,33 +215,32 @@ This allows us to dramatically reduce the runtime of alignment and graph inducti
 \begin{table}[]
   \label{tab:table1}
 \centering
-\caption{AMD EPYC 7402P 24-Core, 378 Gb of RAM, 1 Tb of SSD. All PGGB runs were execute with by specifying 48 threads. *sparsified}
 {\tiny
 \begin{tabular}{llS[table-number-alignment = center]
 S[table-number-alignment = center]
 S[table-number-alignment = center]ll}
-\multicolumn{1}{c}{\textbf{Pangenome}} & \textbf{Size (bp)} & \textbf{C.} & \textbf{Time (m)} & \textbf{Mem. (Gb)} & \textbf{SNVs} & \textbf{F1-score} \\
-primate4.chr6 & 678663491 & 3.4 & 203.175 & 13.6331 & 1843790 & xxx \\
-primate4.chr7 & 620998032 & 3.3 & 108.19 & 12.6439 & 1634080 & xxx \\
-athaliana7.chr1 & 210174177 & 5.1 & 28.5067 & 9.71046 & 125370 & xxx \\
-scerevisiae8 & 96255507 & 6.4 & 8.78117 & 3.52608 & 55081 & xxx \\
-mouse17.chr19 & 994731502 & 11.5 & 203.804 & 29.4808 & 221030 & xxx \\
-tomato23.chr2 & 1280460312 & 20.6 & 78.53 & 43.842 & 38825 & xxx \\
-soy37.chr18 & 2240871558 & 20.5 & 599.657 & 29.1729 & 101316 & xxx \\
-ecoli50 & 249520474 & 12.5 & 89.346 & 12.9723 & 56759 & xxx \\
-hsapiens90.chr6 & 15508376475 & 81.1 & 1183.33 & 135.525 & 142571 & xxx \\
-scerevisiae142 & 1702093905 & 55.2 & 1021.81 & 112.979 & 62444 & xxx \\
-scerevisiae142* & 1702093905 & 41.4 & 562.891 & 75.9058 & 62150 & xxx \\
-
+\multicolumn{1}{c}{\textbf{Pangenome}} & \textbf{Size (bp)} & \textbf{Compr.} & \textbf{Time (m)} & \textbf{Mem. (Gb)} & \textbf{SNVs} & \textbf{F1-score} \\
+athaliana7.chr1 & 210174177 & 5.1 & 28.51 & 9.71 & 129374 & 0.877267 \\
+ecoli50 & 249520474 & 12.5 & 89.35 & 12.97 & 56915 & 0.947041 \\
+hsapiens90.chr6 & 15508376475 & 81.1 & 1183.33 & 135.52 & 143972 & 0.971475 \\
+mouse17.chr19 & 994731502 & 11.5 & 203.80 & 29.48 & 223951 & 0.907288 \\
+primate14.chr6 & 2635610277 & 6.1 & 1742.37 & 61.3816 & 2886064 & 0.909077 \\
+scerevisiae8 & 96255507 & 6.4 & 8.78 & 3.53 & 53742 & 0.968729 \\
+scerevisiae142 & 1702093905 & 55.2 & 1021.81 & 112.98 & 62796 & 0.955988 \\
+scerevisiae142* & 1702093905 & 41.4 & 562.89 & 75.91 & 62580 & 0.955650 \\
+soy37.chr18 & 2240871558 & 20.5 & 599.66 & 29.17 & 101907 & 0.907878 \\
+tomato23.chr2 & 1280460312 & 20.6 & 78.53 & 43.84 & 39243 & 0.948173 \\
+\\
 \end{tabular}
 }
+\caption{\textbf{Performance of PGGB with pangenomes of difference species.} \\For each pangenome, we report its size, the compression ratio (pangenome size divided by graph size), the PGGB runtime, the maximum memory usage of PGGB, the average number of SNVs (across all haplotypes except the one used as reference) identified with MUMMER4 that we used to evaluate SNVs identified with PGGB, and the average F1-score (across all haplotypes except the one used as reference) computed using MUMMER4's SNVs as ground truth. The name of each pangenome indicates the species and the number of haplotypes. All runs were performed on machines equipped with AMD EPYC 7402P 24-Core, 378 Gb of RAM, and a 1 Tb Solid-State Drive. All PGGB runs were executed with 48 threads. *random sparsification activated}
 \end{table}
 
 We finish our graph building with SMOOTHXG, an iterative post-processing step that locally compresses and simplifies the pangenome graph, a new tool specifically designed for PGGB.
 Although the SEQWISH graph presents a complete, lossless model of the input genomes and their homologies, in our experience it often presents spurious local complexity that can cause problems for diverse types of downstream analysis.
-A key issue is that pairwise alignments derived across our input are not mutually normalized, leading to differing representation of small variants like indels in low-complexity sequence, which in turn generate complex looping motifs that are difficult to process.
+A key issue is that pairwise alignments derived across our input are not mutually normalized, leading to different representations of small variants like indels in low-complexity sequences, which in turn generate complex looping motifs that are difficult to process.
 We partly mitigate this issue by removing short matches from SEQWISH's input alignments.
-This reduces complexity, but also creates a graph which can be locally ``under-aligned'' and does not represent all local pairwise relationships.
+This reduces complexity, but also creates a graph that can be locally ``under-aligned'' and does not represent all local pairwise relationships.
 To resolve this, we apply a local realignment kernel, partial order alignment (POA) \cite{Lee2002}, across all parts of the graph.
 We do so at a scale of around 1 kbp, which is smaller than the size of most nonlinear patterns of structural variation found in genomes \cite{Liao_2022,Vollger_2022}.
 This allows the PGGB graph to represent complex structurally-variable loci as simple loops through a single copy of duplicated sequences \cite{Liao_2022}.
@@ -262,7 +261,7 @@ This allows PGGB to provide input to analyses based on small variants, leading t
 PGGB is thus a multi-sample variant caller for whole genome assemblies.
 
 PGGB has been applied and validated at large scale in projects in the HPRC \cite{Liao_2022}, where it additionally has provided the first sequence-based evidence for systematic recombination between heterologous acrocentric human chromosomes \cite{Guarracino_2022}.
-Here, we present results from its application to a variety of diverse pangenome and comparative genomic contexts (todo: Table 1).
+Here, we present results from its application to a variety of diverse pangenome and comparative genomic contexts (Table 1).
 We provide information on runtime and resource requirements, showing that even for hundreds of (small) eukaryotic whole genomes, PGGB can provide a variation graph within hours.
 Due to lack of ground truth, quality evaluation on real data can be difficult.
 Here, we compare PGGB's output with SNPs detected by MUMMER4 \cite{Marcais_2018}.
@@ -353,18 +352,22 @@ This will allow us to develop conclusive understanding of the links between geno
 \backmatter
 
 \bmhead{Online content}
-Any methods, additional references, Nature Research reporting summaries, source data, extended data, supplementary information, acknowledgements, peer review information; details of
+Any methods, additional references, Nature Research reporting summaries, source data, extended data, supplementary information, acknowledgments, peer review information; details of
 author contributions and competing interests; and statements of
 data and code availability are available at https://doi.org/10.1038/
 s41587-022-01261-x.
 
 \section*{Acknowledgements}
 
-The authors thank members of the HPRC Pangenome Working Group for their insightful discussion and feedback, and members of the HPRC production teams for their development of resources used in our exposition.
+The authors thank members of the HPRC Pangenome Working Group for their insightful discussion and feedback, and members of the HPRC production teams for their development of resources used in our exposition. We gratefully acknowledge the guide of Prof. Nicole Soranzo of the Human Technopole in supporting our work.
 
 \subsection*{Funding}
 
 The authors gratefully acknowledge support from National Institutes of Health/NIDA U01DA047638 (E.G.), National Institutes of Health/NIGMS R01GM123489 (E.G. and P.P.) and NSF PPoSS Award \#2118709 (E.G. and P.P.). S.H. acknowledges funding from the Central Innovation Programme (ZIM) for SMEs of the Federal Ministry for Economic Affairs and Energy of Germany. This work was supported by the BMBF-funded de.NBI Cloud within the German Network for Bioinformatics Infrastructure (de.NBI) (031A532B, 031A533A, 031A533B, 031A534A, 031A535A, 031A537A, 031A537B, 031A537C, 031A537D, 031A538A).
+
+\subsection*{Conflict of interest}
+
+Author J.H. is employed by Computomics GmbH.
 
 %\bmhead{Supplementary information}
 %
@@ -443,7 +446,7 @@ The smoothable blocks are discovered by iterating over all nodes following the p
 \end{inparaenum}
 Blocks are broken at likely Variable Number of Tandem Repeat (VNTR) boundaries and to ensure that the path ranges within each block do not exceed the maximum sequence input size for the POA step described in the next section. If the sequences in a block are of a lower WFA-based clustering identity or of a lower mash-based clustering estimated identity than user defined, then the block is split to preserve such identity levels.
 \subsubsection{Smooth each block}
-For each block, padding extends each block to the left and right. This improves the local alignment at the boundaries of each block. Using a k-mer plus min-hash approach, it is also ensured that only unique sequences land in the POA step which can boost runtime significantly. POA is applied to each block. Optionally, this step generates a multiple sequence alignment in MAF format for each block. %TODO Trimming
+For each block, padding extends each block to the left and right. This improves the local alignment at the boundaries of each block. The k-mer plus min-hash approach ensures that only unique sequences are passed to the POA step, which can significantly reduce runtime. POA is applied to each block. Optionally, this step generates a multiple sequence alignment in MAF format for each block. %TODO Trimming
 \subsubsection{Lace blocks into smoothed graph}
 The smoothed blocks are laced together to the final pangenome graph following their initial input order. As a final step, the graph is unchopped, preserving the maximum possible node lengths in the graph.
 
