@@ -273,7 +273,7 @@ This embedding orders nodes in the graph so that their distance in the order bes
 SMOOTHXG first learns this embedding, then obtains partially overlapping segments of the graph (blocks) to which it then applies POA.
 The realigned blocks are ``laced'' back into a complete variation graph.
 We iterate the entire SMOOTHXG step multiple times (3 by default) to limit edge effects that can occur near block boundaries, progressively refining the learned graph embedding.
-As a final normalization step, we apply GFAFFIX to remove redundant sequences at graph furcations (todo: cite!), and sort the resulting graph using ODGI.
+As a final normalization step, we apply GFAFFIX to remove redundant sequences at graph furcations \cite{Doerr_2023}, and sort the resulting graph using ODGI.
 
 Downstream applications of pangenome graphs are diverse.
 PGGB integrates common steps that help to provide immediate feedback on graph build quality.
@@ -295,7 +295,7 @@ However, while MUMMER4 provides only pairwise comparisons with a target referenc
 As a demonstration of the transformative utility of our approach, we note that many downstream applications that are typically based on polarization of variants (e.g. SNPs) relative to a single reference genome may be directly implemented in the space of variation graphs built with PGGB and related methods.
 This follows from two basic concepts: in the variation graph, nodes are alleles, while genomes can be simply understood as vectors of allele counts.
 Methods based in this vector space allow us to simultaneously consider \emph{all} classes of variation in downstream analyses, without reference bias, an objective which to our knowledge has never before been achieved in bioinformatics with the practical generality provided by PGGB.
-As proof of principle, we put forward a phylogenetic tree constructed directly from distances measured within the pangenome graph produced by PGGB for a build of chromosome six within Hominoidea (TODO: panel X in figure 1), which exactly matches established phylogenies of the clade based on manually curated sets of SNPs that exclude structurally variable regions \cite{Cagan_2016}.
+As proof of principle, we put forward a phylogenetic tree constructed directly from distances measured within the pangenome graph produced by PGGB for a build of chromosome six within Hominoidea (Figure \ref{fig:pggb}D), which exactly matches established phylogenies of the clade based on manually curated sets of SNPs that exclude structurally variable regions \cite{Cagan_2016}.
 
 In summary, we present PGGB, a new, modular, and conceptually straightforward approach to understanding sequence relationships between many complete genomes in both pangenomic and comparative genomics settings.
 Our approach provides a general framework for genome graph building techniques which we expect researchers will upgrade and extend in the future.
