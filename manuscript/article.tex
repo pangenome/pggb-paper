@@ -178,6 +178,28 @@ However, existing methods for constructing pangenome graphs \cite{Li2020,Hickey_
 Meanwhile, although approaches for unbiased pangenome graph construction have been proposed \cite{Minkin_2016,Garrison_seqwish_2022}, these have been limited to the graph induction step, while experience shows that specialized techniques for pangenome alignment and refinement are required to obtain high-quality pangenome builds \cite{Liao_2022}.
 Bias results from attempts to tackle the inevitable computational complexity that arises when building pangenome graphs---which imply all-to-all comparisons that scale quadratically with the number of included genomes \cite{Li2020,Armstrong2020}---or from a goal to structure the resulting graphs so that they are easier to use during read alignment \cite{Hickey_2022}.
 
+\begin{figure}[ht!]
+%    \centering
+	\includegraphics[width=\linewidth]{fig/figure1.pdf}
+	\caption{PGGB algorithm overview (A) and application to a primate pangenome (B-D).
+      (A) PGGB's algorithms and data flows expressed in a pipeline workflow visualization.
+      The primary data flow (red) progresses from FASTA to alignment, graph induction, and graph ``smoothing'', then normalization with GFAFFIX, yielding the final graph (orange).
+      Optional downstream outputs (blue) include diverse statistics, variant calls, and visualizations in 1D and 2D.
+      %Logging information results in a combined report (yellow).
+      (B) A 1D visualization of a pangenome graph built from 14 haplotype-resolved, complete (T2T) primate assemblies homologous to human chromosome 6.
+      The graph has been sorted and groomed (or oriented) using T2T-CHM13 as a guide.
+      Regions of paths that are oriented in the same direction as T2T-CHM13 shown in black, while those in the reverse complement orientation are shown in red.
+      Annotations of chromosome structural features based on GRCh38 (MHC, p-arm, centromere, q-arm) have been injected into the graph as paths, and are rendered at bottom.
+      The p-arm region containing the MHC is inverted in Gibbon relative to other species.
+      Centromeric regions appear largely non-homologous between many species, with the exception of chimpanzee and bonobo and between the orangutans.
+      %Edge visualization is not shown.
+      (C) A 2D visualization, rendered with the same human chromosomal annotations in GFAESTUS \cite{Fischer_2022}, provides an alternative view into the graph that reveals structural variation involving subtelomeric ends causes the graph to circularize.
+      (D) Using ODGI \cite{Guarracino_odgi_2022}, we extract a pairwise distance matrix based on in-graph Jaccard metrics over shared base pairs.
+      This distance matrix yields a phylogenetic tree that exactly matches previous results based on SNPs \cite{Cagan_2016}.
+    }
+	\label{fig:pggb}
+\end{figure}
+
 To overcome these limitations, we propose the PanGenome Graph Builder (PGGB), a reference-free pipeline to construct unbiased pangenome graphs.
 %PGGB is the first whole genome alignment or pangenome construction method to achieve diverse goals.
 Its output presents a base-level representation of the pangenome, including variants of all scales from single nucleotide polymorphisms (SNPs) to structural variants (SVs).
@@ -205,14 +227,7 @@ For large inputs, PGGB can use a heuristic based on the Erdős–Rényi model of
 When sparsifying, we set the probability of a mapping between homologous sequences significantly above the critical edge probability $p=1/(n-1)$ at which a giant component is expected to arise \cite{bollobas2001evolution}, but far below the $p=1$ at which we suffer quadratic computational costs in $N$ sequences.
 This allows us to dramatically reduce the runtime of alignment and graph induction with negligible effect on accuracy (Table 1).
 
-\begin{figure}{}
-%    \centering
-	\includegraphics[width=\linewidth]{fig/pggb-flow-diagram_tools.pdf}
-	\caption{Overview of the pipeline steps of PGGB.}
-	\label{fig:pggb}
-\end{figure}
-
-\begin{table}[]
+\begin{table}[b] %[ht!]
   \label{tab:table1}
 %  \centering
   \setlength{\tabcolsep}{3pt}
