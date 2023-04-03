@@ -182,7 +182,7 @@ To overcome these limitations, we propose the PanGenome Graph Builder (PGGB), a 
 %PGGB is the first whole genome alignment or pangenome construction method to achieve diverse goals.
 Its output presents a base-level representation of the pangenome, including variants of all scales from single nucleotide polymorphisms (SNPs) to structural variants (SVs).
 The graph is unbiased---all genomes are treated equivalently, without input order or phylogenetic dependencies, and any genome may be used as a frame of reference in downstream analysis.
-PGGB makes no assumptions about phylogenetic relationships, orthology groups, or evolutionary histories, allowing data to speak for itself without the risk of implicit bias that may affect inference made on the graph.
+PGGB makes no assumptions about phylogenetic relationships, orthology groups, or evolutionary histories, allowing data to speak for itself without risk of implicit bias that may affect inference made on the graph.
 PGGB is implemented as a modular shell script, integrating independent components via standard text-based file formats, and in this provides a template for future pangenome construction methods.
 The method is practical, scalable to hundreds of genomes, and has been proven accurate through years of development in the Human Pangenome Reference Consortium (HPRC) \cite{Liao_2022,Guarracino_2022} and in the broader bioinformatics community \cite{crysnanto2022comparison,zhang2022fast,Leonard_2022}.
 Here, we describe the specific innovations in the three main phases of the algorithm---alignment, graph creation, and graph normalization---which unlock this result.
@@ -190,7 +190,7 @@ We then use cross-validation with MUMMER4 \cite{Marcais_2018} to demonstrate the
 
 The first step in the PGGB pipeline is sequence alignment.
 To avoid reference and order bias, PGGB uses an all-to-all alignment of the input sequences.
-This approach aligns sequences directly to each other, enabling each sequence in the pangenome to serve as a potential reference for understanding all related variations.
+This approach aligns sequences directly to each other, enabling each sequence in the pangenome to serve as a potential reference for understanding all related variation.
 To obtain alignments, PGGB applies WFMASH \cite{Guarracino_wfmash_2021}, which applies a generalization of the bidirectional Wavefront Algorithm (BiWFA) \cite{Marco_Sola_2020,Marco_Sola_2023} to generate base-level alignments for homology mappings obtained with an extension of MASHMAP \cite{Jain_2018}.
 MASHMAP provides highly efficient, accurate detection of homologies between genomes \cite{Jain_2018} and even across whole pangenomes \cite{Guarracino_2022}.
 However, the use of WFMASH is not required, and PGGB supports the use of any user-defined input alignment set in PAF format.
@@ -206,7 +206,7 @@ When sparsifying, we set the probability of a mapping between homologous sequenc
 This allows us to dramatically reduce the runtime of alignment and graph induction with negligible effect on accuracy (Table 1).
 
 \begin{figure}{}
-    \centering
+%    \centering
 	\includegraphics[width=\linewidth]{fig/pggb-flow-diagram_tools.pdf}
 	\caption{Overview of the pipeline steps of PGGB.}
 	\label{fig:pggb}
@@ -214,8 +214,9 @@ This allows us to dramatically reduce the runtime of alignment and graph inducti
 
 \begin{table}[]
   \label{tab:table1}
-\centering
-{\tiny
+%  \centering
+  \setlength{\tabcolsep}{3pt}
+    {%\footnotesize
 \begin{tabular}{llS[table-number-alignment = center]
 S[table-number-alignment = center]
 S[table-number-alignment = center]ll}
@@ -261,7 +262,7 @@ This allows PGGB to provide input to analyses based on small variants, leading t
 PGGB is thus a multi-sample variant caller for whole genome assemblies.
 
 PGGB has been applied and validated at large scale in projects in the HPRC \cite{Liao_2022}, where it additionally has provided the first sequence-based evidence for systematic recombination between heterologous acrocentric human chromosomes \cite{Guarracino_2022}.
-Here, we present results from its application to a variety of diverse pangenome and comparative genomic contexts (Table 1).
+Here, we present results from its application to a variety of diverse pangenome and comparative genomic contexts (Table \ref{tab:table1}).
 We provide information on runtime and resource requirements, showing that even for hundreds of (small) eukaryotic whole genomes, PGGB can provide a variation graph within hours.
 Due to lack of ground truth, quality evaluation on real data can be difficult.
 Here, we compare PGGB's output with SNPs detected by MUMMER4 \cite{Marcais_2018}.
