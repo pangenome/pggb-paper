@@ -393,67 +393,40 @@ The authors gratefully acknowledge support from National Institutes of Health/NI
 
 Author J.H. is employed by Computomics GmbH.
 
-%\bmhead{Supplementary information}
-%
-%If your article has accompanying supplementary file/s please state so here.
-%
-%Authors reporting data from electrophoretic gels and blots should supply the full unprocessed scans for key as part of their Supplementary information. This may be requested by the editorial team/s if it is missing.
-%
-%Please refer to Journal-level guidance for any specific requirements.
-%
-%\bmhead{Acknowledgments}
-%
-%Acknowledgments are not compulsory.
-%Where included they should be brief. Grant or contribution numbers may be acknowledged.
-%
-%Please refer to Journal-level guidance for any specific requirements.
-%
-%%\section*{Declarations}
-%%
-%%Some journals require declarations to be submitted in a standardised format.
-%%Please check the Instructions for Authors of the journal to which you are submitting to see if you need to complete this section.
-%%If yes, your manuscript must contain the following sections under the heading `Declarations':
-%%
-%%\begin{itemize}
-%%\item Funding
-%%\item Conflict of interest/Competing interests (check journal-specific guidelines for which heading to use)
-%%\item Ethics approval
-%%\item Consent to participate
-%%\item Consent for publication
-%%\item Availability of data and materials
-%%\item Code availability
-%%\item Authors' contributions
-%%\end{itemize}
-%%
-%%\noindent
-%%If any of the sections are not relevant to your manuscript, please include the heading and write `Not applicable' for that section.
-%%
-%%%%===================================================%%
-%%%% For presentation purpose, we have included        %%
-%%%% \bigskip command. please ignore this.             %%
-%%%%===================================================%%
-%%\bigskip
-%%\begin{flushleft}%
-%%Editorial Policies for:
-%%
-%%\bigskip\noindent
-%%Springer journals and proceedings: \url{https://www.springer.com/gp/editorial-policies}
-%%
-%%\bigskip\noindent
-%%Nature Portfolio journals: \url{https://www.nature.com/nature-research/editorial-policies}
-%%
-%%\bigskip\noindent
-%%\textit{Scientific Reports}: \url{https://www.nature.com/srep/journal-policies/editorial-policies}
-%%
-%%\bigskip\noindent
-%%BMC journals: \url{https://www.biomedcentral.com/getpublished/editorial-policies}
-%%\end{flushleft}
+\subsection*{Author contributions}
+
+\emph{Project conception}: Erik Garrison.
+\emph{Experimental execution}: Andrea Guarracino. 
+\emph{Project guidance}: Erik Garrison, Vincenza Colonna, Robert W. Williams, Pjotr Prins.
+\emph{Paper writing and editing}: Erik Garrison, Andrea Guarracino, Simon Heumos, Vincenza Colonna, Robert W. Williams, Pjotr Prins. 
+\emph{Software development}: Erik Garrison, Andrea Guarracino, Simon Heumos, Santiago Marco-Sola, Mwaniki N. Moses.
+\emph{Documentation}: Andrea Guarracino, Simon Heumos. 
+%\emph{Paper writing}: Erik Garrison, Andrea Guarracino, Simon Heumos. 
+\emph{Experimental design}: Erik Garrison. 
+\emph{Quality evaluation}: Erik Garrison, Andrea Guarracino, Lorenzo Tattini. 
+\emph{Testing}: Erik Garrison, Andrea Guarracino, Simon Heumos, Flavia Villani, Zhigui Bao, Lorenzo Tattini, Jörg Hagmann, Sebastian Vorbrugg, Christian Kubica, Kaisa Thorell, Rachel L. Rusholme-Pilcher, Zuyu Yang, Mwaniki N. Moses, Franklin L. Nobrega, Hao Chen, Peter H. Sudmant. 
+\emph{Mus musculus and Rattus Norvegicus}: Flavia Villani, David G. Ashbrook, Hao Chen, Vincenza Colonna. 
+\emph{Tomato pangenome}: Zhigui Bao. 
+\emph{S. cerevisiae and S. paradoxus}: Lorenzo Tattini, Gianni Liti. 
+\emph{Soy G.max (Cannabis C.sativa)}: Jörg Hagmann. 
+\emph{A. thaliana}: Sebastian Vorbrugg, Christian Kubica. 
+\emph{Algorithm development}: Santiago Marco-Sola. 
+\emph{Helicobacter pylori}: Kaisa Thorell, Emilio Rudbeck. 
+%\emph{Triticum aestivum chromosome arm/ROI analysis}: Rachel L. Rusholme-Pilcher. 
+\emph{Neisseria mingitidis}: Zuyu Yang. 
+\emph{SARS-CoV-2 dataset}: Mwaniki N. Moses. 
+\emph{E. coli and Coliphages}: Franklin L. Nobrega, Yi Wu. 
+\emph{Primate pangenome}: Peter H. Sudmant. 
+\emph{High Performance Computing management}: Pjotr Prins. 
 
 \begin{appendices}
 
-\section{Section title of first appendix}\label{secA1}
+\section{PGGB-specific methods}\label{secA1}
 
-An appendix contains supplementary information that is not an essential part of the text itself but which may be helpful in providing a more comprehensive understanding of the research problem or it is information that is too cumbersome to be included in the body of the paper.
+Here we provide details about components which are not described in other publications.
+Our primary focus is on SMOOTHXG, which is the main ``glue'' that ties together the PGGB pipeline into a coherent system.
+Through a series of passes over the pangenome, SMOOTHXG normalizes the graph into a structure that provides expected local nad global characteristics.
+This resolves key problems encountered in earlier attempts to implement all-vs-all alignment based graph construction (as in SEQWISH).
 
 \subsection{SMOOTHXG}
 
