@@ -152,7 +152,7 @@
 
 \abstract{
   Pangenome graphs can represent all variation between multiple genomes, but existing methods for constructing them are biased due to reference-guided approaches.
-  In response, we have developed PGGB, a reference-free pipeline for constructing unbiased pangenome graphs.
+  In response, we have developed PanGenome Graph Builder (PGGB), a reference-free pipeline for constructing unbiased pangenome graphs.
   PGGB uses all-to-all whole-genome alignments and learned graph embeddings to build and iteratively refine a model in which we can identify variation, measure conservation, detect recombination events, and infer phylogenetic relationships.
   %, providing an efficient and unbiased tool for studying sequence evolution and variation in diverse species.
 }
@@ -184,7 +184,7 @@ Pangenome graphs are powerful models that can represent all genetic variation be
 They allow us to identify variation, measure conservation, detect recombination events, and infer phylogenetic relationships, making them valuable tools for studying sequence evolution and variation in diverse species \cite{Armstrong2020,Guarracino_odgi_2022}.
 However, existing methods for constructing pangenome graphs \cite{Li2020,Hickey_2022} are biased due to their reference and tree-guided approaches \cite{Armstrong2020,Noll_2022}, which can lead to incomplete and unstable representations of genetic variation \cite{Garrison_seqwish_2022}.
 Meanwhile, although approaches for unbiased pangenome graph construction have been proposed \cite{Minkin_2016,Garrison_seqwish_2022}, these have been limited to the graph induction step, while experience shows that specialized techniques for pangenome alignment and refinement are required to obtain high-quality pangenome builds \cite{Liao_2022}.
-Bias results from attempts to tackle the inevitable computational complexity that arises when building pangenome graphs---which imply all-to-all comparisons that scale quadratically with the number of included genomes \cite{Li2020,Armstrong2020}---or from a goal to structure the resulting graphs so that they are easier to use during read alignment \cite{Hickey_2022}.
+Bias results from attempts to tackle the inevitable computational complexity that arises when building pangenome graphs, which imply all-to-all comparisons that scale quadratically with the number of included genomes \cite{Li2020,Armstrong2020}, or from a goal to structure the resulting graphs so that they are easier to use during read alignment \cite{Hickey_2022}.
 
 \begin{figure}[ht!]
 %    \centering
