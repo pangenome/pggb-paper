@@ -771,7 +771,7 @@
 	\ifnum\emailcnt>0\relax%
     \ifx\corrauthemail\@empty\else{\ifnum\aucount>1*\fi}%
          \emailfont%
-	   Corresponding author(s). E-mail(s): \corrauthemail\par\fi%
+	   Corresponding author. E-mail: \corrauthemail\par\fi%
 	   \ifx\authemail\@empty\else Contributing authors:\ \authemail\fi%
         \fi%
         \ifequalcont{\par$^{\dagger}$\@equalconttext\par}\fi%

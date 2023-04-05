@@ -106,12 +106,14 @@
 \author[13]{\fnm{Rachel L.} \sur{Rusholme-Pilcher}}
 \author[6,7]{\fnm{Gianni} \sur{Liti}}
 \author[14]{\fnm{Emilio} \sur{Rudbeck}}
+\author[3,4]{\fnm{Sven} \sur{Nahnsen}}
 \author[15]{\fnm{Zuyu} \sur{Yang}}
 \author[16]{\fnm{Mwaniki N.} \sur{Moses}}
 \author[17]{\fnm{Franklin L.} \sur{Nobrega}}
 \author[17]{\fnm{Yi} \sur{Wu}}
 \author[18]{\fnm{Hao} \sur{Chen}}
 \author[19]{\fnm{Peter H.} \sur{Sudmant}}
+\author[2]{\fnm{Nicole} \sur{Soranzo}}
 \author[1]{\fnm{Vincenza} \sur{Colonna}}
 \author[1]{\fnm{Robert W.} \sur{Williams}}
 \author[1]{\fnm{Pjotr} \sur{Prins}}
@@ -134,7 +136,6 @@
 \affil[17]{School of Biological Sciences, Faculty of Environmental and Life Sciences, University of Southampton, Southampton, UK}
 \affil[18]{Department of Pharmacology, Addiction Science and Toxicology, University of Tennessee Health Science Center, Memphis, TN}
 \affil[19]{Department of Integrative Biology, University of California Berkeley, Berkeley, CA}
-
 
 %%==================================%%
 %% sample for unstructured abstract %%
@@ -397,7 +398,7 @@ Author J.H. is employed by Computomics GmbH.
 
 \emph{Project conception}: Erik Garrison.
 \emph{Experimental execution}: Andrea Guarracino. 
-\emph{Project guidance}: Erik Garrison, Vincenza Colonna, Robert W. Williams, Pjotr Prins.
+\emph{Project guidance}: Erik Garrison, Sven Nahnsen, Nicole Soranzo, Vincenza Colonna, Robert W. Williams, Pjotr Prins.
 \emph{Paper writing and editing}: Erik Garrison, Andrea Guarracino, Simon Heumos, Vincenza Colonna, Robert W. Williams, Pjotr Prins. 
 \emph{Software development}: Erik Garrison, Andrea Guarracino, Simon Heumos, Santiago Marco-Sola, Mwaniki N. Moses.
 \emph{Documentation}: Andrea Guarracino, Simon Heumos. 
@@ -421,12 +422,13 @@ Author J.H. is employed by Computomics GmbH.
 
 \begin{appendices}
 
-\section{PGGB-specific methods}\label{secA1}
+\section{Methods}\label{secA1}
 
 Here we provide details about components which are not described in other publications.
 Our primary focus is on SMOOTHXG, which is the main ``glue'' that ties together the PGGB pipeline into a coherent system.
-Through a series of passes over the pangenome, SMOOTHXG normalizes the graph into a structure that provides expected local nad global characteristics.
-This resolves key problems encountered in earlier attempts to implement all-vs-all alignment based graph construction (as in SEQWISH).
+Through a series of passes over the pangenome, SMOOTHXG reshapes the graph to reduce local complexity and underalignment.
+This resolves key problems encountered in earlier attempts to implement all-vs-all alignment based graph construction \cite{Llamas_2021,Garrison_seqwish_2022}, which typically resulted in very complex, looping, graph motifs at small scales, and redundancy caused by match filtering.
+We additionally provide a description of the evaluation method we use in our cross-validation experiments where PGGB graphs are compared with SNPs determined by MUMMER4.
 
 \subsection{SMOOTHXG}
 
@@ -454,6 +456,10 @@ The smoothed blocks are laced together to the final pangenome graph following th
 	\caption{Overview of the algorithmic steps in SMOOTHXG.}
 	\label{fig:smoothxg}
 \end{figure}
+
+\subsection{Validation experiments}
+
+Hi.
 
 %%=============================================%%
 %% For submissions to Nature Portfolio Journals %%
