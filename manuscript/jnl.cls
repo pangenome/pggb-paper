@@ -454,7 +454,7 @@
 \def\Titlefont{\reset@font\fontsize{17bp}{22.5bp}\selectfont\titraggedcenter}%
 \def\SubTitlefont{\reset@font\fontsize{14bp}{16.5bp}\selectfont\titraggedcenter}%
 \def\Authorfont{\reset@font\fontsize{10bp}{11bp}\selectfont\boldmath\titraggedcenter}%
-\def\addressfont{\reset@font\fontsize{6bp}{7bp}\selectfont\titraggedcenter}%
+\def\addressfont{\reset@font\fontsize{5bp}{6bp}\selectfont\titraggedcenter}%
 \def\emailfont{\reset@font\fontsize{8bp}{9bp}\selectfont\titraggedcenter}%
 \def\abstractheadfont{\reset@font\fontsize{9bp}{11bp}\bfseries\selectfont\titraggedcenter}%
 \def\abstractsubheadfont{\reset@font\fontsize{9bp}{11bp}\bfseries\selectfont}%
@@ -746,7 +746,7 @@
 
 %% Article Header Definition
 \renewcommand{\@maketitle}{\newpage\null%
-    \if@remarkboxon\vbox to 0pt{\vspace*{-78pt}\hspace*{-18pt}\FMremark}\else\vskip21pt\fi%%\par%
+    \if@remarkboxon\vbox to 0pt{\vspace*{-78pt}\hspace*{-18pt}\FMremark}\else\vskip10pt\fi%%\par%
     \hsize\textwidth\parindent0pt%%%\vskip7pt%
     %% Aritle Type
     {\hbox to \textwidth{{\Artcatfont\ArtType\hfill}\par}}
@@ -764,10 +764,10 @@
     %% Aritle Authors, Address and Correspondings
     \ifnum\aucount>0
         \global\punctcount\aucount%
-        \vskip20pt%
+        \vskip18pt%
         \artauthors\par%%     authors and emails
         {\vskip7pt\addressfont\auaddress\par%%      corresponding adress
-	 \removelastskip\vskip14pt%
+	 \removelastskip\vskip10pt%
 	\ifnum\emailcnt>0\relax%
     \ifx\corrauthemail\@empty\else{\ifnum\aucount>1*\fi}%
          \emailfont%
@@ -775,7 +775,7 @@
 	   \ifx\authemail\@empty\else Contributing authors:\ \authemail\fi%
         \fi%
         \ifequalcont{\par$^{\dagger}$\@equalconttext\par}\fi%
-	 \removelastskip\vskip24pt%
+	 \removelastskip\vskip10pt%
         \ifpresentaddress{\par\@presentaddresstext\par}\fi%
 	}
      \fi%
@@ -790,7 +790,7 @@
     \fi%
     %%{\printhistory\par}%
     %%{\ifx\@motto\empty\else\@motto\fi}%
-    \removelastskip\vskip36pt\vskip0pt}%
+    \removelastskip\vskip14pt\vskip0pt}%
 
 %% Printing Article Header
 \renewcommand\maketitle{\par
