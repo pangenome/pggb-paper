@@ -24,9 +24,9 @@
      inkscape:pagecheckerboard="0"
      inkscape:document-units="mm"
      showgrid="false"
-     inkscape:zoom="0.65169908"
-     inkscape:cx="778.73364"
-     inkscape:cy="554.70386"
+     inkscape:zoom="0.47076828"
+     inkscape:cx="1103.5153"
+     inkscape:cy="553.35079"
      inkscape:window-width="1440"
      inkscape:window-height="836"
      inkscape:window-x="0"
@@ -8853,11 +8853,11 @@ hBBCCCGEEEJ86iS0IoQQQgghhBBCCCGEEEIIIYQQQgghPnX/DwAo7vHjVShrAAAAAElFTkSuQmCC
            style="font-variant:normal;font-size:16px;font-family:CairoFont-0;-inkscape-font-specification:CairoFont-0-0;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
            id="text25619"
            x="851.43671"
-           y="419.78387"><tspan
+           y="419.51709"><tspan
              x="851.43671 862.49268 866.97272 871.4527 875.86871 885.80469 893.51666 897.72467 902.14069 913.19672 917.6767 922.15668 926.57269 937.62866 942.1087 946.68469 956.17267 965.91669 980.57269 989.5647 999.30865"
-             y="419.78387"
              sodipodi:role="line"
-             id="tspan25617">All vs. All Alignment</tspan></text>
+             id="tspan25617"
+             y="419.51709">All vs. All Alignment</tspan></text>
         <text
            style="font-variant:normal;font-size:14px;font-family:CairoFont-1;-inkscape-font-specification:CairoFont-1-0;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
            id="text25627"
@@ -8917,9 +8917,9 @@ hBBCCCGEEEJ86iS0IoQQQgghhBBCCCGEEEIIIYQQQgghPnX/DwAo7vHjVShrAAAAAElFTkSuQmCC
            style="font-variant:normal;font-size:16px;font-family:CairoFont-0;-inkscape-font-specification:CairoFont-0-0;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
            id="text25649"
            x="1026.8055"
-           y="419.98792"><tspan
+           y="419.51709"><tspan
              x="1026.8055 1038.1014 1044.9495 1054.1014 1063.7175 1073.4935 1077.9095 1082.7734 1092.5175 1102.2615 1111.8774 1119.9095 1126.5175 1131.0935 1140.5334"
-             y="419.98792"
+             y="419.51709"
              sodipodi:role="line"
              id="tspan25647">Graph Induction</tspan></text>
         <g
@@ -9197,9 +9197,9 @@ hBBCCCGEEEJ86iS0IoQQQgghhBBCCCGEEEIIIYQQQgghPnX/DwAo7vHjVShrAAAAAElFTkSuQmCC
            style="font-variant:normal;font-size:16px;font-family:CairoFont-0;-inkscape-font-specification:CairoFont-0-0;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
            id="text25911"
            x="1172.5186"
-           y="419.89191"><tspan
+           y="419.51709"><tspan
              x="1172.5186 1181.7505 1196.4065 1205.8466 1215.2865 1221.8945 1231.6705 1236.0865 1247.3824 1254.2305 1263.3824 1272.9985"
-             y="419.89191"
+             y="419.51709"
              sodipodi:role="line"
              id="tspan25909">Smooth Graph</tspan></text>
         <text
@@ -9521,14 +9521,14 @@ hBBCCCGEEEJ86iS0IoQQQgghhBBCCCGEEEIIIYQQQgghPnX/DwAo7vHjVShrAAAAAElFTkSuQmCC
                transform="translate(508.74019,127.026)"
                style="font-variant:normal;font-size:16px;font-family:CairoFont-0;-inkscape-font-specification:CairoFont-0-0;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
                id="text25995"><tspan
-                 x="0 11.344 20.336 34.992001 43.936001 53.360001 62.352001 66.767998 76 85.615997 94.767998 101.328 110.32 114.736 126.32 135.75999 145.504 154.496"
-                 y="0"
+                 id="tspan25991"
                  sodipodi:role="line"
-                 id="tspan25991">Remove Spare Nodes</tspan><tspan
+                 x="0"
+                 y="0" /><tspan
                  x="321.08777 331.87177 341.95178 351.07178 355.48776 364.71979 371.32779 380.47977 387.08777 391.66379 399.37576 405.98376 410.55978 418.59177"
                  y="-0.28802559"
-                 sodipodi:role="line"
-                 id="tspan25993">VCF Statistics</tspan></text>
+                 id="tspan25993"
+                 sodipodi:role="line">VCF Statistics</tspan></text>
           </g>
         </g>
         <g
@@ -10476,6 +10476,17 @@ hBBCCCGEEEJ86iS0IoQQQgghhBBCCCGEEEIIIYQQQgghPnX/DwAo7vHjVShrAAAAAElFTkSuQmCC
                sodipodi:role="line"
                id="tspan26557">...</tspan></text>
         </g>
+        <text
+           xml:space="preserve"
+           style="font-size:15.4021px;line-height:1.25;font-family:CairoFont-0;-inkscape-font-specification:CairoFont-0;text-align:end;text-anchor:end;stroke-width:0.753403"
+           x="1304.6349"
+           y="419.35214"
+           id="text227251"><tspan
+             sodipodi:role="line"
+             id="tspan227249"
+             style="font-size:15.4021px;text-align:start;text-anchor:start;stroke-width:0.753403"
+             x="1304.6349"
+             y="419.35214">Remove Redundancy</tspan></text>
       </g>
     </g>
     <image
