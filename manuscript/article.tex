@@ -251,7 +251,7 @@ This will let us reconstruct all transitive relationships in the variation graph
 %This corresponds to a giant component connecting all genomes at each part of the SEQWISH alignment graph.
 We thus set a sparsification parameter than ignores mappings with a probability $P_{sparse} \gg P_{critical}$, allowing us to avoid the expected $O(N^2)$ costs implied when $P=1$.
 %Our intuition is that, if the graph is based on homologous genomes, we expect all possible pairs of mappings between contigs to be valid, but the vast majority will be redundant, and discoverable via transitive relationships in the alignment graph processed by SEQWISH.
-This allows us to dramatically reduce the runtime of alignment and graph induction with negligible effect on accuracy (Table 1).
+This allows us to dramatically reduce the runtime of alignment and graph induction with negligible effect on accuracy (Table 1), e.g. $10\times$ increase in genomes requires only $20\times$ increase in runtime.
 %, e.g. with sparsification we pay 1/5th the expected costs for a 10-fold increase in \textit{E. coli} genomes.
 %, e.g. using sparsification for \textit{E. coli} a 10-fold increase in genomes requires only a 20-fold increase in runtime.
 %for instance for \textit{E. coli} we require only $\approx 20\times$ the runtime for a 10-fold increase in genomes, while without sparsification we would expect a $100\times$ increase.
