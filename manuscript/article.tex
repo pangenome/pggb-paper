@@ -193,7 +193,7 @@ Bias results from attempts to tackle the inevitable computational complexity tha
 	\includegraphics[width=\linewidth]{fig/figure1.pdf}
 	\caption{
       \textbf{PGGB and its immediate downstream applications.}
-      (A) PGGB's algorithms and data flows expressed in a pipeline workflow visualization.
+      (A) Visualization of PGGB's algorithms and data flows.
       The primary data flow (red) progresses from FASTA to alignment, graph induction, and graph ``smoothing'', then normalization with GFAFFIX, yielding the final graph (orange).
       Optional downstream outputs (blue) include statistics, variant calls (on multiple references), and visualizations in 1D and 2D.
       % which can be summarized in a MultiQC report.
@@ -201,7 +201,7 @@ Bias results from attempts to tackle the inevitable computational complexity tha
       (B) A 1D visualization of a pangenome graph built from 14 haplotype-resolved, complete (T2T) primate assemblies homologous to human chromosome 6.
       %The graph has been sorted and groomed (or oriented) using T2T-CHM13 as a guide.
       Regions of paths that are oriented in the same direction as T2T-CHM13 shown in black, while those in the reverse complement orientation are shown in red.
-      Annotations of the MHC, p-arm, centromere, q-arm have been injected into the graph as paths, highlighting features of the structural evolution of this chromosome.
+      T2T-CHM13 annotations of the MHC, p-arm, centromere, q-arm have been injected into the graph as paths, highlighting features of the structural evolution of this chromosome.
       The p-arm region containing the MHC is inverted in Gibbon relative to other species.
       Centromeric regions appear largely non-homologous among many species, with the exception of chimpanzee and bonobo and between the orangutans.
       %Edge visualization is not shown.
@@ -249,21 +249,22 @@ This allows us to dramatically reduce the runtime of alignment and graph inducti
 \begin{tabular}{llS[table-number-alignment = center]
 S[table-number-alignment = center]
 S[table-number-alignment = center]ll}
-\multicolumn{1}{c}{\textbf{Pangenome}} & \textbf{Size (bp)} & \textbf{Compr.} & \textbf{Time (m)} & \textbf{Mem. (Gb)} & \textbf{SNVs} & \textbf{F1-score} \\
-athaliana7.chr1 & 210174177 & 5.1 & 28.51 & 9.71 & 129374 & 0.877267 \\
-ecoli50 & 249520474 & 12.5 & 89.35 & 12.97 & 56915 & 0.947041 \\
-hsapiens90.chr6 & 15508376475 & 81.1 & 1183.33 & 135.52 & 143972 & 0.971475 \\
-mouse17.chr19 & 994731502 & 11.5 & 203.80 & 29.48 & 223951 & 0.907288 \\
-primate14.chr6 & 2635610277 & 6.1 & 1742.37 & 61.3816 & 2886064 & 0.909077 \\
-scerevisiae8 & 96255507 & 6.4 & 8.78 & 3.53 & 53742 & 0.968729 \\
-scerevisiae142 & 1702093905 & 55.2 & 1021.81 & 112.98 & 62796 & 0.955988 \\
-scerevisiae142* & 1702093905 & 41.4 & 562.89 & 75.91 & 62580 & 0.955650 \\
-soy37.chr18 & 2240871558 & 20.5 & 599.66 & 29.17 & 101907 & 0.907878 \\
-tomato23.chr2 & 1280460312 & 20.6 & 78.53 & 43.84 & 39243 & 0.948173 \\
+\multicolumn{1}{c}{\textbf{Pangenome}} & \textbf{Size (bp)} & \textbf{Compr.} & \textbf{Time (m)} & \textbf{Mem. (GB)} & \textbf{SNVs} & \textbf{F1-score} \\
+athaliana7.chr1 & 210174177 & 5.12 & 28.51 & 9.71 & 129374 & 0.877267 \\
+ecoli50 & 249520474 & 12.56 & 89.35 & 12.97 & 56915 & 0.947041 \\
+ecoli500* & 2572341327 & 23.99 & 1816.66 & 134.59 & 58259 & 0.936551 \\
+hsapiens90.chr6 & 15508376475 & 81.17 & 1183.33 & 135.52 & 143972 & 0.971475 \\
+mouse17.chr19 & 994731502 & 11.52 & 203.80 & 29.48 & 223951 & 0.907288 \\
+primate14.chr6 & 2635610277 & 6.18 & 1742.37 & 61.38 & 2886064 & 0.909077 \\
+scerevisiae8 & 96255507 & 6.47 & 8.78 & 3.53 & 53742 & 0.968729 \\
+scerevisiae142 & 1702093905 & 55.29 & 1021.81 & 112.98 & 62796 & 0.955988 \\
+scerevisiae142* & 1702093905 & 41.41 & 562.89 & 75.91 & 62580 & 0.955650 \\
+soy37.chr18 & 2240871558 & 20.50 & 599.66 & 29.17 & 101907 & 0.907878 \\
+tomato23.chr2 & 1280460312 & 20.69 & 78.53 & 43.84 & 39243 & 0.948173 \\
 \\
 \end{tabular}
 }
-    \caption{\textbf{Performance of PGGB with pangenomes of difference species.} \\For each pangenome, we report its size, the compression ratio (pangenome sequence length divided by graph size), the PGGB runtime, the maximum memory usage of PGGB, the average number of SNVs (across all haplotypes except the one used as reference) identified with MUMMER4 that we used to evaluate SNVs identified with PGGB, and the average F1-score (across all haplotypes except the one used as reference) computed using MUMMER4's SNVs as ground truth. The name of each pangenome indicates the species and the number of haplotypes. All runs were performed on machines equipped with AMD EPYC 7402P 24-Core, 378 Gb of RAM, and a 1 Tb Solid-State Drive. All PGGB runs were executed with 48 threads. *random sparsification activated}
+    \caption{\textbf{Performance of PGGB with pangenomes of difference species.} \\For each pangenome, we report its size, the compression ratio (pangenome sequence length divided by graph size), the PGGB runtime, the maximum memory usage of PGGB, the average number of SNVs (across all haplotypes except the one used as reference) identified with MUMMER4 that we used to evaluate SNVs identified with PGGB, and the average F1-score (across all haplotypes except the one used as reference) computed using MUMMER4's SNVs as ground truth. The name of each pangenome indicates the species and the number of haplotypes. All runs were performed on machines equipped with AMD EPYC 7402P 24-Core, 378 GB of RAM, and a 1 TB Solid-State Drive. All PGGB runs were executed with 48 threads. *random sparsification activated}
 \end{table}
 
 We finish our graph building with SMOOTHXG, an iterative post-processing step that locally compresses and simplifies the pangenome graph, a new tool specifically designed for PGGB.
