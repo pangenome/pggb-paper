@@ -190,7 +190,8 @@ Bias results from attempts to tackle the inevitable computational complexity tha
 \begin{figure}[ht!]
 %    \centering
 	\includegraphics[width=\linewidth]{fig/figure1.pdf}
-	\caption{PGGB and its immediate downstream applications.
+	\caption{
+      \textbf{PGGB and its immediate downstream applications.}
       (A) PGGB's algorithms and data flows expressed in a pipeline workflow visualization.
       The primary data flow (red) progresses from FASTA to alignment, graph induction, and graph ``smoothing'', then normalization with GFAFFIX, yielding the final graph (orange).
       Optional downstream outputs (blue) include diverse statistics, variant calls, and visualizations in 1D and 2D.
@@ -260,7 +261,7 @@ tomato23.chr2 & 1280460312 & 20.6 & 78.53 & 43.84 & 39243 & 0.948173 \\
 \\
 \end{tabular}
 }
-\caption{\textbf{Performance of PGGB with pangenomes of difference species.} \\For each pangenome, we report its size, the compression ratio (pangenome sequence length divided by graph size), the PGGB runtime, the maximum memory usage of PGGB, the average number of SNVs (across all haplotypes except the one used as reference) identified with MUMMER4 that we used to evaluate SNVs identified with PGGB, and the average F1-score (across all haplotypes except the one used as reference) computed using MUMMER4's SNVs as ground truth. The name of each pangenome indicates the species and the number of haplotypes. All runs were performed on machines equipped with AMD EPYC 7402P 24-Core, 378 Gb of RAM, and a 1 Tb Solid-State Drive. All PGGB runs were executed with 48 threads. *random sparsification activated}
+    \caption{\textbf{Performance of PGGB with pangenomes of difference species.} \\For each pangenome, we report its size, the compression ratio (pangenome sequence length divided by graph size), the PGGB runtime, the maximum memory usage of PGGB, the average number of SNVs (across all haplotypes except the one used as reference) identified with MUMMER4 that we used to evaluate SNVs identified with PGGB, and the average F1-score (across all haplotypes except the one used as reference) computed using MUMMER4's SNVs as ground truth. The name of each pangenome indicates the species and the number of haplotypes. All runs were performed on machines equipped with AMD EPYC 7402P 24-Core, 378 Gb of RAM, and a 1 Tb Solid-State Drive. All PGGB runs were executed with 48 threads. *random sparsification activated}
 \end{table}
 
 We finish our graph building with SMOOTHXG, an iterative post-processing step that locally compresses and simplifies the pangenome graph, a new tool specifically designed for PGGB.
