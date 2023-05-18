@@ -453,13 +453,13 @@
 \def\Artcatfont{\reset@font\fontsize{8bp}{10bp}\selectfont}%
 \def\Titlefont{\reset@font\fontsize{17bp}{22.5bp}\selectfont\titraggedcenter}%
 \def\SubTitlefont{\reset@font\fontsize{14bp}{16.5bp}\selectfont\titraggedcenter}%
-\def\Authorfont{\reset@font\fontsize{10bp}{11bp}\selectfont\boldmath\titraggedcenter}%
+\def\Authorfont{\reset@font\fontsize{10.5bp}{11bp}\selectfont\boldmath\titraggedcenter}%
 \def\addressfont{\reset@font\fontsize{5bp}{6bp}\selectfont\titraggedcenter}%
 \def\emailfont{\reset@font\fontsize{8bp}{9bp}\selectfont\titraggedcenter}%
 \def\abstractheadfont{\reset@font\fontsize{9bp}{11bp}\bfseries\selectfont\titraggedcenter}%
 \def\abstractsubheadfont{\reset@font\fontsize{9bp}{11bp}\bfseries\selectfont}%
 \def\abstractfont{\reset@font\fontsize{9bp}{11bp}\selectfont\leftskip=24pt\rightskip=24pt}%
-\def\keywordfont{\reset@font\fontsize{8bp}{9.5bp}\selectfont\leftskip=24pt\rightskip=24pt plus0.5fill}%
+\def\keywordfont{\reset@font\fontsize{8bp}{8.5bp}\selectfont\leftskip=24pt\rightskip=24pt plus0.5fill}%
 \def\historyfont{\reset@font\fontsize{8bp}{9.5bp}\selectfont\leftskip=24pt\rightskip=24pt plus0.5fill}%
 
 %% Article Type
@@ -663,7 +663,7 @@
 %
 %% Keywords
 \def\keywordname{Keywords}%
-\def\keywords#1{\ifx#1\empty\else\def\@keywords{\par\addvspace{10pt}{\keywordfont{\bfseries\keywordname:} #1\par}}\fi}%
+\def\keywords#1{\ifx#1\empty\else\def\@keywords{\par\addvspace{12pt}{\keywordfont{\bfseries\keywordname:} #1\par}}\fi}%
 \def\@keywords{}%
 
 %% PACs
@@ -764,7 +764,7 @@
     %% Aritle Authors, Address and Correspondings
     \ifnum\aucount>0
         \global\punctcount\aucount%
-        \vskip18pt%
+        \vskip12pt%
         \artauthors\par%%     authors and emails
         {\vskip7pt\addressfont\auaddress\par%%      corresponding adress
 	 \removelastskip\vskip10pt%
