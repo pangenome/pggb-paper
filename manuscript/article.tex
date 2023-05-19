@@ -311,7 +311,7 @@ This embedding orders nodes in the graph so that their distance in the order bes
 SMOOTHXG first learns this embedding, then obtains partially overlapping segments of the graph (blocks) to which it then applies POA.
 The realigned blocks are ``laced'' back into a complete variation graph.
 We iterate the entire SMOOTHXG step multiple times (3 by default) to limit edge effects that can occur near block boundaries, progressively refining the learned graph embedding.
-As a final normalization step, we apply GFAFFIX to compress redundant nodes \cite{Doerr_2023}, and sort the resulting graph using ODGI \cite{Guarracino_odgi_2022}.
+As a final normalization step, we apply GFAFFIX to compress redundant nodes \cite{Doerr_2023} and use ODGI to make a final sort for the modified graph \cite{Guarracino_odgi_2022}.
 
 Downstream applications of pangenome graphs are diverse.
 PGGB integrates common steps that help to provide immediate feedback on graph build quality.
