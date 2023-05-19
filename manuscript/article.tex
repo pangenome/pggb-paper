@@ -512,7 +512,7 @@ To simplify the sequence partitioning process for users, we provide such a workf
     \item 
     \textbf{Homology detection.} We perform pairwise mapping of the input sequences with WFMASH \cite{Guarracino_wfmash_2021} to identify homologus regions, specifically focusing on their location, size and estimated identity. We do not require base-level alignment; by omitting this step, we accelerate the homology detection.
     \item
-    \textbf{Construction of the mapping graph.}
+    \textbf{Mapping graph construction.}
     We use the homology map to build a mapping graph. In contrast to a variation graph, each node in a mapping graph represents an input sequence, with edges representing mappings between these sequences. The edges are weighted, with each weighting factor given by the product of the length of the mapping and its estimated sequence identity.
     \item
     \textbf{Community detection.} We apply the Leiden algorithm \cite{Traag2019} to detect the underlying communities present in the mapping graph. In the context of community detection, a community is a group of nodes within a larger graph that are more densely connected to each other than they are to the rest of the graph. The Leiden algorithm aims to maximize modularity by partitioning a graph into distinct, densely connected sets of nodes. Modularity is a measure to quantify the strength of the division of a graph into communities. It evaluates the density of links within communities compared to the density of links between communities. A higher modularity indicates a stronger and more defined community structure within the graph. By using a weighted mappping graph, we place more emphasis on the strongest homologies for community detection.
