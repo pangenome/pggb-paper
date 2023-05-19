@@ -206,24 +206,17 @@ Although approaches for unbiased pangenome graph construction have been proposed
 %    \centering
 	\includegraphics[width=\linewidth]{fig/figure1.pdf}
 	\caption{
-      \textbf{PGGB and its downstream applications.}
-      (A) Visualization of PGGB's algorithms and data flows.
-      The primary data flow (red) progresses from FASTA to alignment, graph induction, and graph ``smoothing'', then normalization with GFAFFIX, yielding the final graph (orange).
-      Optional downstream outputs (blue) include statistics, variant calls (on multiple references), and graph visualizations in 1D and 2D.
-      % which can be summarized in a MultiQC report.
-      %Logging information results in a combined report (yellow).
-      (B) A 1D visualization of a pangenome graph built from 14 haplotype-resolved, complete (T2T) primate assemblies homologous to human chromosome 6 (all-vs-all alignments shown above in A).
-      %The graph has been sorted and groomed (or oriented) using T2T-CHM13 as a guide.
-      Regions of paths that are oriented in the same direction as T2T-CHM13 shown in black, while those in the reverse complement orientation are shown in red.
-      T2T-CHM13 annotations of the Major Histocompatibility Complex (MHC), p-arm, centromere, q-arm have been injected into the graph as paths, highlighting features of the structural evolution of this chromosome.
-      The p-arm region containing the MHC is inverted in Gibbon relative to other species.
-      Centromeric regions appear largely non-homologous among many species, with the exception of chimpanzee and bonobo and between the orangutans.
-      %Edge visualization is not shown.
-      (C) A 2D visualization, rendered with the same human chromosomal annotations in GFAESTUS \cite{Fischer_2022}, %provides an alternative view into the graph which
-      suggests that structural variation involving subtelomeric ends has caused the graph to circularize.
+      \textbf{PGGB and applications.}
+      (A) PGGB’s algorithms/data flows.
+      Primary flow (red) proceeds from FASTA to alignment, graph induction, smoothing, to normalization with GFAF-FIX, ending with final graph (orange). Optional outputs (blue): statistics, variant calls, and 1D/2D graph visualizations.
+      (B) 1D pangenome graph visualization using 14 haplotype-resolved primate assemblies homologous to human chromosome 6.
+      T2T-CHM13 annotations (Major Histocompatibility Complex, p-arm, centromere, q-arm) are shown.
+      The p-arm region with the MHC is inverted in Gibbon.
+      Centromeric regions appear largely non-homologous among many species, with the exception of between chimpanzee and bonobo and between the orangutans.
+      (C) 2D visualization, rendered with the same human chromosomal annotations in GFAESTUS \cite{Fischer_2022}, shows possible circularization due to structural variation or homogenization between subtelomeric regions.
       (D) Using ODGI \cite{Guarracino_odgi_2022}, we extract a pairwise distance matrix based on in-graph Jaccard metrics over shared base pairs.
       This distance matrix yields a phylogenetic tree that matches previous results based on SNPs \cite{Cagan_2016}.
-      We posit that the greater phylogenetic distances reflect the inclusion of the centromeres---which tend to evolve rapidly by near-clonal evolution \cite{Logsdon2021}---in our distance computation.
+      We posit that the greater phylogenetic distances reflect the inclusion of the centromeres---which feature low rates of recombination and tend to diversify rapidly by near-clonal evolution \cite{Logsdon2021}---in our distance computation.
     }
 	\label{fig:pggb}
 \end{figure}
