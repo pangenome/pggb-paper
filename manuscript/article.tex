@@ -242,7 +242,7 @@ PGGB begins with sequence alignment (Figure \ref{fig:pggb}A).
 %Although any input alignments may be used, 
 To avoid reference and order bias, PGGB uses an all-to-all alignment of the input sequences.
 This approach aligns sequences directly to each other, enabling each sequence in the pangenome to serve as a potential reference to describe variation.
-To obtain alignments, PGGB applies WFMASH \cite{Guarracino_wfmash_2021}, which applies a generalization of the bidirectional Wavefront Algorithm (BiWFA) \cite{Marco_Sola_2020,Marco_Sola_2023} to generate base-level alignments for homology mappings obtained with an extension of MASHMAP \cite{Jain_2018}.
+To obtain alignments, PGGB uses WFMASH \cite{Guarracino_wfmash_2021}, which applies a generalization of the bidirectional Wavefront Algorithm (BiWFA) \cite{Marco_Sola_2020,Marco_Sola_2023} to generate base-level alignments for homology mappings obtained with an extension of MASHMAP \cite{Jain_2018}.
 MASHMAP provides highly efficient, accurate detection of homologies among genomes \cite{Jain_2018} and even across whole pangenomes \cite{Guarracino_2023}.
 PGGB also supports the input of any set of user-defined alignments in PAF format.
 %However, the use of WFMASH is not specifically required, and PGGB supports the use of any user-defined input alignment set in PAF format.
