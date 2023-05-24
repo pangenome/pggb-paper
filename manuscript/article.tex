@@ -245,14 +245,12 @@ Although WFMASH alignments have an ideal structure for its operation, PGGB can b
 %However, the use of WFMASH is not specifically required, and PGGB supports the use of any user-defined input alignment set in PAF format.
 
 The second step---pangenome graph induction---converts a collection of genomes and pairwise alignments between them into an equivalent variation graph.
-We achieve this with SEQWISH \cite{Garrison_seqwish_2022}, a tool specifically designed to scale graph induction to whole pangenomes in low memory. %, an approach that scales graph induction to terabase-pair levels via a series of disk-backed processing steps.
+We achieve this with SEQWISH \cite{Garrison_seqwish_2022}, a tool specifically designed to scale graph induction to whole pangenomes in low memory.
 At a high level, SEQWISH merges all DNA base-pairs that are matched together in the alignments into a single character in the output graph.
 This process also compresses transitively-matched base-pairs.
-For example, if $A$, $B$, and $C$ are characters in input sequences and $\to$ represents a character match, $A \to B \to C$ would result in a single character in the output graph that also implies $A \to C$.
+For example, if $A$, $B$, and $C$ are characters in input sequences and $\to$ represents a character match, $A \to B \to C$ would result in a single character in the output graph that also implies the transitive match $A \to C$.
 SEQWISH evokes this transitive closure while retaining the mapping between input sequences and the output graph, allowing it to losslessly embed the input sequences as paths through the resulting graph.
-%It does so while retaining the mapping between 
 Any single input genome is faithfully and fully embedded in the graph and can be completely extracted by tracing labeled paths through the nodes.
-%Input genomes may be completely reconstructed by tracing labeled paths through the nodes of the graph.
 The SEQWISH graph thus recovers transitive homology relationships that may not be present in the initial alignment set.
 This property allows us to apply random sparsification to reduce the complexity of very large alignment problems.
 
