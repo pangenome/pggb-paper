@@ -72,27 +72,27 @@
 Dear Editors,
 \hfill \break
 
-It's my pleasure to submit this paper entitled ``Building Pangenome Graphs.''
-In it, we describe the PanGenome Graph Builder (PGGB), a new method to construct pangenome graphs that meets many simultaneous objectives.
+It is my pleasure to submit our manuscript entitled ``Building Pangenome Graphs.''
+Herein, we describe the PanGenome Graph Builder (PGGB), a new method to construct pangenome graphs that meets many simultaneous objectives.
 PGGB is unbiased, or not dependent on input genome order or a chosen reference sequence.
-It presents a lossless model of the alignment of many whole genomes without any clipping of input genomes.
-PGGB provides highly accurate, fine-scale descriptions of the relationships between individual genomes, but it also allows us to investigate chromosome-scale variation, recombination, and to include all parts of the genome---even centromeres and satellite repeats---in the resulting graph.
+It provides highly accurate, fine-scale descriptions of the relationships between individual genomes.
+PGGB also presents a lossless model of the alignment of many whole genomes without any clipping of input genomes.
+This feature thus allows us to study chromosome-scale variation and recombination.
+PGGB models all parts of the genome in its output graph---even centromeres and satellite repeats, seamlessly exposing them to downstream analysis by any method based on the variation graph model.
 
-PGGB has been used in the Human Pangenome Project to build complete pan genomes for the HPRC draft release (\textit{Nature} doi: 10.1038/s41586-023-05896-x).
-Unlike existing methods for building pangenome graphs, PGGB is reference-free and able to treat all included genomes as ``references.''
+We have previously applied PGGB in the Human Pangenome Project to build pangenome graphs for the HPRC draft release (\textit{Nature} doi: 10.1038/s41586-023-05896-x).
+Unlike other HPRC methods (minigraph and minigraph-Cactus), PGGB is not reference based, and treats all included genomes equivalently.
 Cross-validation experiments in the HPRC main paper indicate that it does so without sacrificing any accuracy.
 PGGB's specific ability to work with many reference sequences at the same time was critical to its application to the discovery of recombination between heterologous acrocentric chromosomes, which we describe in a companion paper published alongside the main paper (\textit{Nature} doi: 10.1038/s41586-023-05976-y).
 
-%Rather than presenting a monolithic new approach to construct these whole genome alignments from many genomes from the same species,
-PGGB is an integration of a variety of existing tools.
+PGGB is an integration of a collection of existing tools.
 This modular aspect and integration are thus the main focuses of our presentation, which we hope to target as a brief communication in Nature Biotechnology.
-We acknowledge that the article's current length may need to be reduced to meet the formatting guidelines for this article type, but we have limited ourselves to two modest display items in anticipation of this target.
-
-We provide experimental results intended to indicate the wide applicability of PGGB.
-We build graphs, in most cases focused on single chromosomes, for a diverse set of species from across the tree of life.
+In addition to an overview of the method's key innovations, we provide experimental results intended to indicate the wide applicability of PGGB.
 Using cross-validation with MUMMER, we are able to show that our method is achieving similar alignment quality to this established technique.
-However, our method allows us to build a many-to-many alignment of input genomes, while previous methods for pairwise alignment are just that, pairwise.
 We believe that the underlying model around which PGGB is based, the variation graph, can help to solve basic problems in population and comparative genomics, and we close with several examples to motivate this line of development.
+
+We would like to suggest a group of potential reviewers for our work: Benjamin Langmead langmea@cs.jhu.edu, Christina Boucher cboucher@cise.ufl.edu, Zamin Iqbal zi@ebi.ac.uk, Shilpa Garg sgarg@biosustain.dtu.dk, Hannes Pétur Eggertsson hannespetur@gmail.com, and Sean Eddy seaneddy@fas.harvard.edu.
+Authors of competing methods (such as minigraph and minigraph-cactus) may be conflicted as reviewers.
 
 \hfill \break
 \indent Regards,\\
