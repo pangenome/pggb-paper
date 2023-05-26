@@ -112,7 +112,7 @@
 \author[14]{\fnm{Agnieszka A.} \sur{Golicz}}
 \author[3,4]{\fnm{Sven} \sur{Nahnsen}}
 \author[15]{\fnm{Zuyu} \sur{Yang}}
-\author[16]{\fnm{Mwaniki N.} \sur{Moses}}
+\author[16]{\fnm{Moses N.} \sur{Mwaniki}}
 \author[17]{\fnm{Franklin L.} \sur{Nobrega}}
 \author[17]{\fnm{Yi} \sur{Wu}}
 \author[18]{\fnm{Hao} \sur{Chen}}
@@ -304,7 +304,8 @@ A key issue is that pairwise alignments derived across input sequences are not m
 We mitigate this issue by removing short matches from SEQWISH's input alignments.
 This reduces complexity, but also creates a graph that can be locally ``under-aligned'' and does not represent all local pairwise relationships.
 To resolve this, we apply a local realignment kernel, partial order alignment (POA) \cite{Lee2002,Vaser_2017,Gao_2020}, across all parts of the graph.
-We do so at a scale of around 1kbp, which is smaller than the size of most nonlinear patterns of structural variation found in genomes \cite{Liao_2023,Vollger_2023}. This scale is configurable depending on the specifics of the species under study.
+By default, we do so at a scale of around 1kbp, which is smaller than most nonlinear patterns of structural variation found in genomes \cite{Liao_2023,Vollger_2023}.
+%This scale is configurable depending on the specifics of the species under study.
 This allows the PGGB graph to represent complex structurally-variable loci as simple loops through a single copy of duplicated sequences \cite{Liao_2023}.
 The kernel is applied to regions that are extracted from a 1-dimensional graph embedding \cite{Guarracino_odgi_2022}.
 This embedding orders nodes in the graph so that their distance in the order best-approximates their distance in the genomic paths of the graph.
