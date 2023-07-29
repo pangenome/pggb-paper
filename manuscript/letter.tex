@@ -72,27 +72,27 @@
 Dear Editors,
 \hfill \break
 
-It is my pleasure to submit our manuscript entitled ``Building Pangenome Graphs.''
-Herein, we describe the PanGenome Graph Builder (PGGB), a new method to construct pangenome graphs that meets many simultaneous objectives.
-PGGB is unbiased, or not dependent on input genome order or a chosen reference sequence.
-It provides highly accurate, fine-scale descriptions of the relationships between individual genomes.
-PGGB also presents a lossless model of the alignment of many whole genomes without any clipping of input genomes.
-This feature thus allows us to study chromosome-scale variation and recombination.
-PGGB models all parts of the genome in its output graph---even centromeres and satellite repeats, seamlessly exposing them to downstream analysis by any method based on the variation graph model.
 
-We have previously applied PGGB in the Human Pangenome Project to build pangenome graphs for the HPRC draft release (\textit{Nature} doi: 10.1038/s41586-023-05896-x).
-Unlike other HPRC methods (minigraph and minigraph-Cactus), PGGB is not reference based, and treats all included genomes equivalently.
-Cross-validation experiments in the HPRC main paper indicate that it does so without sacrificing any accuracy.
-PGGB's specific ability to work with many reference sequences at the same time was critical to its application to the discovery of recombination between heterologous acrocentric chromosomes, which we describe in a companion paper published alongside the main paper (\textit{Nature} doi: 10.1038/s41586-023-05976-y).
+We are pleased to submit our manuscript titled "Building pangenome graphs" for consideration at Nature Methods.
+This paper presents the PanGenome Graph Builder (PGGB), a novel method for constructing unbiased pangenome graphs that can fully represent genomic variation without excluding any sequences.
 
-PGGB is an integration of a collection of existing tools.
-This modular aspect and integration are thus the main focuses of our presentation, which we hope to target as a brief communication in Nature Biotechnology.
-In addition to an overview of the method's key innovations, we provide experimental results intended to indicate the wide applicability of PGGB.
-Using cross-validation with MUMMER, we are able to show that our method is achieving similar alignment quality to this established technique.
-We believe that the underlying model around which PGGB is based, the variation graph, can help to solve basic problems in population and comparative genomics, and we close with several examples to motivate this line of development.
+PGGB was previously applied in the Human Pangenome Project to build pangenome graphs underlying the recently announced human pangenome reference (Nature doi: 10.1038/s41586-023-05896-x).
+It is the only method could build a single graph including all reference genomes used by the project---the others, being reference based, had to produce a new graph per reference genome.
+But this came at no cost: cross-validation showed PGGB achieves equivalent accuracy to reference-based methods for graph construction.
 
-We would like to suggest a group of potential reviewers for our work: Benjamin Langmead langmea@cs.jhu.edu, Christina Boucher cboucher@cise.ufl.edu, Zamin Iqbal zi@ebi.ac.uk, Shilpa Garg sgarg@biosustain.dtu.dk, Hannes Pétur Eggertsson hannespetur@gmail.com, Paola Bonizzoni paola.bonizzoni@unimib.it, and Sean Eddy seaneddy@fas.harvard.edu.
-Authors of competing methods (such as minigraph and minigraph-cactus) may be conflicted as reviewers.
+PGGB provides unique capabilities in its unbiased, reference-free approach to modeling pangenomes.
+For example, we used PGGB to discover recombinational exchange between heterologous human acrocentric chromosomes (Nature doi: 10.1038/s41586-023-05976-y), which has illuminated the sequence basis for recurrent Robertsonian translocation.
+This finding was only possible because PGGB can relate duplicated segments between references, and represents a specific example of a generic class of analyses that become available when working with completely unbiased models of pangenomes.
+
+There has been significant interest from the pangenomics community in PGGB’s features based on GitHub engagement and preprint citations.
+We believe PGGB's approach has potential to greatly advance genomic analysis.
+As a modular system based on an aligner, a graph builder, and a graph refinement process, it presents a generic kind of pipeline that we believe will be extended and built on in future (pan)genomic research.
+Our submission intends to communicate PGGB's general features and application domain at high level.
+
+We would be happy to further revise the manuscript to best fit the scope and audience of Nature Methods.
+We suggest Benjamin Langmead, Christina Boucher, Zamin Iqbal, Shilpa Garg, Hannes Pétúrsson Eggertsson, Paola Bonizzoni, and Sean Eddy as potential knowledgeable reviewers.
+
+Please let us know if any additional information would be helpful during your evaluation. We look forward to your feedback.
 
 \hfill \break
 \indent Regards,\\
