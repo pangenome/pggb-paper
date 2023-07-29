@@ -72,27 +72,20 @@
 Dear Editors,
 \hfill \break
 
+We are pleased to submit our manuscript titled “Building pangenome graphs” for consideration at Nature Methods. This paper presents the PanGenome Graph Builder (PGGB), a novel method for constructing unbiased, complete pangenome graphs that fully represent genomic variation without excluding any sequences.
 
-We are pleased to submit our manuscript titled "Building pangenome graphs" for consideration at Nature Methods.
-This paper presents the PanGenome Graph Builder (PGGB), a novel method for constructing unbiased pangenome graphs that can fully represent genomic variation without excluding any sequences.
+PGGB is a modular pipeline which applies independent alignment, graph construction and refinement tools to standard bioinformatic data formats, rendering homologies between genomes into a pangenome graph. As the first complete pangenome graph builder of its kind, it provides a generic framework we believe will be extended in future pangenomic research.
 
-PGGB was previously applied in the Human Pangenome Project to build pangenome graphs underlying the recently announced human pangenome reference (Nature doi: 10.1038/s41586-023-05896-x).
-It is the only method could build a single graph including all reference genomes used by the project---the others, being reference based, had to produce a new graph per reference genome.
-But this came at no cost: cross-validation showed PGGB achieves equivalent accuracy to reference-based methods for graph construction.
+PGGB was applied in the Human Pangenome Project to build pangenome graphs underlying the recently announced human pangenome reference (doi: 10.1038/s41586-023-05896-x). It uniquely enabled building a single graph with all project references, unlike reference-based methods. Despite its generality, cross-validation showed PGGB matches the accuracy of reference-based pangenome methods like minigraph-Cactus.
 
-PGGB provides unique capabilities in its unbiased, reference-free approach to modeling pangenomes.
-For example, we used PGGB to discover recombinational exchange between heterologous human acrocentric chromosomes (Nature doi: 10.1038/s41586-023-05976-y), which has illuminated the sequence basis for recurrent Robertsonian translocation.
-This finding was only possible because PGGB can relate duplicated segments between references, and represents a specific example of a generic class of analyses that become available when working with completely unbiased models of pangenomes.
+PGGB's unbiased modeling enabled discovering recombinational exchange between heterologous human acrocentric chromosomes (doi: 10.1038/s41586-023-05976-y), illuminating recurrent Robertsonian translocation mechanisms. This finding relied on PGGB's novel capability to relate duplicated segments between references, and represents its utility as a method to understand the evolution of populations of complete genome assemblies.
 
-There has been significant interest from the pangenomics community in PGGB’s features based on GitHub engagement and preprint citations.
-We believe PGGB's approach has potential to greatly advance genomic analysis.
-As a modular system based on an aligner, a graph builder, and a graph refinement process, it presents a generic kind of pipeline that we believe will be extended and built on in future (pan)genomic research.
-Our submission intends to communicate PGGB's general features and application domain at high level.
+Significant community interest in PGGB is evident from GitHub and preprint citations. We believe PGGB's approach has potential to greatly advance pangenomic analysis. Our submission communicates PGGB's high-level features and potential application domain, and discusses aspects of its algorithmic components that are essential to its success.
 
-We would be happy to further revise the manuscript to best fit the scope and audience of Nature Methods.
-We suggest Benjamin Langmead, Christina Boucher, Zamin Iqbal, Shilpa Garg, Hannes Pétúrsson Eggertsson, Paola Bonizzoni, and Sean Eddy as potential knowledgeable reviewers.
+We would be happy to further refine the manuscript to fit Nature Methods' scope and audience.
+We suggest Benjamin Langmead langmea@cs.jhu.edu, Christina Boucher cboucher@cise.ufl.edu, Zamin Iqbal zi@ebi.ac.uk, Shilpa Garg sgarg@biosustain.dtu.dk, Hannes Pétur Eggertsson hannespetur@gmail.com, Paola Bonizzoni paola.bonizzoni@unimib.it, and Sean Eddy seaneddy@fas.harvard.edu as knowledgeable reviewers.
 
-Please let us know if any additional information would be helpful during your evaluation. We look forward to your feedback.
+Please advise if any additional information would help evaluate PGGB's suitability for your journal. We welcome your feedback.
 
 \hfill \break
 \indent Regards,\\
