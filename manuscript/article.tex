@@ -202,7 +202,7 @@ They allow us to identify variation, measure conservation, detect recombination 
 However, existing methods for constructing pangenome graphs \cite{Li2020,Hickey_2023} are biased due to their reference and tree-guided approaches \cite{Armstrong2020,Noll_2022}, which can lead to incomplete and unstable representations of genetic variation \cite{Garrison_seqwish_2022}.
 By adding only sequences that are sufficiently similar to the reference genome, these methods prune regions that are highly variable structurally (section \ref{sec:minigraph-cactus}), such as centromeres and other satellite sequences \cite{Li2020,Hickey_2023}.
 Inductive biases result from techniques to mitigate computational complexity \cite{Li2020,Armstrong2020}, or from a goal to structure the resulting graphs so that they are easier to use during read alignment \cite{Hickey_2023}.
-Although approaches for unbiased pangenome graph construction have been proposed \cite{Minkin_2016,Garrison_seqwish_2022,Chin_2023}, these often lead to complex and difficult-to-use graph models or do not apply to joint analysis of the whole genome \cite{Chin_2023}. 
+Although approaches for unbiased pangenome graph construction have been proposed \cite{Minkin_2016,Garrison_seqwish_2022,Chin_2023}, these often lead to complex and difficult-to-use graph models or are not applicable to joint analysis of the whole genome \cite{Chin_2023}. 
 
 %ues for pangenome alignment and refinement are required to avoid systematic biases and obtain high-quality pangenome builds \cite{Liao_2023}.
 
@@ -215,7 +215,7 @@ Although approaches for unbiased pangenome graph construction have been proposed
       Primary flow (red) proceeds from FASTA to alignment, graph induction, smoothing, to normalization with GFAFFIX \cite{Doerr2023_gfaffix}, ending with the final variation graph (orange). Optional outputs (blue): statistics, variant calls, and 1D/2D graph visualizations.
       (B) 1D pangenome graph visualization using 16 haplotype-resolved primate assemblies homologous to human chromosome 6.
       T2T-CHM13 annotations (Major Histocompatibility Complex, p-arm, centromere, q-arm) are shown.
-      Black and red indicate regions, respectively, in forward and reverse with respect to the pangenome sequence (the sequence obtained by concatenating all graph nodes).
+      Black indicates that the path traverses the graph in the forward orientation, while red indicates that it traverses in the reverse.
       The p-arm region with the MHC is inverted in Gibbon.
       Centromeric regions appear largely non-homologous among many species, except between chimpanzee and bonobo, and between the orangutans.
       (C) 2D visualization, rendered with the same human chromosomal annotations in GFAESTUS \cite{Fischer_2022}, shows possible circularization due to structural variation or homogenization between subtelomeric regions.
@@ -226,18 +226,18 @@ Although approaches for unbiased pangenome graph construction have been proposed
 	\label{fig:pggb}
 \end{figure}
 
-To overcome these limitations, we propose the PanGenome Graph Builder (PGGB), a reference-free pipeline to construct unbiased pangenome graphs in the variation graph model \cite{Garrison_seqwish_2022}.
+To overcome these limitations, we propose the PanGenome Graph Builder (PGGB), a reference-free pipeline to construct unbiased pangenome \textit{variation graphs} \cite{Garrison_seqwish_2022}.
 %PGGB is the first whole genome alignment or pangenome construction method to achieve diverse goals.
 Its output presents a base-level representation of the pangenome, including variants of all scales from single nucleotide polymorphisms (SNPs) to structural variants (SVs).
 The graph is unbiased, i.e., all genomes are treated equivalently, regardless of input order or phylogenetic dependencies, and any genome may be used as a frame of reference in downstream analysis.
 PGGB makes no assumptions about phylogenetic relationships, orthology groups, or evolutionary histories, allowing data to speak for itself without risks of implicit biases that may affect inferences made from the graph.
 PGGB is implemented as a modular shell script, integrating independent components via standard text-based file formats, which provides a template for future pangenome construction methods.
-The method, developed and applied over years within the Human Pangenome Reference Consortium (HPRC) \cite{Liao_2023,Guarracino_2023}, has been proven to be accurate and scalable to hundreds of genomes, as also confirmed by the broader bioinformatics community \cite{crysnanto2022comparison,Leonard_2022,Zhou_2022}.
+The method, developed and applied over several years within the Human Pangenome Reference Consortium (HPRC) \cite{Liao_2023,Guarracino_2023}, has proven to be accurate and scalable to hundreds of genomes, as confirmed by the broader bioinformatics community \cite{crysnanto2022comparison,Leonard_2022,Zhou_2022}.
 Here, we describe the specific innovations in the three main phases of the algorithm: alignment, graph creation, and graph normalization.
 We then use cross-validation with MUMMER4 \cite{Marcais_2018} to demonstrate the accuracy of our approach across a wide range of species and scales (Table~\ref{tab:table1}). Furthermore, we compare genome variation captured by the graphs to variants identified by conventional reference-based methods (Section \ref{sec:variant-benchmark}). We also provide an openness analysis for several pangenomes, with examples of open and closed ones (\ref{sec:openness}).
 
 PGGB begins with sequence alignment (Figure \ref{fig:pggb}A).
-The method supports any type of genomic sequence data in FASTA file format (sequencing reads, genes, genomes, or a combination of these).
+The method supports any type of genomic sequence data in FASTA/Q file format (sequencing reads, genes, genomes, or a combination of these).
 %Although any input alignments may be used, 
 To avoid reference and order bias, we use an all-to-all alignment of the input sequences.
 This approach aligns sequences directly to each other, enabling each sequence in the pangenome to serve as a potential reference to describe variation.
@@ -346,12 +346,12 @@ However, while MUMMER4 provides only pairwise comparisons with a target referenc
 Many downstream applications that are typically based on polarization of variants (e.g. SNPs) relative to a single reference genome may be directly implemented in the space of variation graphs built with PGGB and similar methods. % and related methods.
 This follows from two basic concepts: in the variation graph, nodes are alleles, while genomes can be simply understood as vectors of allele counts.
 Methods based in this vector space allow us to simultaneously consider \emph{all} classes of variation in downstream analyses, without reference bias, an objective, which to our knowledge has never been achieved before in bioinformatics with the practical generality provided by PGGB.
-As proof of principle, we put forward a phylogenetic tree constructed directly from distances measured within a pangenome variation graph of 16 complete assemblies of chromosome 6 from the great ape family (Figure \ref{fig:pggb}D), which matches established phylogenies of the \textit{Hominoidea} clade based on manually curated sets of SNPs that exclude structurally variable regions \cite{Cagan_2016}. Such a method has also been successfully applied in yeast, where a comparison of phylogenetic trees built from MUMMER’s SNVs against the reference and PGGB graph’s nodes showed that the latter correctly infers the phylogeny in a number of cases where both haplotypes from the same genome are brought together (Section \ref{sec:phylogeny}). We also noticed that the same approach when applied to the primate graph made with Minigraph-Cactus led to a different phylogenetic tree (\ref{fig:primates16-with-mc}).
+As proof of principle, we put forward a phylogenetic tree constructed directly from distances measured within a pangenome variation graph of 16 complete assemblies of chromosome 6 from the great ape family (Figure \ref{fig:pggb}D), which matches established phylogenies of the \textit{Hominoidea} clade based on manually curated sets of SNPs that exclude structurally variable regions \cite{Cagan_2016}. We have also successfully applied this method in yeast, where a comparison of phylogenetic trees built from MUMMER’s SNVs against the reference and PGGB graph’s nodes showed that the latter correctly infers the phylogeny in a number of cases where both haplotypes from the same genome are brought together (Section \ref{sec:phylogeny}). We also noticed that the same approach when applied to the primate graph made with Minigraph-Cactus led to a different phylogenetic tree (\ref{fig:primates16-with-mc}).
 
 %In summary,
 PGGB is a new, modular, and conceptually straightforward approach to understanding sequence relationships between many complete genomes in both pangenomic and comparative genomics settings.
 Our approach provides a general framework for genome graph building techniques which we expect researchers will upgrade and extend in the future.
-A cluster scalable Nextflow implementation is already in progress \cite{Heumos2024}.
+A cluster-scalable Nextflow implementation is already in progress \cite{Heumos2024}.
 By making it easy to build variation graphs, PGGB opens the door to diverse downstream population and evolutionary genetic methods that can consider all classes of sequence variation simultaneously.
 This will allow us to develop a comprehensive understanding of the links between sequence variation, phenotype, and evolution in an era where the complete assembly of genomes becomes routine.
 
@@ -526,7 +526,7 @@ We additionally describe the evaluation method we use in our cross-validation ex
 SMOOTHXG requires a GFA pangenome graph as input, for example, output from SEQWISH. The raw SEQWISH graph is globally unsorted and might be locally unaligned. SMOOTHXG sorts and normalizes the graph preserving nonlinear complex global structural variation. Detailed steps are described subsequently. %TODO Optional XG input
 
 \textbf{Preprocessing.}
-A Path-Guided Stochastic Gradient Descent (PG-SGD) algorithm optimizes the one-dimensional (1D) node order of the graph to best match the nucleotide positions in the embedded paths. A grooming step ensures that for each node, the node orientation follows the consensus node orientation of all path steps visiting the node. A 1D topological sorting of the graph completes the overall sorting steps. Finally, the graph is chopped so that each node contains a relatively small number of nucleotides (SMOOTHXG default: 100), preserving node topology and order. Node chopping prepares the graph for more exact cut points during the block creation process described in the next section. Since blocks are constrained by a maximum length, without cutting nodes, having long nodes could lead to the formation of too large blocks that do not properly represent the local variation of all genomes in the graph. To draw an analogy, consider the task of evenly distributing smaller pieces of an object into various containers. Smaller parts are inherently easier to allocate properly. Similarly, shorter pieces of sequences (the pangenome graph nodes) are more conveniently distributed into blocks, ensuring a more uniform representation of the genomes in the graph. However, nodes that are too small increase the requirements for keeping the graph in memory and working with it. Chopping nodes to have a maximum length of 100 is a trade-off between creating uniform blocks and the hardware requirements for working with the chopped graph.
+A Path-Guided Stochastic Gradient Descent (PG-SGD) algorithm optimizes the one-dimensional (1D) node order of the graph to best match the nucleotide positions in the embedded paths. A grooming step ensures that for each node, the node orientation follows the consensus node orientation of all path steps visiting the node. A 1D topological sorting of the graph completes the overall sorting steps. Finally, the graph is chopped so that each node contains a relatively small number of nucleotides (SMOOTHXG default: 100), preserving node topology and order. Node chopping prepares the graph for more exact cut points during the block creation process described in the next section. Since blocks are constrained by a maximum length, without cutting nodes, having long nodes could lead to the formation of large blocks that do not properly represent the local variation of all genomes in the graph. To draw an analogy, consider the task of evenly distributing smaller pieces of an object into various containers. Smaller parts are inherently easier to allocate properly. Similarly, shorter pieces of sequences (the pangenome graph nodes) are more conveniently distributed into blocks, ensuring a more uniform representation of the genomes in the graph. However, nodes that are too small increase the requirements for keeping the graph in memory and working with it. Chopping nodes to have a maximum length of 100 is a trade-off between creating uniform blocks and the hardware requirements for working with the chopped graph.
 
 \textbf{Create blocks.}
 The smoothable blocks are discovered by iterating over all nodes following the previously calculated order. A node is added to a block if its addition does not exceed the:
@@ -541,8 +541,7 @@ Blocks are broken at likely Variable Number Tandem Repeat (VNTR) boundaries. The
 \item \textbf{Statistical analysis:} We calculate the mean and standard deviation of the computed autocorrelation values. Then, we transform these into Z-scores, which are measures of how far and in what direction individual observations are from the mean, expressed in units of standard deviation.
 \item \textbf{Identification of likely VNTRs:} We identify putative VNTRs by looking for peaks in the Z-scores. A peak in the Z-scores indicates a lag length where the autocorrelation is significantly higher than average, indicating a strong repetitive pattern, then suggesting a repetitive region.
 \end{enumerate}
-Furthermore, blocks are broken to ensure that the path ranges within each block do not exceed the maximum sequence input size for the POA step described in the next section. By default, we do so at a scale
-of around 1kbp, which is smaller than most nonlinear patterns of structural variation found in genomes.
+Furthermore, blocks are broken to ensure that the path ranges within each block do not exceed the maximum sequence input size for the POA step described in the next section. By default, we do so at a scale of around 1kbp, which is smaller than most nonlinear patterns of structural variation found in genomes.
 %If the sequences in a block are of a lower WFA-based clustering identity or of a lower mash-based clustering estimated identity than user-defined, then the block is split to preserve such identity levels.
 
 \textbf{Smooth each block.}
@@ -592,7 +591,7 @@ We only show 8 haplotypes (GRCh38, CHM13, and 3 diploid individuals) for simplic
 	\label{fig:smoothxg-no-C4-sorted}
 \end{figure}
 
-By applying to such a graph several graph sorting algorithms (implemented in ODGI and applied in SMOOTHXG), the visualization in Figure \ref{fig:smoothxg-no-C4-sorted} improves, but we still have a too-complex graph topology, due to local motifs that are often present in the raw SEQWISH’s graph.
+By applying to such a graph several graph sorting algorithms (implemented in ODGI and applied in SMOOTHXG), the visualization in Figure \ref{fig:smoothxg-no-C4-sorted} improves, but we still have a complex graph topology which is difficult to sort cleanly, due to local motifs that are often present in the raw SEQWISH’s graph.
 
 \begin{figure}[htb!]{}
     \centering
