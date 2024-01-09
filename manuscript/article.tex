@@ -33,6 +33,8 @@
 %%\documentclass[default,iicol]{jnl}% Default with double column layout
 
 \usepackage{caption}
+\usepackage{graphicx}
+\usepackage{subcaption}
 \captionsetup{justification=justified, font=small}
 
 %%%% Standard Packages
@@ -110,26 +112,27 @@
 \author[8]{\fnm{Gianni} \sur{Liti}}
 \author[14]{\fnm{Emilio} \sur{Rudbeck}}
 \author[15]{\fnm{Agnieszka A.} \sur{Golicz}}
-\author[3,4,5]{\fnm{Sven} \sur{Nahnsen}}
-\author[16]{\fnm{Zuyu} \sur{Yang}}
-\author[17]{\fnm{Moses Njagi.} \sur{Mwaniki}}
-\author[18]{\fnm{Franklin L.} \sur{Nobrega}}
-\author[18]{\fnm{Yi} \sur{Wu}}
-\author[19]{\fnm{Hao} \sur{Chen}}
-\author[16]{\fnm{Joep} \sur{de Ligt}}
-\author[20]{\fnm{Peter H.} \sur{Sudmant}}
+\author[3,4,5,16,16]{\fnm{Sven} \sur{Nahnsen}}
+\author[17]{\fnm{Zuyu} \sur{Yang}}
+\author[18]{\fnm{Moses Njagi.} \sur{Mwaniki}}
+\author[19]{\fnm{Franklin L.} \sur{Nobrega}}
+\author[19]{\fnm{Yi} \sur{Wu}}
+\author[20]{\fnm{Hao} \sur{Chen}}
+\author[17]{\fnm{Joep} \sur{de Ligt}}
+\author[21]{\fnm{Peter H.} \sur{Sudmant}}
 \author[7]{\fnm{Sanwen} \sur{Huang}}
-\author[6]{\fnm{Detlef} \sur{Weigel}}
-\author[21,22,23,24,25]{\fnm{Nicole} \sur{Soranzo}}
-\author[1,26]{\fnm{Vincenza} \sur{Colonna}}
+\author[6,22]{\fnm{Detlef} \sur{Weigel}}
+\author[23,24,25,26,2]{\fnm{Nicole} \sur{Soranzo}}
+\author[1,27]{\fnm{Vincenza} \sur{Colonna}}
 \author[1]{\fnm{Robert W.} \sur{Williams}}
 \author[1]{\fnm{Pjotr} \sur{Prins}}
+
 \affil[1]{Department of Genetics, Genomics and Informatics, University of Tennessee Health Science Center, 71 S Manassas St, Memphis, 38163, Tennessee, USA}
 \affil[2]{Human Technopole, Viale Rita Levi-Montalcini 1, 20157, Milan, Italy}
 \affil[3]{Quantitative Biology Center (QBiC) Tübingen, University of Tübingen, Tübingen, Germany}
 \affil[4]{Biomedical Data Science, Dept. of Computer Science, University of Tübingen, Tübingen, Germany}
 \affil[5]{M3 Research Center, University Hospital Tübingen, Tübingen, Germany}
-\affil[6]{Department of Molecular Biology, Max Planck Institute for Biology, Max-Planck-Ring 9, 72076 Tübingen, Baden-Wuerttemberg, Germany}
+\affil[6]{Department of Molecular Biology, Max Planck Institute for Biology Tübingen, Max-Planck-Ring 9, 72076 Tübingen, Germany}
 \affil[7]{Shenzhen Branch, Guangdong Laboratory of Lingnan Modern Agriculture, Genome Analysis Laboratory of the Ministry of Agriculture and Rural Affairs, Agricultural Genomics Institute at Shenzhen, Chinese Academy of Agricultural Sciences, Buxin Road 97, Shenzhen, 518120, Guangdong, China}
 \affil[8]{Université Côte d’Azur, CNRS, INSERM, IRCAN, Nice, France}
 \affil[9]{Computomics GmbH, Eisenbahnstr. 1, 72072 Tübingen, Germany}
@@ -139,18 +142,18 @@
 \affil[13]{Earlham Institute, Norwich Research Park, Colney Lane, Norwich, Norfolk, NR4 7UZ. UK}
 \affil[14]{Clinical Genomics Gothenburg, Bioinformatics and Data Centre, University of Gothenburg, Sweden}
 \affil[15]{Department of Plant Breeding, Justus Liebig University Giessen, Giessen, Germany}
-\affil[16]{The Institute of Environmental Science and Research, New Zealand}
-\affil[17]{Department of Computer Science, University of Pisa}
-\affil[18]{School of Biological Sciences, Faculty of Environmental and Life Sciences, University of Southampton, Southampton, UK}
-\affil[19]{Department of Pharmacology, Addiction Science and Toxicology, University of Tennessee Health Science Center, Memphis, TN}
-\affil[20]{Department of Integrative Biology, University of California Berkeley, Berkeley, CA}
-\affil[21]{Wellcome Sanger Institute, Genome Campus, Hinxton CB10 1SA, UK}
-\affil[22]{National Institute for Health Research Blood and Transplant Research Unit in Donor Health and Genomics, University of Cambridge, Cambridge, UK}
-\affil[23]{Department of Haematology, Cambridge Biomedical Campus, Cambridge CB2 0AW, UK}
-\affil[24]{British Heart Foundation Centre of Research Excellence, University of Cambridge, Cambridge, UK}
-\affil[25]{Fondazione Human Technopole, Viale Rita Levi Montalcini, 20157 Milan, Italy}
-\affil[26]{Institute of Genetics and Biophysics, National Research Council, Naples 80111, Italy}
-
+\affil[16]{Institute for Bioinformatics and Medical Informatics (IBMI), Eberhard-Karls University of Tübingen, Tübingen, Germany}
+\affil[17]{The Institute of Environmental Science and Research, New Zealand}
+\affil[18]{Department of Computer Science, University of Pisa}
+\affil[19]{School of Biological Sciences, Faculty of Environmental and Life Sciences, University of Southampton, Southampton, UK}
+\affil[20]{Department of Pharmacology, Addiction Science and Toxicology, University of Tennessee Health Science Center, Memphis, TN}
+\affil[21]{Department of Integrative Biology, University of California Berkeley, Berkeley, CA}
+\affil[22]{Institute for Bioinformatics and Medical Informatics, University Tübingen, 72076 Tübingen, Germany}
+\affil[23]{Wellcome Sanger Institute, Genome Campus, Hinxton CB10 1SA, UK}
+\affil[24]{National Institute for Health Research Blood and Transplant Research Unit in Donor Health and Genomics, University of Cambridge, Cambridge, UK}
+\affil[25]{Department of Haematology, Cambridge Biomedical Campus, Cambridge CB2 0AW, UK}
+\affil[26]{British Heart Foundation Centre of Research Excellence, University of Cambridge, Cambridge, UK}
+\affil[27]{Institute of Genetics and Biophysics, National Research Council, Naples 80111, Italy}
 
 
 
@@ -169,7 +172,7 @@
 %  }
 
 \abstract{
-  Pangenome graphs can represent all variation between multiple reference genomes, but current approaches to build them exclude complex sequences or are limited to a single reference.
+  Pangenome graphs can in principle represent all sequence variation discovered with multiple reference genomes, but current approaches to build them exclude complex sequences or are limited to a single reference.
   In response, we developed the PanGenome Graph Builder (PGGB), a pipeline for constructing pangenome graphs without bias or exclusion.
   PGGB uses all-to-all alignments to build a variation graph in which we can identify variation, measure conservation, detect recombination events, and infer phylogenetic relationships.
 }
@@ -216,9 +219,9 @@ Although approaches for unbiased pangenome graph construction have been proposed
       (B) 1D pangenome graph visualization using 16 haplotype-resolved primate assemblies homologous to human chromosome 6.
       T2T-CHM13 annotations (Major Histocompatibility Complex, p-arm, centromere, q-arm) are shown.
       Black indicates that the path traverses the graph in the forward orientation, while red indicates that it traverses in the reverse.
-      The p-arm region with the MHC is inverted in Gibbon.
-      Centromeric regions appear largely non-homologous among many species, except between chimpanzee and bonobo, and between the orangutans.
-      (C) 2D visualization, rendered with the same human chromosomal annotations in GFAESTUS \cite{Fischer_2022}, shows possible circularization due to structural variation or homogenization between subtelomeric regions.
+      The p-arm region with the MHC is inverted in gibbon.
+      Centromeric regions appear largely dissimilar among many species, except between chimpanzee and bonobo, and between the orangutans.
+      (C) 2D visualization, rendered with the same human chromosomal annotations in GFAESTUS \cite{Fischer_2022}, shows possible circularization of the graph due to structural variation or homogenization between subtelomeric regions.
       (D) Using ODGI \cite{Guarracino_odgi_2022}, we extract a pairwise distance matrix based on in-graph Jaccard metrics over shared base pairs.
       This distance matrix yields a phylogenetic tree that matches previous results based on SNPs \cite{Cagan_2016}.
       We posit that the greater phylogenetic distances reflect the inclusion of the centromeres---which feature low rates of recombination and tend to diversify rapidly by near-clonal evolution \cite{Logsdon2021}---in our distance computation.
@@ -229,12 +232,12 @@ Although approaches for unbiased pangenome graph construction have been proposed
 To overcome these limitations, we propose the PanGenome Graph Builder (PGGB), a reference-free pipeline to construct unbiased pangenome \textit{variation graphs} \cite{Garrison_seqwish_2022}.
 %PGGB is the first whole genome alignment or pangenome construction method to achieve diverse goals.
 Its output presents a base-level representation of the pangenome, including variants of all scales from single nucleotide polymorphisms (SNPs) to structural variants (SVs).
-The graph is unbiased, i.e., all genomes are treated equivalently, regardless of input order or phylogenetic dependencies, and any genome may be used as a frame of reference in downstream analysis.
+The underlying graph is unbiased, i.e., all genomes are treated equivalently, regardless of input order or phylogenetic dependencies, and any genome may be used as a frame of reference in downstream analysis.
 PGGB makes no assumptions about phylogenetic relationships, orthology groups, or evolutionary histories, allowing data to speak for itself without risks of implicit biases that may affect inferences made from the graph.
 PGGB is implemented as a modular shell script, integrating independent components via standard text-based file formats, which provides a template for future pangenome construction methods.
-The method, developed and applied over several years within the Human Pangenome Reference Consortium (HPRC) \cite{Liao_2023,Guarracino_2023}, has proven to be accurate and scalable to hundreds of genomes, as confirmed by the broader bioinformatics community \cite{crysnanto2022comparison,Leonard_2022,Zhou_2022}.
+The method, developed and applied over several years within the Human Pangenome Reference Consortium (HPRC) \cite{Liao_2023,Guarracino_2023}, has proven to be accurate and scalable to hundreds of human genomes, as confirmed by the broader bioinformatics community \cite{crysnanto2022comparison,Leonard_2022,Zhou_2022}.
 Here, we describe the specific innovations in the three main phases of the algorithm: alignment, graph creation, and graph normalization.
-We then use cross-validation with MUMMER4 \cite{Marcais_2018} to demonstrate the accuracy of our approach across a wide range of species and scales (Table~\ref{tab:table1}). Furthermore, we compare genome variation captured by the graphs to variants identified by conventional reference-based methods (Section \ref{sec:variant-benchmark}). We also provide an openness analysis for several pangenomes, with examples of open and closed ones (\ref{sec:openness}).
+We then use cross-validation with MUMMER4 \cite{Marcais_2018} to demonstrate the accuracy of our approach across a wide range of species  that differ greatly in genome variation and scales (Table~\ref{tab:table1}). Furthermore, we compare genome variation captured by the graphs to variants identified by conventional reference-based methods (Section \ref{sec:variant-benchmark}). We also provide an openness analysis for several pangenomes, with examples of open and closed ones (\ref{sec:openness}).
 
 PGGB begins with sequence alignment (Figure \ref{fig:pggb}A).
 The method supports any type of genomic sequence data in FASTA/Q file format (sequencing reads, genes, genomes, or a combination of these).
@@ -244,9 +247,9 @@ This approach aligns sequences directly to each other, enabling each sequence in
 Problematically, this requires all-to-all comparisons that scale quadratically with the number of included genomes \cite{Garrison_seqwish_2022}.
 For this reason, PGGB uses WFMASH \cite{Guarracino_wfmash_2021}, which reduces costs by mapping and aligning in the space of sequence segments rather than single base pairs.
 %by applying sparse homology mapping and a new approach to pairwise sequence alignment.
-WFMASH first applies an extension of MASHMAP \cite{Jain_2018} to obtain high-level homology mappings, by default using seeds of 5kbp to find homologies of 25kbp or more at 90\% average nucleotide identity.
+WFMASH first applies an extension of MASHMAP \cite{Jain_2018} to obtain high-level similarity mappings, by default using seeds of 5 kbp to find similarities of 25 kbp or more at 90\% average nucleotide identity.
 %MASHMAP provides highly efficient, accurate detection of homologies among genomes \cite{Jain_2018} and even across whole pangenomes \cite{Guarracino_2023}.
-WFMASH then uses a generalization of the bidirectional Wavefront Algorithm (BiWFA) \cite{Marco_Sola_2020,Marco_Sola_2023} that aligns the sequences by comparing segments of 256bp rather than single characters.
+WFMASH then uses a generalization of the bidirectional Wavefront Algorithm (BiWFA) \cite{Marco_Sola_2020,Marco_Sola_2023} that aligns the sequences by comparing segments of 256 bp rather than single characters.
 This algorithm, BiWF$\lambda$---so named because it replaces character match with a callback function $\lambda$ that matches segments---obtains a final base level alignment by splicing together ``incepted'' alignments over the 256bp segment pairs that lie in the optimal alignment path.
 Our use of WFMASH ensures that the alignments which structure the graph feature long-range collinearity that is insensitive to repetitive, shorter homologies found between transposons and satellite sequences.
 Although WFMASH alignments have an ideal structure for its operation, PGGB can build the graph using any set of user-defined alignments in PAF format.
@@ -437,13 +440,13 @@ The authors thank members of the HPRC Pangenome Working Group for their insightf
 
 \subsection*{Funding}
 
-The authors gratefully acknowledge support from National Institutes of Health/NIDA U01DA047638 (E.G.), National Institutes of Health/NIGMS R01GM123489 (E.G. and P.P.), National Institutes of Health/NIGMS R35GM142916 (P.H.S), and NSF PPoSS Award \#2118709 (E.G. and P.P.), and the Center for Integrative and Translational Genomics (E.G.). S.H. acknowledges funding from the Central Innovation Programme (ZIM) for SMEs of the Federal Ministry for Economic Affairs and Energy of Germany. This work was supported by the BMBF-funded de.NBI Cloud within the German Network for Bioinformatics Infrastructure (de.NBI) (031A532B, 031A533A, 031A533B, 031A534A, 031A535A, 031A537A, 031A537B, 031A537C, 031A537D, 031A538A). A.A.G. acknowledges the Alexander von Humboldt Foundation in the framework of Sofja Kovalevskaja Award and German Research Foundation (DFG) project number 497667402.
+The authors gratefully acknowledge support from National Institutes of Health/NIDA U01DA047638 (E.G.), National Institutes of Health/NIGMS R01GM123489 (E.G. and P.P.), National Institutes of Health/NIGMS R35GM142916 (P.H.S), and NSF PPoSS Award \#2118709 (E.G. and P.P.), and the Center for Integrative and Translational Genomics (E.G.). S.H. acknowledges funding from the Central Innovation Programme (ZIM) for SMEs of the Federal Ministry for Economic Affairs and Energy of Germany. This work was supported by the BMBF-funded de.NBI Cloud within the German Network for Bioinformatics Infrastructure (de.NBI) (031A532B, 031A533A, 031A533B, 031A534A, 031A535A, 031A537A, 031A537B, 031A537C, 031A537D, 031A538A). A.A.G. acknowledges the Alexander von Humboldt Foundation in the framework of Sofja Kovalevskaja Award and German Research Foundation (DFG) project number 497667402. S.N. acknowledges support from iFIT funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) under Germany’s Excellence Strategy—EXC 2180—390900677 and CMFI under EXC 2124–390838134.
 
-The authors would also like to acknowledge funding from the European Union’s Horizon 2020 research and innovation programme under the Marie Skłodowska-Curie grant agreement No 956229. Co-financed by the Connecting Europe Facility of the European Union.
+The authors would also like to acknowledge funding from the European Union’s Horizon 2020 research and innovation programme under the Marie Skłodowska-Curie grant agreement No 956229 and the Max Planck Society (Z.B., S.V., C.K., D.W.). Co-financed by the Connecting Europe Facility of the European Union.
 
 \subsection*{Conflict of interest}
 
-Author J.H. is employed by Computomics GmbH.
+Author J.H. is employed by Computomics GmbH. D.W. holds equity in Computomics GmbH and consults for KWS SE.
 
 \subsection*{Author contributions}
 
@@ -564,43 +567,43 @@ The smoothed blocks are laced together to the final pangenome graph following th
 \subsection{Graph normalization}
 \label{sec:normalization}
 
-SMOOTHXG is specifically designed to locally compress and simplify the raw SEQWISH’s variation graph which often presents complex local motifs that increase graph complexity. To explicitly demonstrate its efficacy, we built pangenome graphs representing 90 human chromosome 6 with and without applying SMOOTHXG. The graph obtained without SMOOTHXG, despite having fewer nodes than the graph obtained by applying SMOOTHXG (209420591 versus 212423296), has regions where the depth and degree of the nodes are significantly greater. These regions, typically centromeres and other satellite sequences, cause problems for different types of downstream analyses, hindering the performance of all possible operations applied to the graph.
+SMOOTHXG is specifically designed to locally compress and simplify the raw SEQWISH’s variation graph which often presents complex local motifs that increase graph complexity. To explicitly demonstrate its efficacy, we built pangenome graphs representing 90 human chromosome 6 with and without applying SMOOTHXG. The graph obtained without SMOOTHXG, despite having fewer nodes than the graph obtained by applying SMOOTHXG (209420591 versus 212423296), has regions where the depth and degree of the nodes are significantly greater (Figure \ref{fig:smoothxg-degree-depth}). These regions, typically centromeres and other satellite sequences, cause problems for different types of downstream analyses, hindering the performance of all possible operations applied to the graph.
 
 \begin{figure}[htb!]{}
     \centering
 	\includegraphics[width=\linewidth]{fig/plot_degree_depth_log_scale.pdf}
-	\caption{SMOOTHXG locally compress and simplify the raw SEQWISH's graph.}
+	\caption{SMOOTHXG locally compresses and simplifies the raw SEQWISH's graph.}
 	\label{fig:smoothxg-degree-depth}
 \end{figure}
 
-Furthermore, SMOOTHXG applies a series of graph sorting algorithms that sort the graph node in a way that better reflects the genome variation embedded in the graph. As an example, we report a representation of the complement component 4 (C4) subgraph extracted from the chromosome 6 pangenome graph.
+Importantly, SMOOTHXG applies a series of graph sorting algorithms that sort the graph node in a way that better reflects the genome variation embedded in the graph. As an example, we report a representation of the complement component 4 (C4) subgraph extracted from the chromosome 6 pangenome graph (Figure \ref{fig:composite-C4}). We only show 8 haplotypes (GRCh38, CHM13, and 3 diploid individuals) for simplicity. Figure \ref{fig:composite-C4}a represents the C4 graph extracted from the pangenome graph built without SMOOTHXG. Node order is not optimal, so the underlying genome variation is still not clearly visible. By applying to such a graph several graph sorting algorithms (implemented in ODGI and applied in SMOOTHXG), the visualization in Figure \ref{fig:composite-C4}b improves, but we still have a complex graph topology which is difficult to sort cleanly, due to local motifs that are often present in the raw SEQWISH’s graph. Figure \ref{fig:composite-C4}c represents the C4 graph extracted from the chromosome 6 pangenome graph built with SMOOTHXG. Both node order and graph topology properly represent genome variation present in such a region.
 
-\begin{figure}[htb!]{}
+
+\begin{figure}[htbp!]
     \centering
-	\includegraphics[width=\linewidth]{fig/hsapiens90.chr6.masked_p98.s20000.n90.k47.G700-900-1100.Pasm5.O0001_1.seqwish.k0.C4.part.png}
-	\caption{Complement component 4 subgraph extracted from the graph built without SMOOTHXG.}
-	\label{fig:smoothxg-no-C4}
+    \begin{subfigure}[t]{1.0\textwidth}
+        \centering
+        \caption{}
+        \includegraphics[width=\linewidth, trim=0cm 0cm 0cm 0.6cm]{fig/hsapiens90.chr6.masked_p98.s20000.n90.k47.G700-900-1100.Pasm5.O0001_1.seqwish.k0.C4.part.png}
+        \label{subfig:a}
+    \end{subfigure}
+
+    \begin{subfigure}[t]{1.0\textwidth}
+        \centering
+        \caption{}
+        \includegraphics[width=\linewidth, trim=0cm 0cm 0cm 0.6cm]{fig/hsapiens90.chr6.masked_p98.s20000.n90.k47.G700-900-1100.Pasm5.O0001_1.seqwish.k0.C4.part.sorted.png}
+        \label{subfig:b}
+    \end{subfigure}
+    \begin{subfigure}[t]{1.0\textwidth}
+        \centering
+        \caption{}
+        \includegraphics[width=\linewidth, trim=0cm 0cm 0cm 0.6cm]{fig/hsapiens90.chr6.masked_p98.s20000.n90.k47.G700-900-1100.Pasm5.O0001_1.C4.part.png}
+        \label{subfig:b}
+    \end{subfigure}
+
+    \caption{\textbf{Graph normalization effect on complement component 4 (C4) pangenome graph complexity.}  Each bar represents a haplotype and black lines on the bottom represent the graph topology. Paths are colored by using the Spectra color palette with four levels of node depths: white indicates no depth, while gray, red, and yellow indicate depths 1, 2, and greater than or equal to 3, respectively. a) C4 subgraph extracted from the chromosome 6 graph built without SMOOTHXG. b) C4 subgraph extracted from the chromosome 6 graph built without SMOOTHXG and sorted. c). C4 subgraph extracted from the chromosome 6 graph built with SMOOTHXG. The two references present two different allele copies of the C4 genes (red = 2X coverage), both of them including the HERV sequence. The entirely gray paths have one copy of these genes (grey = 1X coverage). HG01071\#2 presents three copies of the locus (orange = 3X coverage), of which one contains the HERV sequence (gray in the middle of the orange).}
+    \label{fig:composite-C4}
 \end{figure}
-
-We only show 8 haplotypes (GRCh38, CHM13, and 3 diploid individuals) for simplicity. Each bar represents a haplotype and black lines on the bottom represent the graph topology. Paths are colored by using the Spectra color palette with four levels of node depths: white indicates no depth, while gray, red, and yellow indicate depths 1, 2, and greater than or equal to 3, respectively. Figure \ref{fig:smoothxg-no-C4} represents the C4 graph extracted from the pangenome graph built without SMOOTHXG. Node order is not optimal, so the underlying genome variation is still not clearly visible. 
-
-\begin{figure}[htb!]{}
-    \centering
-	\includegraphics[width=\linewidth]{fig/hsapiens90.chr6.masked_p98.s20000.n90.k47.G700-900-1100.Pasm5.O0001_1.seqwish.k0.C4.part.sorted.png}
-	\caption{Complement component 4 subgraph extracted from the graph built without SMOOTHXG and sorted.}
-	\label{fig:smoothxg-no-C4-sorted}
-\end{figure}
-
-By applying to such a graph several graph sorting algorithms (implemented in ODGI and applied in SMOOTHXG), the visualization in Figure \ref{fig:smoothxg-no-C4-sorted} improves, but we still have a complex graph topology which is difficult to sort cleanly, due to local motifs that are often present in the raw SEQWISH’s graph.
-
-\begin{figure}[htb!]{}
-    \centering
-	\includegraphics[width=\linewidth]{fig/hsapiens90.chr6.masked_p98.s20000.n90.k47.G700-900-1100.Pasm5.O0001_1.C4.part.png}
-	\caption{Complement component 4 subgraph extracted from the graph built with SMOOTHXG.}
-	\label{fig:smoothxg-yes-C4}
-\end{figure}
-
-Figure \ref{fig:smoothxg-yes-C4} represents the C4 graph extracted from the chromosome 6 pangenome graph built with SMOOTHXG. Both node order and graph topology properly represent genome variation present in such a region. The two references present two different allele copies of the C4 genes (red = 2X coverage), both of them including the HERV sequence. The entirely gray paths have one copy of these genes (grey = 1X coverage). HG01071\#2 presents three copies of the locus (orange = 3X coverage), of which one contains the HERV sequence (gray in the middle of the orange).
 
 \subsection{Sequence partitioning}
 \label{sec:partition}
@@ -704,7 +707,7 @@ To estimate the sequence divergence in the pangenomes, we use mash \cite{Ondov20
 \section{Phylogeny}\label{phylogeny}
 \label{sec:phylogeny}
 
-We consider the nodes of pangenome variation graphs as alleles, and work with simple counts of these alleles in genomes. This approach projects the pangenome into a matrix form that can readily be utilized in diverse, and standard, downstream population genetics applications (\ref{fig:phylogeny}). Compared to traditional SNP-based trees using the S288C reference, our method more accurately clusters related haplotypes, specifically affecting CKB, AIF, and BPK strains.
+We consider the nodes of pangenome variation graphs as alleles, and work with simple counts of these alleles in genomes. This approach projects the pangenome into a matrix form that can readily be utilized in diverse, and standard, downstream population genetics applications (\ref{fig:phylogeny}). Compared to traditional SNP-based trees using the S288C reference, our method more accurately clusters related haplotypes, specifically affecting CKB, AIF, and BPK strains. The clustering observed in PGGB’s data reflects the closely related evolutionary trajectories of the two haplotypes in a phased diploid genome \cite{ODonnell2023}; e.g. CKB-h1 and CKB-h2, respectively refer, to the first and the second haplotype of the CKB strain.
 
 \begin{figure}[htb!]{}
     \centering
@@ -717,13 +720,13 @@ We consider the nodes of pangenome variation graphs as alleles, and work with si
 \section{Comparison with Minigraph-Cactus}\label{comparison-mc}
 \label{sec:minigraph-cactus}
 
-Minigraph-Cactus (MC) relies on Minigraph’s graph \cite{Li2020}, which only includes variations of at least 50 bps, and applies the Cactus aligner \cite{Paten2011} on those graphs to produce base-level pangenome graphs. MC relies on choosing a reference sample that anchors the entire graph and is treated differently than the other samples. In particular, the reference sample is never clipped. We applied MC (version 2.7.0) to build graphs for all pangenomes in this study. MC's graphs exclude, on average, 1.8\% (in \textit{H. sapiens} chromosome 6) to 22.1\% (in \textit{E. coli}) of the sequence of the pangenome investigated \ref{fig:removed-seq-mc}. For the primate pangenome, MC built a graph that resembles the genome used to anchor the graph during its construction (GRCh38), while the sequence clipping removes all centromeres, a big part of gibbons's haplotypes, and leads to a different graph-based phylogenetic tree \ref{fig:primates16-with-mc}.
+Minigraph-Cactus (MC) relies on Minigraph’s graph \cite{Li2020}, which only includes variations of at least 50 bps, and applies the Cactus aligner \cite{Paten2011} on those graphs to produce base-level pangenome graphs. MC relies on choosing a reference sample that anchors the entire graph and is treated differently than the other samples. In particular, the reference sample is never clipped. We applied MC (version 2.7.0) to build graphs for all pangenomes in this study. MC's graphs exclude, on average, 1.8\% (in \textit{H. sapiens} chromosome 6) to 22.1\% (in \textit{E. coli}) of the sequence of the pangenome investigated \ref{fig:removed-seq-mc}. For the primate pangenome, MC built a graph that resembles the genome used to anchor the graph during its construction (GRCh38), while the sequence clipping removes all centromeres, a big part of gibbons's haplotypes, and leads to a different graph-based phylogenetic tree \ref{fig:primates16-with-mc}. For the \textit{A. thaliana} pangenome, MC clipped both centromeric and not centromeric sequence (\ref{fig:composite-athaliana82}a), with the not centromeric regions containing several kinds of genes (\ref{fig:composite-athaliana82}b).
 
 \begin{figure}[htb!]{}
     \centering
 	% include fourth image
-	\includegraphics[width=\linewidth]{fig/MC.removed-sequence.png}
-	\caption{Removed pangenome sequence in Minigraph-Cactus' graphs. Labels for reference samples and a few outliers are reported. In the \textit{E. coli} pangenome with 500 samples, GCA\_902141745.2 (VRES-hospital6495300 strain, 170 kbps) was completely clipped, while GCA\_025790905.1 (2020CK-00232 strain, 5.6 Mbs) lost 92.78\% of its sequence. In the primates graph, gibbon's haplotypes (mSymSyn) lost more than 20\% of their sequence.}
+	\includegraphics[width=\linewidth]{fig/MC.removed-sequence.pdf}
+	\caption{Removed pangenome sequence in Minigraph-Cactus' graphs. Labels for reference samples and a few outliers are reported. In the \textit{E. coli} pangenome with 500 samples, two extreme cases are present (not shown) which could be misassemblies: GCA\_902141745.2 (VRES-hospital6495300 strain, 170 kbps, flagged by GenBank as too small and with unverified source organism) was completely clipped, while GCA\_025790905.1 (2020CK-00232 strain, 5.6 Mbps, flagged by GenBank as contaminated and with unverified source organism) lost 92.78\% of its sequence. In the primates graph, gibbon's haplotypes (mSymSyn) lost more than 20\% of their sequence.}
 	\label{fig:removed-seq-mc}
 \end{figure}
 
@@ -744,16 +747,40 @@ Minigraph-Cactus (MC) relies on Minigraph’s graph \cite{Li2020}, which only in
 	\label{fig:primates16-with-mc}
 \end{figure}
 
+
+\begin{figure}[htbp!]
+    \centering
+    \begin{subfigure}[t]{1.0\textwidth}
+        \centering
+        \caption{}
+        \includegraphics[width=\linewidth, trim=0cm 0cm 0cm 0.6cm]{fig/athaliana82.MC-removed-seq.65genomes.category.pdf}
+        \label{subfig:a}
+    \end{subfigure}
+
+    \begin{subfigure}[t]{1.0\textwidth}
+        \centering
+        \caption{}
+        \includegraphics[width=\linewidth, trim=0cm 0cm 0cm 0.6cm]{fig/athaliana82.MC-removed-seq.65genomes.loci-not-centormeric.pdf}
+        \label{subfig:b}
+    \end{subfigure}
+
+    \caption{\textbf{Minigraph-Cactus removes centromeric and gene-containing not centromeric regions.} The graph was made with 82 genomes, using Col-0-v2 (GCA\_028009825.2 ) as a reference to anchor the graph, and annotating the genomes assembled from HiFi reads (65 in total). a) Amount of sequence clipped by Minigraph-Cactus, classified as centromeric or not centromeric. b) Loci classification in the clipped not centromeric sequences.}
+    \label{fig:composite-athaliana82}
+\end{figure}
+
+
+
 \section{Pangenome openness}\label{openness}
 \label{sec:openness}
 
-We used PANACUS \cite{Doerr2023_panacus} to calculate the coverage and pangenome growth curve (with estimated growth parameters) for base pairs with quorum thresholds 0, 1, 0.5, and 0.1. The \textit{E. coli} pangenome growth curve, made with 500 genomes, is far from showing signs of saturation, with each new genome adding a significant amount of new sequence in the pangenome (\ref{fig:ecoli500-openness}). On the contrary, the tomato pangenome is quite close, with a growth curve close to saturation (\ref{fig:tomato23-openness}).
+We used PANACUS \cite{Doerr2023_panacus} to calculate the coverage and pangenome growth curve (with estimated growth parameters) for base pairs with quorum thresholds 0, 1, 0.5, and 0.1. The \textit{E. coli} pangenome growth curve, made with 500 genomes, is far from showing signs of saturation, with each new genome adding a significant amount of new sequence in the pangenome (\ref{fig:ecoli500-openness}). On the contrary, the tomato pangenome is relatively much more closed, with a growth curve close to saturation (\ref{fig:tomato23-openness}). The graphs thus recover coarse, species-level evolutionary parameters which we anticipate based on prior studies \cite{Rasko2008, Lin2014}.
+
 
 \begin{figure}[htb!]{}
     \centering
 	% include fourth image
 	\includegraphics[width=\linewidth]{fig/ecoli500_p90.s5000.n500.k17.G700-900-1100.Pasm5.O0001_1.xauto.histgrowth+coverage.png}
-	\caption{Pangenome growth curve with estimated growth parameters and coverage histogram for the \textit{E. coli} pangenome made with 500 samples. Sample ranks on the x-axis are omitted.}
+	\caption{Pangenome growth curve with estimated growth parameters and coverage histogram for the \textit{E. coli} pangenome made with 500 samples. Sample ranks on the x-axis are omitted. Only the fitted curves are visualized.}
 	\label{fig:ecoli500-openness}
 \end{figure}
 
@@ -764,6 +791,16 @@ We used PANACUS \cite{Doerr2023_panacus} to calculate the coverage and pangenome
 	\caption{Pangenome growth curve with estimated growth parameters and coverage histogram for the tomato pangenome made with 23 samples.}
 	\label{fig:tomato23-openness}
 \end{figure}
+
+\begin{figure}[htb!]{}
+    \centering
+	% include fourth image
+	\includegraphics[width=\linewidth]{fig/athaliana82.non-reference-sequence.annotation.pdf}
+	\caption{\textbf{Non-reference sequence annotation in the \textit{A. thaliana} pangenome.} The PGGB pangenome graph was made with 82 genomes, annotating the ones assembled from HiFi reads (63 out of 65, as we were unable to annotate IP-San-9 and IP-Sln-22 because of a bug in the Extensive de novo TE Annotator \cite{Ou2019}). We used Col-0-v2 (GCA\_028009825.2) as a reference to define the non-reference sequence. Col-CC-v2 was assembled with 13 different Col-0 (inlcuded GCA\_946499705.1) for consensus, which explains the low amount of non-reference sequences for Col-0.
+ }
+	\label{fig:non-reference-seq-athaliana82}
+\end{figure}
+
 
 %%=============================================%%
 %% For submissions to Nature Portfolio Journals %%
