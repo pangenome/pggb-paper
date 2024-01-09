@@ -250,7 +250,7 @@ For this reason, PGGB uses WFMASH \cite{Guarracino_wfmash_2021}, which reduces c
 WFMASH first applies an extension of MASHMAP \cite{Jain_2018} to obtain high-level similarity mappings, by default using seeds of 5 kbp to find similarities of 25 kbp or more at 90\% average nucleotide identity.
 %MASHMAP provides highly efficient, accurate detection of homologies among genomes \cite{Jain_2018} and even across whole pangenomes \cite{Guarracino_2023}.
 WFMASH then uses a generalization of the bidirectional Wavefront Algorithm (BiWFA) \cite{Marco_Sola_2020,Marco_Sola_2023} that aligns the sequences by comparing segments of 256 bp rather than single characters.
-This algorithm, BiWF$\lambda$---so named because it replaces character match with a callback function $\lambda$ that matches segments---obtains a final base level alignment by splicing together ``incepted'' alignments over the 256bp segment pairs that lie in the optimal alignment path.
+This algorithm, BiWF$\lambda$---so named because it replaces character match with a callback function $\lambda$ that matches segments---obtains a final base level alignment by splicing together ``incepted'' alignments over the 256 bp segment pairs that lie in the optimal alignment path.
 Our use of WFMASH ensures that the alignments which structure the graph feature long-range collinearity that is insensitive to repetitive, shorter homologies found between transposons and satellite sequences.
 Although WFMASH alignments have an ideal structure for its operation, PGGB can build the graph using any set of user-defined alignments in PAF format.
 %However, the use of WFMASH is not specifically required, and PGGB supports the use of any user-defined input alignment set in PAF format.
