@@ -205,7 +205,9 @@ They allow us to identify variation, measure conservation, detect recombination 
 However, existing methods for constructing pangenome graphs \cite{Li2020,Hickey_2023} are biased due to their reference and tree-guided approaches \cite{Armstrong2020,Noll_2022}, which can lead to incomplete and unstable representations of genetic variation \cite{Garrison_seqwish_2022}.
 By adding only sequences that are sufficiently similar to the reference genome, these methods prune regions that are highly variable structurally (section \ref{sec:minigraph-cactus}), such as centromeres and other satellite sequences \cite{Li2020,Hickey_2023}.
 Inductive biases result from techniques to mitigate computational complexity \cite{Li2020,Armstrong2020}, or from a goal to structure the resulting graphs so that they are easier to use during read alignment \cite{Hickey_2023}.
-Although approaches for unbiased whole pangenome graph construction have been proposed and are capable of scaling to whole genome analyses \cite{Minkin_2016,Garrison_seqwish_2022,Chin_2023}, these often lead to complex and difficult-to-use graph models or introduce new complexity for downstream analyses due to the effects of the specific k-mer length and other parameters \cite{Chin_2023}. 
+Although approaches for unbiased whole pangenome graph construction have been proposed and are capable of scaling to whole genome analyses \cite{Minkin_2016,Garrison_seqwish_2022,Chin_2023}, these often lead to complex and difficult-to-use graph models or introduce new complexity for downstream analyses due to the effects of the specific k-mer length and other parameters \cite{Chin_2023}.
+Projects which build resources on tree and reference-based alignment methods \cite{Armstrong2020,Sullivan_2023} would benefit from the availability of unbiased, reference-free whole genome alignments to control the quality of their results.
+%If proven reliable, future comparative genomics studies may be built on such methods.
 
 %ues for pangenome alignment and refinement are required to avoid systematic biases and obtain high-quality pangenome builds \cite{Liao_2023}.
 
