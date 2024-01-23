@@ -521,7 +521,7 @@ We downloaded 23 assemblies from \cite{Zhou2022}, covering the following species
 \label{secMethods}
 
 Here we provide details about components which are not described in other publications.
-Our primary focus is on SMOOTHXG, which is the main ``glue'' that ties together the PGGB pipeline into a coherent system.
+Our primary focus is on SMOOTHXG, the algorithm that PGGB uses to locally normalize and simplify the graph produced by previous phases (alignment with WFMASH and graph induction with SEQWISH).
 Through a series of passes over the pangenome, SMOOTHXG reshapes the graph to reduce local complexity and underalignment.
 This resolves key problems encountered in earlier attempts to implement all-vs-all alignment based graph construction \cite{Llamas_2021,Garrison_seqwish_2022}, which typically resulted in very complex, looping, graph motifs at small scales, and graph redundancy or loss of alignment sensitivity caused by match filtering.
 We additionally describe the evaluation method we use in our cross-validation experiments where PGGB graphs are compared with SNPs determined by MUMMER4.
