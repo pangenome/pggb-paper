@@ -269,18 +269,16 @@ For example, if $A$, $B$, and $C$ are characters in input sequences and $\to$ re
 Each input genome is then fully embedded in the graph as a path, recording graph edges where nodes occur successively in the path.
 %Therefore, genomes can be completely extracted by tracing labeled paths through the nodes.
 
-The SEQWISH graph recovers transitive homology relationships that may not be present in the initial alignment set.
-This property allows us to apply random sparsification to reduce the complexity of very large alignment problems. For large inputs, PGGB can use a heuristic based on the Erdős–Rényi random graph model to sparsify the mappings computed by WFMASH.
-For a random graph with $N$ nodes, this model predicts the formation of a giant component, or connected subgraph, that contains a significant portion of the nodes, when the probability of existing edges between two nodes exceeds $P_{critical}=1/(N-1)$ \cite{bollobas2001evolution}.
-%If each contig is a node and edges represent mappings, then we seek a subset of mappings that ensures that we can recover homologies through transitive relationships without needing to compute all possible pairwise mappings. %---in other words, we hope to generate a giant component for every region of the pangenome graph.
-Considering the SEQWISH alignment graph (Figure \ref{fig:pggb}A), where nodes correspond to subsequences and edges to mappings, we seek to ensure that a giant component exists for all homologous collections of nodes in all regions of the pangenome.
-%This corresponds to a giant component connecting all genomes at each part of the SEQWISH alignment graph.
-We thus set a sparsification parameter that uses a hash of each mapping record to drop mappings with a probability $P_{sparse} \gg P_{critical}$ to ensure that while some edges are removed, the giant component encompassing critical homologous relationships is preserved. This lets us reconstruct all transitive relationships in the variation graph without needing to directly compute all pairwise alignments, avoiding the expected $O(N^2)$ costs implied when $P_{sparse}=1$.
-%Our intuition is that, if the graph is based on homologous genomes, we expect all possible pairs of mappings between contigs to be valid, but the vast majority will be redundant, and discoverable via transitive relationships in the alignment graph processed by SEQWISH.
+The SEQWISH graph recovers transitive homology relationships that may not be present in the initial alignment set (Figure \ref{fig:pggb}A).
+This property allows us to apply random sparsification to reduce the complexity of very large alignment problems.
+We first compute the all-to-all homology mapping with WFMASH, which is quadratic but highly efficient due to its use of sketched representations of the mapped sequences.
+To greatly reduce runtime for large numbers of input genomes, we only compute the pairwise alignments for a random subset of the mappings.
+Our goal is to retain enough mappings that we expect the alignment graph to be fully connected locally at each homologous locus in the pangenome.
+To determine a safe threshold for sparsification, PGGB uses a heuristic based on the Erdős–Rényi random graph model.
+For a random graph with $N$ nodes, this model predicts that as $N \to \infty$ the graph is almost certainly fully connected so long as pairs of nodes are connected with probability $P_{connected} > \tfrac{(1+\epsilon)\ln N}N$ (where $\epsilon$ is a small constant) \cite{erdHos1960evolution}.
+We thus set a sparsification parameter that uses a hash of each mapping record to drop mappings with a probability $P_{sparse} \gg P_{connected}$ to ensure that while some edges are removed, connected component encompassing critical homologous relationships is preserved.
+This lets us reconstruct all transitive relationships in the variation graph without needing to directly compute all pairwise alignments, avoiding the expected $O(N^2)$ costs implied when $P_{sparse}=1$.
 This dramatically reduces the runtime of alignment and graph induction with negligible effect on accuracy (Table~\ref{tab:table1}), e.g. $10\times$ increase in the number of genomes requires only $44\times$ increase in runtime---rather than $100\times$.
-%, e.g. with sparsification we pay 1/5th the expected costs for a 10-fold increase in \textit{E. coli} genomes.
-%, e.g. using sparsification for \textit{E. coli} a 10-fold increase in genomes requires only a 20-fold increase in runtime.
-%for instance for \textit{E. coli} we require only $\approx 20\times$ the runtime for a 10-fold increase in genomes, while without sparsification we would expect a $100\times$ increase.
 
 \begin{table}[b] %[ht!]
 %  \centering
@@ -831,6 +829,41 @@ The \textit{athaliana82} pangenome displays the lowest F1-score (0.920053) when 
  }
 	\label{fig:igv}
 \end{figure}
+
+\section{Random graph model for mapping sparsification}
+
+PGGB can employ a random sparsification approach to reduce the computational complexity of all-vs-all pairwise alignments. This is particularly important for large datasets, where the number of pairwise comparisons grows quadratically with the number of genomes.
+
+Although this sparsification can reduce sensitivity, when large numbers of homologous genomes from the same or related species are aligned, transitive recovery of pairwise relationships due to the graph induction step ensures that even if we retain only a fraction of the total mappings, all genomes will still be aligned to each other in all homologous regions.
+
+The sparsification procedure is applied to the mapping graph, which represents the pairwise mappings between all genomes in the dataset. Each node in the mapping graph represents a genome (or haploid copy), and edges represent mappings between these genomes.
+
+When reasoning about the sparsification process, we focus on a local region of the mapping graph corresponding to a homologous region between different genomes. Let's define the key components within this local region:
+
+\begin{itemize}
+    \item \( N \): number of nodes in the local region of the mapping graph (representing haploid genome copies)
+    \item \( E \): number of edges in the local region of the mapping graph (representing mappings between genomes in the homologous region)
+\end{itemize}
+
+When our input alignment is completely all-to-all, the graph would be complete, with $E = \frac{N(N-1)}{2} \approx N^2$. This graph will be fully connected, and when we build a pangenome graph from this region, we would expect it to contain a single component with all genomes due to walks over a minimal set of nodes. Although mappings are generally very cheap to compute, it is very expensive to compute the entire set of alignments. Thus, we sparsify the mapping graph by randomly removing pairwise mappings. This reduces the amount of pairwise alignment that must be done to compute the input for graph induction in seqwish.
+
+We must determine how many edges we can remove in the mapping graph without disrupting its connectivity. If the mapping graph becomes unconnected, homologous regions will not align to each other in the pangenome graph due to mapping sparsification. To determine a suitable threshold for connectivity, we build on the Erdős–Rényi random graph model. The Erdős–Rényi model predicts that as \( N \) approaches infinity, a random graph with $N$ nodes is almost certainly fully connected as long as pairs of nodes are connected with a probability $P_{\text{connected}} > (1+\epsilon) \frac{\ln N}{N}$, where $\epsilon$ is a small constant.
+
+We set a sparsification parameter that uses a hash of each mapping record to drop mappings with a probability $P_{\text{sparse}} \gg P_{\text{connected}}$. This ensures that while some edges are removed, the giant component encompassing critical homologous relationships is preserved with high probability.
+
+Specifically, PGGB uses the following heuristic based on the Erdős–Rényi model to set the sparse mapping fraction ($n$ is the number of haplotypes):
+
+\begin{equation}
+P_{\text{sparse}} = \min(10 \times \frac{\ln(n)}{n}, 1)
+\end{equation}
+
+This allows PGGB to reconstruct all transitive relationships in the variation graph without needing to directly compute all pairwise alignments, avoiding the expected $O(N^2)$ costs that would occur if $P_{\text{sparse}} = 1$. This dramatically reduces the runtime of alignment and graph induction with negligible effect on accuracy.
+
+The choice of the sparsification factor balances the trade-off between graph completeness and computational efficiency. PGGB uses a default value that has been empirically observed to work well across a range of datasets. This random sparsification approach is unbiased, as it does not rely on any prior knowledge of the relationships between genomes. It provides a principled way to reduce computational complexity while preserving key homology information in the pangenome graph construction process.
+
+We anticipate that further improvements to this sparsification procedure may be yielded through the application of neighbor joining trees over sequence similarity metrics in conjunction with randomly sampled alignments from the complete mapping graph.
+
+
 
 %%=============================================%%
 %% For submissions to Nature Portfolio Journals %%
