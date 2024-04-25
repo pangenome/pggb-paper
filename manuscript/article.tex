@@ -660,6 +660,10 @@ We focus on SNPs and omit comparison of structural variation for diverse reasons
 First, we found extracting SVs from MUMMER4 output to be problematic and poorly-supported.
 Second this issue remains difficult in genomics due to the multiple near-equivalent representations that a given structural variant allele may have.
 However, we have addressed these topics in the context of the HPRC paper \cite{Liao_2023}, where significant resources were available to drive an independent evaluation of PGGB and other graph building methods.
+The SV validation method used in \cite{Liao_2023} involved comparing the SVs represented in the pangenome graphs (Minigraph, MC, and PGGB) to a truth set of SVs called from PacBio HiFi reads aligned to GRCh38 using three different SV discovery methods: PBSV, Sniffles with Iris, and SVIM
+This study found PGGB to accurately represent SVs relative to other graph construction approaches.
+However, SV comparison remains an ongoing challenge in the field, as multiple equivalent representations of the same variant are possible \cite{Kosugi_2019}.
+Continued work is needed to establish robust benchmarking procedures for SV calling in pangenome graphs.
 
 %This comprehensive evaluation and comparison of the two variant calling methods help to understand the accuracy and performance of pangenome graph-based variant calling in relation to the alignment-based methods, providing valuable insights into the benefits and limitations of pangenome graph-based variant analysis tools.
 
