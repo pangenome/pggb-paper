@@ -187,7 +187,7 @@ They allow us to identify variation, measure conservation, detect recombination 
 However, existing methods for constructing pangenome graphs \cite{Li2020,Hickey_2023} are biased due to their reference and tree-guided approaches \cite{Armstrong2020,Noll_2022}, which can lead to incomplete and unstable representations of genetic variation \cite{Garrison_seqwish_2022}.
 By adding only sequences that are sufficiently similar to the reference genome, these methods prune regions that are highly variable structurally, such as centromeres and other satellite sequences \cite{Li2020,Hickey_2023}.
 Inductive biases result from techniques to mitigate computational complexity \cite{Li2020,Armstrong2020}, or from a goal to structure the resulting graphs so that they are easier to use during read alignment \cite{Hickey_2023}.
-Although approaches for unbiased whole pangenome graph construction have been proposed and are capable of scaling to whole genome analyses \cite{Minkin_2016,Garrison_seqwish_2022,Chin_2023}, these often lead to complex and difficult-to-use graph models or introduce new complexity for downstream analyses due to the effects of the specific k-mer length and other parameters \cite{Chin_2023}.
+Although scalable approaches for unbiased whole pangenome graph construction have been proposed \cite{Minkin_2016,Garrison_seqwish_2022,Chin_2023}, these often lead to complex and difficult-to-use graph models or introduce new complexity for downstream analyses due to strong effects of model parameters like fixed k-mer lengths \cite{Chin_2023}.
 Projects which build resources on tree and reference-based alignment methods \cite{Armstrong2020,Sullivan_2023} would benefit from the availability of unbiased, reference-free whole genome alignments to control the quality of their results.
 
 To overcome these limitations, we propose the PanGenome Graph Builder (PGGB), a reference-free pipeline to construct unbiased pangenome \textit{variation graphs} \cite{Garrison_seqwish_2022}.
@@ -198,9 +198,9 @@ PGGB begins with sequence alignment (Figure \ref{fig:pggb}A).
 The method supports any type of genomic sequence data (sequencing reads, genes, genomes, or a combination of these) in FASTA/Q file format.
 To avoid reference and order bias, we use an all-to-all alignment of the input sequences.
 This approach aligns sequences directly to each other, enabling each sequence in the pangenome to serve as a potential reference to describe variation.
-To address the quadratic scaling issue, PGGB uses WFMASH \cite{Guarracino_wfmash_2021}, which reduces costs by aligning in the space of sequence segments rather than single base pairs.
+To mitigate the quadratic cost of all-to-all alignment, PGGB uses WFMASH \cite{Guarracino_wfmash_2021}, which finds homology and aligns by matching sequence segments rather than single base pairs.
 This method preserves long-range collinearity which is insensitive to repetitive, shorter similarities found between transposons and satellite sequences (Methods).
-Although WFMASH alignments have an ideal structure, PGGB can use any user-defined alignments in PAF format.
+Although WFMASH alignments have an ideal structure for pangenome graph building, PGGB can use any user-defined alignments in PAF format.
 
 The second step---pangenome graph induction---converts a collection of genomes and pairwise alignments into a variation graph using SEQWISH (\cite{Garrison_seqwish_2022} and Methods). 
 The SEQWISH graph recovers transitive homology relationships that may not be present in the initial alignment set (Figure \ref{fig:pggb}A).
@@ -212,13 +212,13 @@ To determine a safe threshold for sparsification, PGGB uses a heuristic based on
 This lets us reconstruct transitive relationships in the variation graph without computing all pairwise alignments.
 This reduces the runtime of alignment and graph induction with negligible effect on accuracy (Table~\ref{tab:table1}), e.g. $10\times$ increase in the number of genomes requires only $44\times$ increase in runtime---rather than $100\times$.
 
-SMOOTHXG finalizes graph construction (Figure \ref{fig:pggb}A) by locally compressing and simplifying the pangenome variation graph (Extended Data figure \ref{fig:smoothxg}).
-Although SEQWISH's graph presents a complete, lossless model of the input genomes and their homologies, it often presents complex local motifs that complicate downstream analysis (Extended Data figure \ref{fig:smoothxg-degree-depth} and Methods).
-The issue is that pairwise alignments derived across input sequences are not mutually normalized, leading to different representations of small variants in low-complexity sequences, and then generating complex looping motifs.
+SMOOTHXG completes graph construction (Figure \ref{fig:pggb}A) by locally compressing and simplifying the pangenome variation graph (Extended Data figure \ref{fig:smoothxg}).
+Although SEQWISH's graph presents a complete, lossless model of the input genomes and their alignments, it often presents complex local motifs that complicate downstream analysis (Extended Data figure \ref{fig:smoothxg-degree-depth} and Methods).
+The issue is that pairwise alignments derived across input sequences are not mutually normalized, leading to different representations of small variants in low-complexity sequences and the potential to create dense, small looping motifs.
 To address this, we remove short matches from SEQWISH's input alignments.
 This reduces complexity, but may also create a graph that does not represent all local pairwise relationships.
 Therefore, we apply partial order alignment (POA) \cite{Lee2002,Vaser_2017,Gao_2020} across the graph.
-This allows the PGGB graph to represent complex structurally-variable loci as simple loops through a single copy of duplicated sequences \cite{Liao_2023}.
+This process removes small cycles shorter than the POA length, but preserves larger cycles that compactly represent structurally-variable loci \cite{Liao_2023}, which we have shown is helpful for genotyping them in short read genomes \cite{Bolognini_2024}.
 The POA is applied to regions extracted from a 1-dimensional graph embedding \cite{Guarracino_odgi_2022,HeumosGuarracino2024}, which orders nodes so that their distance in the order best-approximates their distance in the genomic paths.
 SMOOTHXG learns this embedding, obtains partially overlapping graph segments, applies POA to them, and then the realigned segments are ``laced'' back into a complete variation graph (Extended Data figure \ref{fig:composite-C4}).
 Finally, we apply GFAFFIX to compress redundant nodes \cite{Doerr2023_gfaffix} and use ODGI to sort the final graph \cite{Guarracino_odgi_2022}.
