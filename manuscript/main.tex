@@ -227,14 +227,14 @@ Finally, we apply GFAFFIX to compress redundant nodes \cite{Doerr2023_gfaffix} a
 
 PGGB provides outputs for interpretation, quality control, and downstream applications.
 Using ODGI, it produces basic graph statistics and visualizations, optionally in a MultiQC report \cite{Ewels2016}.
-PGGB can call variants from the graph \cite{Garrison_2018}, producing a phased description of embedded sequences in variant call format (VCF).
+PGGB can call variants from the graph with VG \cite{Garrison_2018}, producing a phased description of embedded sequences in variant call format (VCF).
 To ensure compatibility with downstream applications, PGGB applies BiWFA \cite{Marco_Sola_2023} to decompose complex nested variation into a minimal reference-relative representation. This makes PGGB a multi-sample variant caller for whole-genome assemblies.
 
 We demonstrate PGGB's utility across various pangenome and comparative genomic contexts, providing runtime and resource requirements (Table~\ref{tab:table1}, Figure~\ref{fig:pggb}, Extended Data figures \ref{fig:hsapiens90.chr6-deepvariant-evaluation}, \ref{fig:athaliana82-deepvariant-evaluation}, and \ref{fig:tomato23-deepvariant-evaluation}).
 PGGB can process hundreds of small genomes within hours, while larger genomes may require partitioning to maximize parallelism (Methods).
 For validation, we compare PGGB's output with SNVs detected by MUMMER4 \cite{Marcais_2018}, a current standard approach for pairwise whole genome alignment.
 These show cross-validation F-scores $>$92\% across all tested contexts, indicating that PGGB performs equivalently to existing standards.
-Differences are driven by different alignment representations in regions with close SNVs (Supplementary paragraph \ref{sec:snv_clusters}). However, while MUMMER4 provides only pairwise comparisons with a target reference, PGGB yields a full all-to-all comparison between genomes, enabling new bioinformatic analysis.
+Differences are driven by different alignment representations in regions with close SNVs (Supplementary paragraph \ref{sec:snv_clusters}). However, while MUMMER4 provides only pairwise comparisons with a target reference, PGGB yields a full all-to-all comparison between genomes, enabling new bioinformatic analyses.
 
 In variation graphs, nodes represent alleles, while genomes can be understood as vectors of allele counts.
 Methods based on these vectors can simultaneously consider \emph{all} classes of variation in downstream analyses, without reference bias.
