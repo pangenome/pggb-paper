@@ -218,9 +218,11 @@ The issue is that pairwise alignments derived across input sequences are not mut
 To address this, we remove short matches from SEQWISH's input alignments.
 This reduces complexity, but may also create a graph that does not represent all local pairwise relationships.
 Therefore, we apply partial order alignment (POA) \cite{Lee2002,Vaser_2017,Gao_2020} across the graph.
-This process removes small cycles shorter than the POA length, but preserves larger cycles that compactly represent structurally-variable loci \cite{Liao_2023}, which we have shown is helpful for genotyping them in short read genomes \cite{Bolognini_2024}.
+This process removes small cycles shorter than the POA length, but preserves larger cycles that compactly represent structurally-variable loci \cite{Liao_2023}
+, which improves their genotyping in short read, ancient, and low-coverage genomes \cite{Bolognini_2024}.
 The POA is applied to regions extracted from a 1-dimensional graph embedding \cite{Guarracino_odgi_2022,HeumosGuarracino2024}, which orders nodes so that their distance in the order best-approximates their distance in the genomic paths.
-SMOOTHXG learns this embedding, obtains partially overlapping graph segments, applies POA to them, and then the realigned segments are ``laced'' back into a complete variation graph (Extended Data figure \ref{fig:composite-C4}).
+SMOOTHXG learns this embedding, obtains partially overlapping graph segments, and applies POA to them.
+Then the realigned segments are ``laced'' back into a complete variation graph (Extended Data figure \ref{fig:composite-C4}).
 Finally, we apply GFAFFIX to compress redundant nodes \cite{Doerr2023_gfaffix} and use ODGI to sort the final graph \cite{Guarracino_odgi_2022}.
 
 PGGB provides outputs for interpretation, quality control, and downstream applications.
@@ -236,7 +238,7 @@ Differences are driven by different alignment representations in regions with cl
 
 In variation graphs, nodes represent alleles, while genomes can be understood as vectors of allele counts.
 Methods based on these vectors can simultaneously consider \emph{all} classes of variation in downstream analyses, without reference bias.
-As proof of principle, we constructed a phylogenetic tree from a pangenome variation graph of 16 complete assemblies of chromosome 6 from the great ape family (Figure \ref{fig:pggb}D). The tree matches established phylogenies of the \textit{Hominoidea} clade based on curated SNPs that exclude structurally variable regions \cite{Cagan_2016}. We have also applied this method in yeast, where PGGB's approach correctly inferred phylogeny in cases where MUMMER's SNV-based method failed (Supplementary paragraph \ref{sec:phylogeny}). Notably, applying the same approach to the primate graph made with Minigraph-Cactus produced a different phylogenetic tree (Supplementary Figure \ref{fig:primates16-with-mc}).
+As proof of principle, we constructed a phylogenetic tree from a pangenome variation graph of 16 homologs of human chromosome 6 from the great ape family (Figure \ref{fig:pggb}D). The tree matches established phylogenies of the \textit{Hominoidea} clade based on curated SNPs that exclude structurally variable regions \cite{Cagan_2016}. We have also applied this method in yeast, where PGGB's approach correctly inferred phylogeny in cases where MUMMER's SNV-based method failed (Supplementary paragraph \ref{sec:phylogeny}). Notably, applying the same approach to the primate graph made with Minigraph-Cactus produced a different phylogenetic tree (Supplementary Figure \ref{fig:primates16-with-mc}).
 
 \subsection*{Discussion}
 
