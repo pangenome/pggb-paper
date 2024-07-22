@@ -119,13 +119,13 @@
 \author[8]{\fnm{Gianni} \sur{Liti}}
 \author[14]{\fnm{Emilio} \sur{Rudbeck}}
 \author[15]{\fnm{Agnieszka A.} \sur{Golicz}}
-\author[3,4,5,16,16]{\fnm{Sven} \sur{Nahnsen}}
+\author[3,4,5,16]{\fnm{Sven} \sur{Nahnsen}}
 \author[17]{\fnm{Zuyu} \sur{Yang}}
 \author[18]{\fnm{Moses Njagi} \sur{Mwaniki}}
 \author[19]{\fnm{Franklin L.} \sur{Nobrega}}
 \author[19]{\fnm{Yi} \sur{Wu}}
 \author[20]{\fnm{Hao} \sur{Chen}}
-\author[17]{\fnm{Joep} \sur{de Ligt}}
+\author[28]{\fnm{Joep} \sur{de Ligt}}
 \author[21]{\fnm{Peter H.} \sur{Sudmant}}
 \author[7]{\fnm{Sanwen} \sur{Huang}}
 \author[6,22]{\fnm{Detlef} \sur{Weigel}}
@@ -161,6 +161,7 @@
 \affil[25]{Department of Haematology, Cambridge Biomedical Campus, Cambridge CB2 0AW, UK}
 \affil[26]{British Heart Foundation Centre of Research Excellence, University of Cambridge, Cambridge, UK}
 \affil[27]{Institute of Genetics and Biophysics, National Research Council, Naples 80111, Italy}
+\affil[28]{Hartwig Medical Foundation, Netherlands}
 
 
 
@@ -212,8 +213,8 @@ To determine a safe threshold for sparsification, PGGB uses a heuristic based on
 This lets us reconstruct transitive relationships in the variation graph without computing all pairwise alignments.
 This reduces the runtime of alignment and graph induction with negligible effect on accuracy (Table~\ref{tab:table1}), e.g. $10\times$ increase in the number of genomes requires only $44\times$ increase in runtime---rather than $100\times$.
 
-SMOOTHXG completes graph construction (Figure \ref{fig:pggb}A) by locally compressing and simplifying the pangenome variation graph (Extended Data figure \ref{fig:smoothxg}).
-Although SEQWISH's graph presents a complete, lossless model of the input genomes and their alignments, it often presents complex local motifs that complicate downstream analysis (Extended Data figure \ref{fig:smoothxg-degree-depth} and Methods).
+SMOOTHXG completes graph construction (Figure \ref{fig:pggb}A) by locally compressing and simplifying the pangenome variation graph (Extended Data Figure \ref{fig:smoothxg}).
+Although SEQWISH's graph presents a complete, lossless model of the input genomes and their alignments, it often presents complex local motifs that complicate downstream analysis (Extended Data Figure \ref{fig:smoothxg-degree-depth} and Methods).
 The issue is that pairwise alignments derived across input sequences are not mutually normalized, leading to different representations of small variants in low-complexity sequences and the potential to create dense, small looping motifs.
 To address this, we remove short matches from SEQWISH's input alignments.
 This reduces complexity, but may also create a graph that does not represent all local pairwise relationships.
@@ -222,7 +223,7 @@ This process removes small cycles shorter than the POA length, but preserves lar
 , which improves their genotyping in short read, ancient, and low-coverage genomes \cite{Bolognini_2024}.
 The POA is applied to regions extracted from a 1-dimensional graph embedding \cite{Guarracino_odgi_2022,HeumosGuarracino2024}, which orders nodes so that their distance in the order best-approximates their distance in the genomic paths.
 SMOOTHXG learns this embedding, obtains partially overlapping graph segments, and applies POA to them.
-Then the realigned segments are ``laced'' back into a complete variation graph (Extended Data figure \ref{fig:composite-C4}).
+Then the realigned segments are ``laced'' back into a complete variation graph (Extended Data Figure \ref{fig:composite-C4}).
 Finally, we apply GFAFFIX to compress redundant nodes \cite{Doerr2023_gfaffix} and use ODGI to sort the final graph \cite{Guarracino_odgi_2022}.
 
 PGGB provides outputs for interpretation, quality control, and downstream applications.
@@ -230,7 +231,7 @@ Using ODGI, it produces basic graph statistics and visualizations, optionally in
 PGGB can call variants from the graph with VG \cite{Garrison_2018}, producing a phased description of embedded sequences in variant call format (VCF).
 To ensure compatibility with downstream applications, PGGB applies BiWFA \cite{Marco_Sola_2023} to decompose complex nested variation into a minimal reference-relative representation. This makes PGGB a multi-sample variant caller for whole-genome assemblies.
 
-We demonstrate PGGB's utility across various pangenome and comparative genomic contexts, providing runtime and resource requirements (Table~\ref{tab:table1}, Figure~\ref{fig:pggb}, Extended Data figures \ref{fig:hsapiens90.chr6-deepvariant-evaluation}, \ref{fig:athaliana82-deepvariant-evaluation}, and \ref{fig:tomato23-deepvariant-evaluation}).
+We demonstrate PGGB's utility across various pangenome and comparative genomic contexts, providing runtime and resource requirements (Table~\ref{tab:table1}, Figure~\ref{fig:pggb}, Extended Data Figures \ref{fig:hsapiens90.chr6-deepvariant-evaluation}, \ref{fig:athaliana82-deepvariant-evaluation}, and \ref{fig:tomato23-deepvariant-evaluation}).
 PGGB can process hundreds of small genomes within hours, while larger genomes may require partitioning to maximize parallelism (Methods).
 For validation, we compare PGGB's output with SNVs detected by MUMMER4 \cite{Marcais_2018}, a current standard approach for pairwise whole genome alignment.
 These show cross-validation F-scores $>$92\% across all tested contexts, indicating that PGGB performs equivalently to existing standards.
@@ -257,31 +258,7 @@ The authors would also like to acknowledge funding from the Max Planck Society (
 
 \subsection*{Author Contributions Statement}
 
-\emph{Project conception}: Erik Garrison \\ 
-\emph{Project guidance}: Erik Garrison, Sven Nahnsen, Nicole Soranzo, Vincenza Colonna, Robert W. Williams, Pjotr Prins \\ 
-\emph{Software development}: Erik Garrison, Andrea Guarracino, Simon Heumos, Santiago Marco-Sola, Mwaniki N. Moses \\ 
-%\emph{Paper writing}: Erik Garrison, Andrea Guarracino, Simon Heumos \\ 
-\emph{Paper editing}: Erik Garrison, Andrea Guarracino, Simon Heumos, Vincenza Colonna, Robert W. Williams, Pjotr Prins \\ 
-\emph{Experimental design}: Erik Garrison \\ 
-\emph{Quality evaluation}: Erik Garrison, Andrea Guarracino, Lorenzo Tattini \\ 
-\emph{Testing}: Erik Garrison, Andrea Guarracino, Simon Heumos, Flavia Villani, Zhigui Bao, Lorenzo Tattini, J\"{o}rg Hagmann, Sebastian Vorbrugg, Christian Kubica, Kaisa Thorell, Rachel L. Rusholme-Pilcher, Agnieszka A. Golicz, Sven Nahnsen, Zuyu Yang, Mwaniki N. Moses, Franklin L. Nobrega, Hao Chen, Joep de Ligt, Peter H. Sudmant \\ 
-\emph{Experimental execution}: Andrea Guarracino \\ 
-\emph{Documentation}: Andrea Guarracino, Simon Heumos \\ 
-\emph{Mus musculus and Rattus Norvegicus}: Flavia Villani, David G. Ashbrook, Hao Chen, Vincenza Colonna \\ 
-\emph{Tomato pangenome}: Zhigui Bao, Sanwen Huang \\ 
-\emph{S. cerevisiae and S. paradoxus}: Lorenzo Tattini, Gianni Liti \\ 
-\emph{Soy G.max}: J\"{o}rg Hagmann \\ 
-\emph{A. thaliana}: Sebastian Vorbrugg, Christian Kubica, Zhigui Bao, Detlef Weigel \\ 
-\emph{Parameter settings}: Sebastian Vorbrugg \\ 
-\emph{Algorithm development}: Santiago Marco-Sola \\ 
-\emph{Helicobacter pylori}: Kaisa Thorell, Emilio Rudbeck \\ 
-%\emph{Triticum aestivum chromosome arm/ROI analysis}: Rachel L. Rusholme-Pilcher \\ 
-\emph{V. fava}: Agnieszka A. Golicz \\ 
-\emph{Neisseria mingitidis}: Zuyu Yang, Joep de Ligt \\ 
-\emph{SARS-CoV-2 dataset}: Mwaniki N. Moses \\ 
-\emph{E. coli and Coliphages}: Franklin L. Nobrega, Yi Wu \\ 
-\emph{Primate pangenome}: Peter H. Sudmant \\ 
-\emph{High Performance Computing management}: Pjotr Prins 
+E.G. conceived the project. E.G., S.N., N.S., V.C., R.W.W., and P.P. provided project guidance. E.G., A.G., S.H., and S.M.S.. developed the software. E.G., A.G., S.H., V.C., R.W.W., and P.P. edited the paper. E.G. designed the experiments. E.G., A.G., and L.T. evaluated quality. E.G., A.G., S.H., F.V., Z.B., L.T., J.H., S.V., C.K., K.T., R.L.R.P., A.A.G., S.N., Z.Y., M.N.M., F.L.N., H.C., J.d.L., and P.H.S. conducted testing. A.G. executed the experiments. A.G. and S.H. provided documentation. F.V., D.G.A., H.C., and V.C. worked on \textit{Mus musculus} and \textit{Rattus Norvegicus}. Z.B. and S.H. contributed to the tomato pangenome. L.T. and G.L. worked on \textit{S. cerevisiae} and \textit{S. paradoxus}. J.H. contributed to soy G.max. S.V., C.K., Z.B., and D.W. worked on \textit{A. thaliana}. S.V. determined parameter settings. K.T. and E.R. worked on \textit{Helicobacter pylori}. A.A.G. contributed to V. fava. Z.Y. and J.d.L. worked on \textit{Neisseria mingitidis}. F.L.N. and Y.W. worked on \textit{E. coli} and \textit{Coliphages}. P.H.S. contributed to the primate pangenome. P.P. managed High Performance Computing.
 
 \subsection*{Competing Interests Statement}
 
@@ -350,7 +327,7 @@ tomato23 & 18691283883 & 19.73 & 22.34 & 42.06 & 861654 & 0.967951 \\
 \label{secMethods}
 
 \setcounter{figure}{0} % reset figure counter
-\renewcommand{\thefigure}{M\arabic{figure}} % change figure numbering style
+%\renewcommand{\thefigure}{M\arabic{figure}} % change figure numbering style
 
 Here we provide details that are not described in the main text nor in other publications.
 
@@ -404,13 +381,6 @@ After the sequence alignment, the padding is removed (block trimming), and then 
 \textbf{Lace blocks into the smoothed graph.}
 The smoothed blocks are laced together to the final pangenome graph following their initial input order. As a final step, the graph is unchopped to restore the maximum possible node lengths in the graph.
 
-\begin{figure}[htb!]{}
-    \centering
-	\includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig1.smoothxg_workflow.pdf}
-	\caption{\textbf{SMOOTHXG.} Overview of the algorithmic steps in SMOOTHXG.}
-	\label{fig:smoothxg}
-\end{figure}
-
 We iterate the entire SMOOTHXG step multiple times (3 by default) to limit edge effects that can occur near block boundaries, progressively refining the learned graph embedding.
 
 \subsection*{Graph normalization}
@@ -418,22 +388,7 @@ We iterate the entire SMOOTHXG step multiple times (3 by default) to limit edge 
 
 SMOOTHXG is specifically designed to locally compress and simplify the raw SEQWISH variation graph which often presents complex local motifs that increase graph complexity. To explicitly demonstrate its efficacy, we built pangenome graphs representing 90 human chromosome 6 with and without applying SMOOTHXG. The graph obtained without SMOOTHXG, despite having fewer nodes than the graph obtained by applying SMOOTHXG (209420591 versus 212423296), has regions where the depth and degree (number of edges) of the nodes are significantly greater (Figure \ref{fig:smoothxg-degree-depth}). These regions, typically centromeres and other satellite sequences, cause problems for different types of downstream analyses, hindering the performance of all possible operations applied to the graph.
 
-\begin{figure}[htb!]{}
-    \centering
-	\includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig2.plot_degree_depth_log_scale.pdf}
-    \caption{\textbf{Impact of graph normalization on the human chromosome 6 pangenome graph.} Comparison of the raw SEQWISH graph and its normalized version after SMOOTHXG. The normalization process locally compresses and simplifies the graph structure, resulting in lower node degree and graph depth. This effect is particularly pronounced in repetitive regions such as centromeres and satellite sequences. Node degree and graph depth are visualized for both the original SEQWISH graph and the normalized graph.}
-	\label{fig:smoothxg-degree-depth}
-\end{figure}
-
 Importantly, SMOOTHXG applies a series of graph sorting algorithms that sort the graph node in a way that better reflects the genome variation embedded in the graph. As an example, we report a representation of the complement component 4 (C4) subgraph extracted from the chromosome 6 pangenome graph (Figure \ref{fig:composite-C4}). We only show 8 haplotypes (GRCh38, CHM13, and 3 diploid individuals) for simplicity. Figure \ref{fig:composite-C4}a represents the C4 graph extracted from the pangenome graph built without SMOOTHXG. Node order is not optimal, so the underlying genome variation is still not clearly visible. By applying to such a graph several graph sorting algorithms (implemented in ODGI and applied in SMOOTHXG), the visualization in Figure \ref{fig:composite-C4}b improves, but we still have a complex graph topology which is difficult to sort cleanly, due to local motifs that are often present in the raw SEQWISH’s graph. Figure \ref{fig:composite-C4}c represents the C4 graph extracted from the chromosome 6 pangenome graph built with SMOOTHXG. Both node order and graph topology properly represent genome variation present in such a region.
-
-
-\begin{figure}[htb!]{}
-    \centering
-	\includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig3.hsapiens90.chr6.masked_p98.s20000.n90.k47.G700-900-1100.Pasm5.O0001_1.C4.composite.png}
-    \caption{\textbf{Impact of graph normalization on complement component 4 (C4) pangenome graph.} Each bar represents a haplotype and black lines on the bottom represent the graph topology. Paths are colored by using the Spectra color palette with four levels of node depths: white indicates no depth, while gray, red, and yellow indicate depths 1, 2, and greater than or equal to 3, respectively. a) C4 subgraph extracted from the chromosome 6 graph built without SMOOTHXG. b) C4 subgraph extracted from the chromosome 6 graph built without SMOOTHXG and sorted. c). C4 subgraph extracted from the chromosome 6 graph built with SMOOTHXG. The two references present two different allele copies of the C4 genes (red = 2X coverage), both of them including the HERV sequence. The entirely gray paths have one copy of these genes (grey = 1X coverage). HG01071\#2 presents three copies of the locus (orange = 3X coverage), of which one contains the HERV sequence (gray in the middle of the orange).}
-\label{fig:composite-C4}
-\end{figure}
 
 
 \subsection*{Sequence partitioning}
@@ -507,29 +462,7 @@ To further evaluate the quality of genome variation captured by the pangenome gr
     \item \textbf{Collect statistics}: We compute summary statistics, such as precision, recall, and F-scores for each sample and writes them to TSV files.
 \end{enumerate}
 
-Comparing small variants from the pangenome graphs to the DeepVariant reference-based sets, we observed high levels of concordance that varied, as expected, by the relative complexity of the genome (repeat content). This is true for the 3 species investigated, that is \textit{H. sapiens} (Extended Data figure \ref{fig:hsapiens90.chr6-deepvariant-evaluation}), \textit{A. thaliana} (Extended Data figure \ref{fig:athaliana82-deepvariant-evaluation}), and tomato (Extended Data figure \ref{fig:tomato23-deepvariant-evaluation}).
-
-\begin{figure}[htb!]{}
-    \centering
-	\includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig4.hsapiens90.DeepVariantEvaluation.png}
-	\caption{\textbf{Human chromosome 6 variant calling performance.} Precision, recall, and F1-score of small variants in the \textit{H. sapiens} chromosome 6 pangenome graph relative to HiFi–DeepVariant calls. Comparisons are made whole-chromosome and then stratified by the GIAB (v.3.0) genomic context. The 44 samples evaluated are colored by superpopulation. AFR = African, AMR = Ad Mixed American, EAS = East Asian, SAS = South Asian.}
-	\label{fig:hsapiens90.chr6-deepvariant-evaluation}
-\end{figure}
-
-\begin{figure}[htb!]{}
-    \centering
-	\includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig5.athaliana82.DeepVariantEvaluation.png}
-	\caption{\textbf{\textit{A. thaliana} variant calling performance.} Precision, recall, and F1-score of small variants in the \textit{A. thaliana} pangenome graph relative to HiFi–DeepVariant calls. Comparisons are made whole-genome and then stratified by genomic context. Easy and Hard regions exclude and include, respectively, rDNA, centromere, and Trasposable Elements. The 64 samples evaluated are colored by population. The low precision for Lor-16 and Met-6 is due to the high heterozygosity of these 2 samples.}
-	\label{fig:athaliana82-deepvariant-evaluation}
-\end{figure}
-
-\begin{figure}[htb!]{}
-    \centering
-	\includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig6.tomato23.DeepVariantEvaluation.png}
-	\caption{\textbf{Tomato variant calling performance.} Precision, recall, and F1-score of small variants in the tomato pangenome graph relative to HiFi–DeepVariant calls. Comparisons are made whole-genome and then stratified by genomic context. Easy and Hard regions exclude and include, respectively, Transposable elements. The 5 samples evaluated are colored by group. BIG = \textit{S. lycopersicum}, big-fruited tomato;
-CER = \textit{S. lycopersicum var. cerasiforme}, cherry tomato; PIM = \textit{S. pimpinellifolium}, the progenitor of cultivated tomatoes.}
-	\label{fig:tomato23-deepvariant-evaluation}
-\end{figure}
+Comparing small variants from the pangenome graphs to the DeepVariant reference-based sets, we observed high levels of concordance that varied, as expected, by the relative complexity of the genome (repeat content). This is true for the 3 species investigated, that is \textit{H. sapiens} (Extended Data Figure \ref{fig:hsapiens90.chr6-deepvariant-evaluation}), \textit{A. thaliana} (Extended Data Figure \ref{fig:athaliana82-deepvariant-evaluation}), and tomato (Extended Data Figure \ref{fig:tomato23-deepvariant-evaluation}).
 
 \subsection*{Data Availability}
 Pangenomes are available at \url{https://zenodo.org/doi/10.5281/zenodo.7658895}. Scripts and source data URLs for downloading the pangenomes at \url{https://github.com/pangenome/pggb-paper/blob/main/workflows/0.Preparation.md}. See \ref{secA1} for more details.
@@ -559,33 +492,77 @@ Pangenomes are available at \url{https://zenodo.org/doi/10.5281/zenodo.7658895}.
     \setlength{\itemsep}{0.5em}
     \setlength{\parskip}{0em}
     \setlength{\parsep}{0em}
-    
-    \item[\textbf{A.}] \textbf{Pangenomes}
+
+    \item[\textbf{A.}] \textbf{Extended Data Figure Legends}
+    \item[\textbf{B.}] \textbf{Pangenomes}
     \begin{itemize}
         \setlength{\itemsep}{0.2em}
-        \item[A.1] \textit{A. thaliana}
-        \item[A.2] \textit{E. coli}
-        \item[A.3] \textit{H. sapiens}
-        \item[A.4] \textit{M. musculus}
-        \item[A.5] Primates
-        \item[A.6] \textit{S. cerevisiae}
-        \item[A.7] Soybean
-        \item[A.8] Tomato
+        \item[B.1] \textit{A. thaliana}
+        \item[B.2] \textit{E. coli}
+        \item[B.3] \textit{H. sapiens}
+        \item[B.4] \textit{M. musculus}
+        \item[B.5] Primates
+        \item[B.6] \textit{S. cerevisiae}
+        \item[B.7] Soybean
+        \item[B.8] Tomato
     \end{itemize}
-    \item[\textbf{B.}] \textbf{PGGB parameter settings}
-    \item[\textbf{C.}] \textbf{Phylogeny}
-    \item[\textbf{D.}] \textbf{Comparison with Minigraph-Cactus}
-    \item[\textbf{E.}] \textbf{Pangenome openness}
-    \item[\textbf{F.}] \textbf{PGGB and NUCMER alignment differences}
-    \item[\textbf{G.}] \textbf{Random graph model for mapping sparsification}
+    \item[\textbf{C.}] \textbf{PGGB parameter settings}
+    \item[\textbf{D.}] \textbf{Phylogeny}
+    \item[\textbf{E.}] \textbf{Comparison with Minigraph-Cactus}
+    \item[\textbf{F.}] \textbf{Pangenome openness}
+    \item[\textbf{G.}] \textbf{PGGB and NUCMER alignment differences}
+    \item[\textbf{H.}] \textbf{Random graph model for mapping sparsification}
 \end{itemize}
 
 \vspace{0.5cm}
 
 \clearpage
 
+\section{Extended Data Figure Legends}
+
 \setcounter{figure}{0} % reset figure counter
-\renewcommand{\thefigure}{S\arabic{figure}} % change figure numbering style
+\renewcommand{\thefigure}{\arabic{figure}} % change figure numbering style
+
+\begin{figure}[htb!]{}
+    \centering
+	%\includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig1.smoothxg_workflow.pdf}
+    \caption{\textbf{SMOOTHXG.} Overview of the SMOOTHXG algorithm, illustrating the four main steps: preprocessing, block creation, block smoothing, and smoothed graph construction. Steps are color-coded to indicate default, optional, and mandatory processes.}
+	\label{fig:smoothxg}
+\end{figure}
+\begin{figure}[htb!]{}
+    \centering
+	%\includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig2.plot_degree_depth_log_scale.pdf}
+    \caption{\textbf{Impact of graph normalization on the human chromosome 6 pangenome graph.} Comparison of the raw SEQWISH graph and its normalized version after SMOOTHXG. The normalization process locally compresses and simplifies the graph structure, resulting in lower node degree and graph depth. This effect is particularly pronounced in repetitive regions such as centromeres and satellite sequences. Node degree and graph depth are visualized for both the original SEQWISH graph and the normalized graph.}
+	\label{fig:smoothxg-degree-depth}
+\end{figure}
+\begin{figure}[htb!]{}
+    \centering
+	%\includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig3.hsapiens90.chr6.masked_p98.s20000.n90.k47.G700-900-1100.Pasm5.O0001_1.C4.composite.png}
+    \caption{\textbf{Impact of graph normalization on complement component 4 (C4) pangenome graph.} Each bar represents a haplotype and black lines on the bottom represent the graph topology. Paths are colored by using the Spectra color palette with four levels of node depths: white indicates no depth, while gray, red, and yellow indicate depths 1, 2, and greater than or equal to 3, respectively. a) C4 subgraph extracted from the chromosome 6 graph built without SMOOTHXG. b) C4 subgraph extracted from the chromosome 6 graph built without SMOOTHXG and sorted. c). C4 subgraph extracted from the chromosome 6 graph built with SMOOTHXG. The two references present two different allele copies of the C4 genes (red = 2X coverage), both of them including the HERV sequence. The entirely gray paths have one copy of these genes (grey = 1X coverage). HG01071\#2 presents three copies of the locus (orange = 3X coverage), of which one contains the HERV sequence (gray in the middle of the orange).}
+\label{fig:composite-C4}
+\end{figure}
+\begin{figure}[htb!]{}
+    \centering
+	%\includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig4.hsapiens90.DeepVariantEvaluation.png}
+	\caption{\textbf{Human chromosome 6 variant calling performance.} Precision, recall, and F1-score of small variants in the \textit{H. sapiens} chromosome 6 pangenome graph relative to HiFi–DeepVariant calls. Comparisons are made whole-chromosome and then stratified by the GIAB (v.3.0) genomic context. The 44 samples evaluated are colored by superpopulation. AFR = African, AMR = Ad Mixed American, EAS = East Asian, SAS = South Asian.}
+	\label{fig:hsapiens90.chr6-deepvariant-evaluation}
+\end{figure}
+\begin{figure}[htb!]{}
+    \centering
+	%\includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig5.athaliana82.DeepVariantEvaluation.png}
+	\caption{\textbf{\textit{A. thaliana} variant calling performance.} Precision, recall, and F1-score of small variants in the \textit{A. thaliana} pangenome graph relative to HiFi–DeepVariant calls. Comparisons are made whole-genome and then stratified by genomic context. Easy and Hard regions exclude and include, respectively, rDNA, centromere, and Trasposable Elements. The 64 samples evaluated are colored by population. The low precision for Lor-16 and Met-6 is due to the high heterozygosity of these 2 samples.}
+	\label{fig:athaliana82-deepvariant-evaluation}
+\end{figure}
+\begin{figure}[htb!]{}
+    \centering
+	%\includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig6.tomato23.DeepVariantEvaluation.png}
+	\caption{\textbf{Tomato variant calling performance.} Precision, recall, and F1-score of small variants in the tomato pangenome graph relative to HiFi–DeepVariant calls. Comparisons are made whole-genome and then stratified by genomic context. Easy and Hard regions exclude and include, respectively, Transposable elements. The 5 samples evaluated are colored by group. BIG = \textit{S. lycopersicum}, big-fruited tomato;
+CER = \textit{S. lycopersicum var. cerasiforme}, cherry tomato; PIM = \textit{S. pimpinellifolium}, the progenitor of cultivated tomatoes.}
+	\label{fig:tomato23-deepvariant-evaluation}
+\end{figure}
+
+\setcounter{figure}{0} % reset figure counter
+\renewcommand{\thefigure}{\arabic{figure}} % change figure numbering style
 
 \section{Pangenomes}\label{secA1}
 
