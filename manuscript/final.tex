@@ -187,7 +187,7 @@
 Pangenome graphs compactly represent complete genomes, their homologies
 (sequence similarities), and all forms of variation between them \cite{Garrison_2018,Paten_2017}.
 They allow us to identify variation, measure conservation, detect recombination events, and infer phylogenetic relationships, making them valuable tools for studying sequence evolution and variation in diverse species \cite{Armstrong2020,Guarracino_odgi_2022}.
-However, existing methods for constructing pangenome graphs \cite{Li2020,Hickey_2023} are biased due to their reference and tree-guided approaches \cite{Armstrong2020,Noll_2022}, which can lead to incomplete and unstable representations of genetic variation \cite{Garrison_seqwish_2022}.
+However, existing methods for constructing pangenome graphs \cite{Li2020,Hickey_2023} are often biased due to their reference and tree-guided approaches \cite{Armstrong2020,Noll_2022}, which can lead to incomplete and unstable representations of genetic variation \cite{Garrison_seqwish_2022}.
 By adding only sequences that are sufficiently similar to the reference genome, these methods prune regions that are highly variable structurally, such as centromeres and other satellite sequences \cite{Li2020,Hickey_2023}.
 Inductive biases result from techniques to mitigate computational complexity \cite{Li2020,Armstrong2020}, or from a goal to structure the resulting graphs so that they are easier to use during read alignment \cite{Hickey_2023}.
 Although scalable approaches for unbiased whole pangenome graph construction have been proposed \cite{Minkin_2016,Garrison_seqwish_2022,Chin_2023}, these often lead to complex and difficult-to-use graph models or introduce new complexity for downstream analyses due to strong effects of model parameters like fixed k-mer lengths \cite{Chin_2023}.
@@ -196,7 +196,7 @@ Projects which build resources on tree and reference-based alignment methods \ci
 To overcome these limitations, we propose the PanGenome Graph Builder (PGGB), a reference-free pipeline to construct unbiased pangenome \textit{variation graphs} \cite{Garrison_seqwish_2022}.
 Here, we describe the innovations of PGGB and demonstrate its accuracy across a wide range of species.
 
-\subsection*{Results}
+%\subsection*{Results}
 PGGB begins with sequence alignment (Figure \ref{fig:pggb}A).
 The method supports any type of genomic sequence data (sequencing reads, genes, genomes, or a combination of these) in FASTA/Q file format.
 To avoid reference and order bias, we use an all-to-all alignment of the input sequences.
@@ -243,15 +243,16 @@ In variation graphs, nodes represent alleles, while genomes can be understood as
 Methods based on these vectors can simultaneously consider \emph{all} classes of variation in downstream analyses, without reference bias.
 As proof of principle, we constructed a phylogenetic tree from a pangenome variation graph of 16 homologs of human chromosome 6 from the great ape family (Figure \ref{fig:pggb}D). The tree matches established phylogenies of the \textit{Hominoidea} clade based on curated SNPs that exclude structurally variable regions \cite{Cagan_2016}. We have also applied this method in yeast, where PGGB's approach correctly inferred phylogeny in cases where MUMMER's SNV-based method failed (Supplementary paragraph D). Notably, applying the same approach to the primate graph made with Minigraph-Cactus produced a different phylogenetic tree (Supplementary Figure 3).
 
-\subsection*{Discussion}
+%\subsection*{Discussion}
 
-PGGB is a new, modular approach to understanding sequence relationships between many complete genomes in pangenomic and comparative genomics contexts. It provides a base-level representation of the pangenome, including all variant scales from SNPs to structural variants (SVs).
+PGGB is a modular approach to understanding sequence relationships between many complete genomes in pangenomic and comparative genomics contexts. It provides a base-level representation of the pangenome, including all variant scales from SNPs to structural variants (SVs).
 The constructed graph is unbiased, i.e., all genomes are treated equivalently, regardless of input order or phylogenetic dependencies, and lossless: any input genome is completely retained in the graph and may be used as a frame of reference in downstream analysis.
 PGGB's modular implementation integrates independent components via standard text-based file formats, which provides a template for future pangenome construction methods.
-PGGB has been validated on a large-scale in the HPRC \cite{Liao_2023}, providing the first sequence-based evidence for systematic recombination between heterologous acrocentric human chromosomes \cite{Guarracino_2023}. Its accuracy and scalability for hundreds of genomes have been confirmed by the bioinformatics community \cite{crysnanto2022comparison,Leonard_2022,Zhou_2022}.
+PGGB has been validated on a large-scale in the Human Pangenome Reference Consortium (HPRC) \cite{Liao_2023}, providing the first sequence-based evidence for systematic recombination between heterologous acrocentric human chromosomes \cite{Guarracino_2023}. Its accuracy and scalability for hundreds of genomes have been confirmed by the bioinformatics community \cite{crysnanto2022comparison,Leonard_2022,Zhou_2022}.
 This framework is expected to evolve, with a cluster-scalable Nextflow implementation in progress \cite{Heumos2024}.
 By making it easy to build variation graphs, PGGB opens the door to diverse downstream population and evolutionary genetic methods that can consider all classes of sequence variation simultaneously.
 This will enable a comprehensive understanding of the links between sequence variation, phenotype, and evolution in an era where the complete assembly of genomes becomes routine.
+It's important to note that PGGB's computational requirements may still be challenging for very large datasets or highly diverse genomes. Additionally, while PGGB provides an unbiased representation, interpreting complex graph structures and translating them into biologically meaningful insights remains a significant challenge for researchers.
 
 \subsection*{Acknowledgments}
 
@@ -1569,7 +1570,11 @@ Comparing small variants from the pangenome graphs to the DeepVariant reference-
 \subsection*{Data Availability}
 Pangenomes are available at \url{https://zenodo.org/doi/10.5281/zenodo.7658895}. Scripts and source data URLs for downloading the pangenomes at \url{https://github.com/pangenome/pggb-paper/blob/main/workflows/0.Preparation.md}. Lists of all accessions for all pangenomes are reported in the Supplementary File 1. %See \ref{secA1} for more details.
 
-\subsection*{Code Availability} PGGB is available at \url{https://github.com/pangenome/pggb}. Code used for experiments can be accessed at \url{https://github.com/pangenome/pggb-paper}.
+\subsection*{Code Availability}
+PGGB is available at \url{https://github.com/pangenome/pggb}. Code used for experiments can be accessed at \url{https://github.com/pangenome/pggb-paper}.
+
+\subsection*{Reporting summary}
+Further information on research design is available in the Nature Portfolio Reporting Summary linked to this article.
 
 \clearpage % Clear all floats to avoid having figures in the middle of the bibliography
 %\bibliographystyleMeth{unsrt}
